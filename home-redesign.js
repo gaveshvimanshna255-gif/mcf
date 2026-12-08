@@ -56,3 +56,19 @@ renderAccountSlot = function(){
   renderAccountSlot();
   if (MOVIES.length) { renderGrid(); buildHeroSlider(); }
 })();
+
+// Card tap loader: dim poster + M logo + spinning ring, then open after 1.8s
+const rdOpen = openDetail;
+let rdBusy = false;
+openDetail = function(el){
+  const poster = el && el.querySelector && el.querySelector('.rd-p');
+  if (!poster) return rdOpen.apply(this, arguments);
+  if (rdBusy) return;
+  rdBusy = true;
+  poster.insertAdjacentHTML('beforeend', '<div class="rd-load" role="status" aria-label="Loading"><i></i><b>M</b></div>');
+  setTimeout(() => {
+    rdBusy = false;
+    const o = poster.querySelector('.rd-load'); if (o) o.remove();
+    rdOpen(el);
+  }, 1800);
+};
