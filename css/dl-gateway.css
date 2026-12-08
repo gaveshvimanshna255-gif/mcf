@@ -1,0 +1,32 @@
+/* Grouped download page: Direct Download / Telegram / WhatsApp */
+.dlg-groups{display:flex;flex-direction:column;gap:14px;padding:0 18px;margin:6px 0 18px}
+.dlg-grp{--ac:#ff4d2e;--ac2:#d9381e;border:1px solid #2a2a30;border-radius:26px;padding:12px;
+  background:linear-gradient(180deg,#151518,#0d0d0f);box-shadow:0 16px 40px rgba(0,0,0,.55)}
+.dlg-grp-tg{--ac:#3fa9f5;--ac2:#1e73c9}
+.dlg-grp-wa{--ac:#25d366;--ac2:#128c7e}
+.dlg-grp-h{display:flex;align-items:center;gap:12px;padding:4px 4px 12px;border-bottom:1px solid #2a2a30;margin-bottom:12px}
+.dlg-grp-ico{flex:none;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(145deg,var(--ac),var(--ac2));box-shadow:0 8px 20px -6px var(--ac)}
+.dlg-grp-ico svg{width:20px;height:20px}
+.dlg-grp-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.dlg-grp-t b{font:800 15px/1.1 'Manrope',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+.dlg-grp-t small{font:600 11.5px/1.2 'Manrope',system-ui,sans-serif;color:#8e8e98}
+.dlg-grp-n{flex:none;min-width:26px;height:26px;padding:0 8px;border-radius:99px;display:grid;place-items:center;
+  font:800 12px 'Manrope',sans-serif;color:var(--ac);background:rgba(255,255,255,.06);border:1px solid #2f2f36}
+.dlg-grp-b{display:flex;flex-direction:column;gap:10px}
+/* reset the old pill buttons inside a group */
+.dlg-grp .dlg-s3-dlbtn.dlg-row{margin:0;width:100%;padding:12px 14px;border-radius:20px;gap:12px;text-align:left;
+  border:1px solid #34343b;background:linear-gradient(180deg,#1c1c21,#17171b);box-shadow:none;color:#fff;
+  display:flex;align-items:center;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .15s}
+.dlg-grp .dlg-s3-dlbtn.dlg-row:hover,.dlg-grp .dlg-s3-dlbtn.dlg-row:focus-visible{border-color:var(--ac);
+  box-shadow:0 0 0 1px var(--ac),0 10px 26px -10px var(--ac)}
+.dlg-grp .dlg-s3-dlbtn.dlg-row:active{transform:scale(.98)}
+.dlg-row-ico{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:var(--ac);
+  background:rgba(255,255,255,.05);border:1px solid #34343b}
+.dlg-row-ico svg{width:18px;height:18px}
+.dlg-row-mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.dlg-row-t{font:700 15.5px/1.15 'Manrope',system-ui,sans-serif;color:#fff}
+.dlg-row-s{font:600 12px/1.2 'Manrope',system-ui,sans-serif;color:#8e8e98;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dlg-row-go{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(145deg,var(--ac),var(--ac2))}
+.dlg-row-go svg{width:16px;height:16px}
