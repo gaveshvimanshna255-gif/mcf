@@ -128,3 +128,53 @@ body,.dp-wrap{background:#000}
 @media(max-width:899px){.dp-container{padding-left:18px;padding-right:18px}.dp-hero-inner{padding-left:18px;padding-right:18px}}
 @media(prefers-reduced-motion:reduce){.mv-poster-wrap,.mv-player-wrap{transition:none}}
 #mvStage{scroll-margin-top:72px}
+
+/* ═══ DOWNLOAD SECTION — "Select quality" + subtitle cards (rounded black/white, red pill buttons) ═══ */
+.dp-wrap{--dl-line:#2a2a30;--dl-red:#d9381e;--dl-red2:#ff4d2e;--dl-yellow:#ffc21a;--dl-muted:#8e8e98}
+
+/* outer box + header */
+.dp-wrap .dp-dl-wrap:not(.dp-links){padding:18px 16px 8px;border-radius:30px;background:linear-gradient(180deg,#131316,#0d0d0f);border:1px solid var(--dl-line);box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.dp-wrap .dp-dl-header{display:flex;align-items:center;gap:14px;margin:0;padding:2px 4px 16px;border:0;border-bottom:1px solid var(--dl-line);background:none}
+.dp-wrap .dp-dl-header-icon{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#26262c,#18181c);border:1px solid var(--dl-line)}
+.dp-wrap .dp-dl-header-icon svg{width:22px;height:22px;fill:none;stroke:var(--dl-yellow);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dp-wrap .dp-dl-header-label{font-size:17px;font-weight:700;letter-spacing:.04em;color:#fff}
+
+/* list + cards */
+.dp-wrap .dp-dl-list{display:flex;flex-direction:column;gap:12px;padding:14px 0 10px;max-height:none}
+.dp-wrap .dp-dl-card,.dp-wrap .dp-sub-card{display:block;position:relative;margin:0;padding:14px;border:1px solid var(--dl-line);border-radius:24px;background:linear-gradient(180deg,#18181c,#151518);cursor:pointer;transition:border-color .25s,box-shadow .25s,transform .25s}
+.dp-wrap .dp-dl-card:hover,.dp-wrap .dp-sub-card:hover{border-color:var(--dl-red2);box-shadow:0 0 0 1px rgba(255,77,46,.35),0 10px 30px rgba(255,77,46,.18);transform:translateY(-1px)}
+.dp-wrap .dp-dl-card:active,.dp-wrap .dp-sub-card:active{transform:scale(.99)}
+.dp-wrap .dp-dl-inner,.dp-wrap .dp-sub-inner{display:flex;align-items:center;gap:14px;padding:0;background:none;border:0}
+
+/* quality badge */
+.dp-wrap .dp-dl-qbox,.dp-wrap .dp-sub-qbox{flex:none;min-width:68px;text-align:center;padding:10px 6px;border-radius:18px;background:linear-gradient(160deg,#2c2c33,#1b1b20);border:1px solid #38383f;color:#fff}
+.dp-wrap .dp-dl-qtype{font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--dl-muted)}
+.dp-wrap .dp-dl-qres{font-size:19px;font-weight:700;color:#fff;line-height:1.2}
+.dp-wrap .dp-dl-qbox.fhd{background:linear-gradient(160deg,#fff,#cfcfd6);border-color:#fff}
+.dp-wrap .dp-dl-qbox.fhd .dp-dl-qtype{color:#55555e}
+.dp-wrap .dp-dl-qbox.fhd .dp-dl-qres{color:#0a0a0a}
+.dp-wrap .dp-sub-qbox{display:grid;place-items:center;min-height:62px}
+.dp-wrap .dp-sub-qbox svg{width:24px;height:24px;fill:none;stroke:var(--dl-yellow);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* text */
+.dp-wrap .dp-dl-info{flex:1;min-width:0}
+.dp-wrap .dp-dl-title-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dp-wrap .dp-dl-label,.dp-wrap .dp-sub-label{font-size:16px;font-weight:600;color:#fff}
+.dp-wrap .dp-dl-tag,.dp-wrap .dp-dl-tag-pill{display:none}
+.dp-wrap .dp-dl-meta-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:7px}
+.dp-wrap .dp-dl-size{font-size:15px;font-weight:600;color:#fff}
+.dp-wrap .dp-sub-by{margin-top:5px;font-size:12px;color:var(--dl-muted);letter-spacing:.04em}
+.dp-wrap .dp-sub-by b{color:#fff}
+
+/* encoding chips — each encode its own colour */
+.dp-wrap .dp-dl-chip{display:inline-flex;align-items:center;font-size:10.5px;font-weight:700;line-height:1;padding:4px 9px;border-radius:999px;border:1px solid transparent}
+.dp-wrap .dp-dl-chip.h264{color:#9ec1ff;background:#13234a;border-color:#2f5bd0}
+.dp-wrap .dp-dl-chip.hevc{color:#8ff0b5;background:#0f2d1d;border-color:#1f9d57}
+.dp-wrap .dp-dl-chip.av1{color:#e0c4ff;background:#2a1648;border-color:#8b4be0}
+.dp-wrap .dp-dl-chip.vp9{color:#ffd09e;background:#3a2108;border-color:#d9822b}
+
+/* download pill (yellow icon on red) */
+.dp-wrap .dp-dl-btn,.dp-wrap .dp-sub-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:auto;height:48px;margin:14px 0 0;padding:0;border:0;border-radius:999px;background:linear-gradient(180deg,var(--dl-red2),var(--dl-red));color:#fff;font-size:14px;font-weight:600;box-shadow:0 8px 22px rgba(255,77,46,.3)}
+.dp-wrap .dp-dl-btn svg,.dp-wrap .dp-sub-btn svg{width:21px;height:21px;fill:none;stroke:var(--dl-yellow);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+@media(prefers-reduced-motion:reduce){.dp-wrap .dp-dl-card,.dp-wrap .dp-sub-card{transition:none}}
