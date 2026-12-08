@@ -72,3 +72,44 @@ openDetail = function(el){
     rdOpen(el);
   }, 1800);
 };
+
+// Search box: eyes that follow mouse/touch + title counts
+(function(){
+  const input = document.getElementById('searchPopupInput'), popup = document.getElementById('searchPopup');
+  if (!input || !popup) return;
+  const box = document.createElement('div'); box.className = 'rd-search';
+  input.before(box); box.append(input);
+  box.insertAdjacentHTML('beforeend', '<span class="rd-eyes" aria-hidden="true"><span><i></i></span><span><i></i></span></span>');
+  popup.querySelector('.search-popup-head').insertAdjacentHTML('afterend',
+    '<div class="rd-counts">' + [['all','All Titles'],['movie','Movies'],['series','TV Series']].map(([k,l]) => `<div><b id="rdN-${k}">–</b>${l}</div>`).join('') + '</div>');
+  const eyes = box.querySelector('.rd-eyes');
+  const look = e => {
+    if (!popup.classList.contains('open')) return;
+    const p = e.touches ? e.touches[0] : e;
+    eyes.querySelectorAll('span').forEach(eye => {
+      const r = eye.getBoundingClientRect();
+      const dx = p.clientX - r.left - r.width / 2, dy = p.clientY - r.top - r.height / 2;
+      const k = Math.min(4, Math.hypot(dx, dy)) / (Math.hypot(dx, dy) || 1);
+      eye.firstChild.style.transform = `translate(${dx * k}px,${dy * k}px)`;
+    });
+  };
+  ['pointermove','pointerdown','touchmove'].forEach(t => document.addEventListener(t, look, {passive:true}));
+  const sync = () => eyes.classList.toggle('hide', input.value.length > 0);
+  input.addEventListener('input', sync);
+  let loaded = false;
+  const count = async type => {
+    const r = await fetch('/api/movies?limit=1&type=' + type, {headers:{'X-Frontend-Access':'true'}});
+    if (!r.ok) throw new Error(r.status);
+    return (await r.json()).total;
+  };
+  new MutationObserver(async () => {
+    if (!popup.classList.contains('open')) return;
+    sync();
+    if (loaded) return;
+    loaded = true;
+    try {
+      const [m, s] = await Promise.all([count('movie'), count('series')]);
+      [['all', m + s], ['movie', m], ['series', s]].forEach(([k, n]) => document.getElementById('rdN-' + k).textContent = n);
+    } catch (_) { loaded = false; }
+  }).observe(popup, {attributes:true, attributeFilter:['class']});
+})();
