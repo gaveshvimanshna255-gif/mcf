@@ -163,3 +163,74 @@ body{background:#000}
 .tvx-actions{gap:12px}
 #dpCommentsList .dp-comment-avatar{font-family:'Poppins',sans-serif}
 @media(max-width:480px){.tvx{padding-top:92px}}
+
+/* ═══ v2: smaller sizes ═══ */
+.tvx{max-width:700px;padding-left:18px;padding-right:18px}
+.tvx-back{height:40px;padding:0 18px 0 14px;gap:9px;font-size:12px;letter-spacing:1.5px;margin-bottom:18px}
+.tvx-back svg{width:17px;height:17px}
+.tvx-poster{width:min(44%,190px);margin:2px 0 18px}
+.tvx-poster img{border-radius:22px}
+.tvx-h1{font-size:clamp(19px,5.2vw,26px);margin-bottom:12px;letter-spacing:-.2px}
+.tvx-chips{gap:8px;margin-bottom:16px}
+.tvx-chip{height:34px;padding:0 14px;font-size:13px;gap:7px}
+.tvx-chip svg{width:14px;height:14px}
+.tvx-chip-rate b{font-size:12px;padding:2px 6px}
+.tvx-actions{gap:8px;margin-bottom:18px}
+.tvx-watch{height:44px;font-size:14px;padding:0 22px}
+.tvx-watch svg{width:16px;height:16px}
+.tvx-act{width:42px;height:42px}
+.tvx-act svg{width:17px;height:17px}
+.tvx-desc{font-size:14.5px;line-height:1.75;margin-bottom:16px}
+.tvx-desc p{margin-bottom:14px}
+.tvx-credits{gap:8px;margin-bottom:22px}
+.tvx-credit{padding:8px 18px 8px 9px;gap:10px}
+.tvx-credit i{width:36px;height:36px}
+.tvx-credit i svg{width:16px;height:16px}
+.tvx-credit em{font-size:10px;letter-spacing:1.2px}
+.tvx-credit em b{font-size:14px}
+.tvx-h2,.tvx-stills::before{font-size:15px;letter-spacing:2px}
+.tvx-h2{margin-bottom:14px;gap:10px}
+.tvx-h2 svg{width:19px;height:19px}
+.tvx-sec[aria-label="You may also like"] .tvx-h2,.tvx-sec[aria-label="Links"] .tvx-h2{font-size:19px}
+#dpCommentsHead{font-size:22px}
+#dpCommentCount{min-width:34px;height:28px;font-size:14px}
+.tvx-sec{margin-top:26px}
+.tvx-stills{margin-bottom:24px}
+.tvx-stills::before{margin-bottom:12px}
+.tvx .tvx-stills-track{gap:10px}
+.tvx .tvx-stills-track img{flex-basis:56%;width:56%;border-radius:18px}
+@media(min-width:700px){.tvx .tvx-stills-track img{flex-basis:calc(33.3% - 7px);width:calc(33.3% - 7px)}}
+.tvx .dp-cast-row{gap:14px}
+.tvx .dp-cast-item{flex:0 0 76px}
+.tvx .dp-cast-avatar-wrap,.tvx .dp-cast-avatar,.tvx .dp-cast-fallback{width:68px!important;height:68px!important;border-radius:50%!important}
+.tvx .dp-cast-avatar-wrap{margin:0 auto;overflow:hidden;position:relative}
+.tvx .dp-cast-avatar{object-fit:cover;display:block;border-width:2px}
+.tvx .dp-cast-fallback{font-size:20px!important}
+.tvx .dp-cast-name{font-size:12.5px;margin-top:8px}
+.tvx .dp-cast-role{font-size:10px;letter-spacing:.6px}
+.tvx>#dpSeasonsWrap{margin-top:26px}
+.tvx-season-tabs{gap:10px;padding-bottom:14px}
+.tvx-season-tabs .dp-season-tab{height:40px;padding:0 22px;font-size:14px}
+.tvx-eps.active{gap:12px}
+.tvx-ep{padding:12px;gap:12px;border-radius:20px}
+.tvx-ep-thumb{flex-basis:min(36%,130px);border-radius:14px}
+.tvx-ep-thumb::after{left:6px;top:6px;padding:2px 7px;font-size:10.5px;border-radius:7px}
+.tvx-ep-title{font-size:15px}
+.tvx-ep-desc{font-size:12.5px;margin-top:5px;line-height:1.45}
+.tvx-ep-desc:empty{display:none}
+.tvx-ep-date{font-size:12.5px;margin-top:8px;gap:4px 12px}
+.tvx-link{padding:12px 14px;border-radius:16px}
+.tvx-link span{font-size:14px}
+.tvx-sim-card{flex-basis:min(120px,34%);border-radius:16px}
+.tvx-cform{padding:18px;border-radius:24px;gap:10px}
+.tvx-cform::before{font-size:18px}
+.tvx-cform textarea,.tvx-cform input[type=text],.tvx-cform input[type=email]{padding:13px 16px;font-size:14px;border-radius:18px}
+.tvx-cform textarea{min-height:110px}
+.tvx-cpost{padding:13px 26px;font-size:15px;border-radius:18px}
+#dpCommentsList .dp-comment-avatar{width:44px;height:44px;font-size:17px}
+#dpCommentsList .dp-comment-body{padding:13px 16px;border-radius:20px}
+#dpCommentsList .dp-comment-name{font-size:15px}
+#dpCommentsList .dp-comment-text{font-size:14.5px}
+#dpCommentsList .dp-comment-time{font-size:12px}
+.tvx-tag{font-size:11.5px;padding:6px 12px}
+@media(max-width:480px){.tvx-ep{padding:10px;gap:11px;border-radius:18px}.tvx-ep-title{font-size:14.5px}.tvx-ep-desc,.tvx-ep-date{font-size:12px}.tvx-cform{padding:16px}}
