@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Team &amp; roles — MovieMania LK Admin</title>
+<meta name="robots" content="noindex, nofollow">
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('cf_admin_token') || sessionStorage.getItem('cf_admin_token');
+    if(!t) location.replace('/admin/');
+  } catch (_) { location.replace('/admin/'); }
+})();
+</script>
+<style>
+:root{--bg:#0A0A0A;--panel:#141414;--panel2:#1A1A1A;--line:#262626;--text:#fff;--muted:#9a9a9a;--red:#e8262a;--gold:#f5c518;--green:#35d07f;--amber:#f5a524}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 'Nunito',system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.wrap{max-width:1180px;margin:auto;padding:28px 18px 60px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.brand{font-size:22px;font-weight:900;letter-spacing:.5px}
+.brand span{color:var(--red)}
+.spacer{margin-left:auto}
+a,button{font:inherit}
+.btn{background:#d81f24;color:#fff;border:0;border-radius:8px;padding:9px 16px;font-weight:800;cursor:pointer}
+.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.btn.small{padding:5px 10px;font-size:12px}
+.btn.danger{background:rgba(232,38,42,.15);color:#ff7679;border:1px solid rgba(232,38,42,.4)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.row:last-child{border-bottom:0}
+.who{flex:1;min-width:200px}
+.who b{display:block}
+.who small{color:var(--muted)}
+.badge{display:inline-block;font-size:10px;font-weight:900;letter-spacing:.6px;text-transform:uppercase;padding:3px 9px;border-radius:99px;border:1px solid var(--line)}
+.badge.owner{color:var(--gold);border-color:rgba(245,197,24,.4);background:rgba(245,197,24,.1)}
+.badge.admin{color:#7db4ff;border-color:rgba(125,180,255,.4);background:rgba(125,180,255,.1)}
+.badge.subber{color:#c99bff;border-color:rgba(201,155,255,.4);background:rgba(201,155,255,.1)}
+.badge.active{color:var(--green)}
+.badge.suspended,.badge.disabled{color:var(--red)}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+label{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}
+input,select{width:100%;background:#0c0c0c;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:10px 12px;font:inherit}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:18px;z-index:50}
+.modal.show{display:flex}
+.modal-box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;width:min(520px,100%);max-height:90vh;overflow:auto}
+.modal-box h2{margin:0 0 6px;font-size:20px}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.msg{display:none;padding:10px 12px;border-radius:8px;margin:12px 0;font-size:13px}
+.msg.error{display:block;background:rgba(232,38,42,.12);color:#ff8a8a;border:1px solid rgba(232,38,42,.35)}
+.msg.ok{display:block;background:rgba(53,208,127,.1);color:#7ee2ad;border:1px solid rgba(53,208,127,.3)}
+.cred{background:#0c0c0c;border:1px dashed var(--gold);border-radius:8px;padding:12px;margin-top:10px;word-break:break-all}
+.cred code{color:var(--gold)}
+.hint{color:var(--muted);font-size:12px;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:700}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">Cine<span>flix</span> / Team &amp; roles</div>
+    <div class="spacer"></div>
+    <button class="btn secondary small" onclick="location.href='/admin/index.html'">← Admin panel</button>
+    <button class="btn" id="addBtn" onclick="openCreate()">+ Add member</button>
+  </div>
+
+  <div class="msg" id="pageMsg"></div>
+
+  <div class="card" id="mfaCard" style="display:none">
+    <div style="font-weight:800;margin-bottom:6px">Two-factor authentication (you)</div>
+    <div class="hint" id="mfaStatus">Loading…</div>
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+      <button class="btn secondary small" id="mfaSetupBtn" onclick="mfaSetup()">Set up authenticator</button>
+      <button class="btn danger small" id="mfaDisableBtn" onclick="mfaDisable()" style="display:none">Disable MFA</button>
+    </div>
+    <div class="msg" id="mfaMsg"></div>
+    <div id="mfaResult"></div>
+  </div>
+
+  <div class="card">
+    <div style="font-weight:800;margin-bottom:6px">Staff accounts</div>
+    <div class="hint">Owners manage Owners, Admins and Subbers. Admins can view the staff list when granted, but only Owners can create accounts or change roles. New accounts must change their generated password on first login.</div>
+    <div id="memberList"><div class="hint">Loading…</div></div>
+  </div>
+
+  <div class="card" id="auditCard" style="display:none">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <div style="font-weight:800">Recent audit activity</div>
+      <div class="spacer"></div>
+      <button class="btn secondary small" onclick="location.href='/api/admin/audit?format=csv'">Export CSV</button>
+    </div>
+    <div id="auditList" style="margin-top:12px;overflow:auto"><div class="hint">Loading…</div></div>
+  </div>
+</div>
+
+<div class="modal" id="createModal">
+  <div class="modal-box">
+    <h2>Add team member</h2>
+    <div class="hint">A strong temporary password is generated on the server and shown once.</div>
+    <label for="newName">Display name</label>
+    <input id="newName" autocomplete="off">
+    <label for="newEmail">Email address</label>
+    <input id="newEmail" type="email" autocomplete="off">
+    <label for="newRole">Role</label>
+    <select id="newRole"><option value="subber">Subber — subtitle uploader</option><option value="admin">Admin — content &amp; moderation</option><option value="owner">Owner — full access</option></select>
+    <label style="display:flex;gap:8px;align-items:center"><input id="newTrusted" type="checkbox" style="width:auto"> Trusted subber (auto-publish)</label>
+    <div class="msg" id="createMsg"></div>
+    <div id="credentialBox"></div>
+    <div class="modal-actions">
+      <button class="btn secondary" onclick="closeModal('createModal')">Close</button>
+      <button class="btn" id="createBtn" onclick="createMember()">Create account</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="permModal">
+  <div class="modal-box" style="width:min(720px,100%)">
+    <h2>Admin permissions</h2>
+    <div class="hint" id="permWho"></div>
+    <div class="hint">New Admins start with every Admin feature enabled. Uncheck anything this person should not use. Site Settings, Team management and direct publishing always stay Owner-only.</div>
+    <div id="permPresets" style="display:flex;gap:6px;flex-wrap:wrap;margin:14px 0"></div>
+    <div id="permGroups"></div>
+    <div class="msg" id="permMsg"></div>
+    <div class="modal-actions">
+      <button class="btn secondary" onclick="closeModal('permModal')">Cancel</button>
+      <button class="btn" id="permSaveBtn" onclick="savePermissions()">Save permissions</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const TOKEN_KEY = 'cf_admin_token';
+const CSRF_KEY = 'cf_admin_csrf';
+let me = null;
+let canCreateAdmin = false;
+let canCreateOwner = false;
+let permCatalog = [];
+let permEditingUid = '';
+const ROLE_DEFAULT_ADMIN_PERMS = [
+  'overview.view','analytics.view','catalog.read','catalog.write','catalog.delete',
+  'catalog.approve','subtitle.read','subtitle.write','subtitle.approve',
+  'moderation.read','moderation.write','users.read','users.write','team.read',
+  'media.write','botfiles.write'
+];
+
+function token(){
+  try { return localStorage.getItem(TOKEN_KEY) || sessionStorage.getItem(TOKEN_KEY) || ''; }
+  catch(_) { return ''; }
+}
+function csrf(){
+  try { return localStorage.getItem(CSRF_KEY) || sessionStorage.getItem(CSRF_KEY) || ''; }
+  catch(_) { return ''; }
+}
+
+async function api(path, options = {}){
+  const csrfValue = csrf();
+  const res = await fetch(path, {
+    credentials: 'same-origin',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + token(),
+      ...(csrfValue ? { 'X-CSRF-Token': csrfValue } : {}),
+      ...(options.headers || {})
+    }
+  });
+  let data = {};
+  try { data = await res.json(); } catch(_) {}
+  if(res.status === 401){
+    location.replace('/admin/');
+    throw new Error('Session expired');
+  }
+  return { res, data };
+}
+
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+
+function pageMsg(text, type='error'){
+  const el = document.getElementById('pageMsg');
+  el.className = 'msg ' + type;
+  el.textContent = text;
+  el.style.display = text ? 'block' : 'none';
+}
+
+async function load(){
+  try {
+    const { res, data } = await api('/api/admin/team');
+    if(!res.ok){ pageMsg(data.error || 'Could not load team.'); return; }
+    canCreateAdmin = !!data.canCreateAdmin;
+    canCreateOwner = !!data.canCreateOwner;
+    permCatalog = Array.isArray(data.permissionCatalog) ? data.permissionCatalog : [];
+    const addBtn = document.getElementById('addBtn');
+    if(addBtn) addBtn.style.display = (me && me.role === 'owner') ? 'inline-block' : 'none';
+    const roleSelect = document.getElementById('newRole');
+    const adminOption = roleSelect.querySelector('option[value="admin"]');
+    const ownerOption = roleSelect.querySelector('option[value="owner"]');
+    if(adminOption) adminOption.disabled = !canCreateAdmin;
+    if(ownerOption) ownerOption.disabled = !canCreateOwner;
+    if(!canCreateAdmin) roleSelect.value = 'subber';
+
+    const members = data.members || [];
+    window._teamMembers = members;
+    const list = document.getElementById('memberList');
+    if(!members.length){ list.innerHTML = '<div class="hint">No team members yet.</div>'; return; }
+
+    list.innerHTML = members.map(m => {
+      const status = m.status || 'active';
+      const canManage = me && me.role === 'owner';
+      const isSelf = me && m.uid === me.uid;
+      return '<div class="row">' +
+        '<div class="who"><b>' + esc(m.name || m.email) + '</b><small>' + esc(m.email) + '</small>' +
+        (m.mustChangePassword ? ' <span class="badge" style="color:var(--amber)">password change pending</span>' : '') + '</div>' +
+        '<span class="badge ' + esc(m.role) + '">' + esc(m.role) + '</span>' +
+        '<span class="badge ' + esc(status) + '">' + esc(status) + '</span>' +
+        (m.trusted ? '<span class="badge active">trusted</span>' : '') +
+        '<div class="actions">' +
+          (canManage && !isSelf ?
+            '<button class="btn secondary small" onclick="changeStatus(\'' + encodeURIComponent(m.uid) + '\',\'' + (status === 'active' ? 'suspended' : 'active') + '\')">' + (status === 'active' ? 'Suspend' : 'Activate') + '</button>' +
+            '<button class="btn secondary small" onclick="toggleTrusted(\'' + encodeURIComponent(m.uid) + '\',' + (!m.trusted) + ')">' + (m.trusted ? 'Untrust' : 'Trust') + '</button>' +
+            (me.role === 'owner' && m.role !== 'owner' ? '<button class="btn secondary small" onclick="changeRole(\'' + encodeURIComponent(m.uid) + '\',\'' + (m.role === 'admin' ? 'subber' : 'admin') + '\')">Make ' + (m.role === 'admin' ? 'Subber' : 'Admin') + '</button>' : '') +
+            '<button class="btn secondary small" onclick="resetPassword(\'' + encodeURIComponent(m.uid) + '\')">Reset password</button>' +
+            (me.role === 'owner' && m.role === 'admin' ? '<button class="btn secondary small" onclick="openPermissions(\'' + encodeURIComponent(m.uid) + '\')">Permissions</button>' : '') +
+            (me.role === 'owner' ? '<button class="btn danger small" onclick="removeMember(\'' + encodeURIComponent(m.uid) + '\')">Delete</button>' : '')
+          : '<span class="hint">' + (isSelf ? 'You' : 'Not manageable') + '</span>') +
+        '</div>' +
+      '</div>';
+    }).join('');
+
+    if(me && me.role === 'owner') loadAudit();
+  } catch(e){
+    pageMsg(e.message || 'Could not load team.');
+  }
+}
+
+async function loadAudit(){
+  try {
+    const { res, data } = await api('/api/admin/audit?limit=12');
+    const el = document.getElementById('auditList');
+    document.getElementById('auditCard').style.display = res.ok ? 'block' : 'none';
+    if(!res.ok) return;
+    const entries = data.entries || [];
+    if(!entries.length){ el.innerHTML = '<div class="hint">No audit entries yet.</div>'; return; }
+    el.innerHTML = '<table><thead><tr><th>When</th><th>Action</th><th>Actor</th><th>Status</th><th>Resource</th></tr></thead><tbody>' +
+      entries.map(e => '<tr><td>' + esc(new Date(e.createdAt).toLocaleString()) + '</td><td>' + esc(e.action) + '</td><td>' + esc(e.actorEmail || 'system') + '</td><td>' + esc(e.status) + '</td><td>' + esc(e.resourceId || '') + '</td></tr>').join('') +
+      '</tbody></table>';
+  } catch(_) {}
+}
+
+function openCreate(){
+  document.getElementById('createMsg').style.display = 'none';
+  document.getElementById('credentialBox').innerHTML = '';
+  document.getElementById('createModal').classList.add('show');
+}
+function closeModal(id){ document.getElementById(id).classList.remove('show'); }
+
+async function createMember(){
+  const btn = document.getElementById('createBtn');
+  btn.disabled = true;
+  const msgEl = document.getElementById('createMsg');
+  msgEl.className = 'msg';
+  msgEl.style.display = 'none';
+  try {
+    const { res, data } = await api('/api/admin/team', {
+      method: 'POST',
+      body: JSON.stringify({
+        name: document.getElementById('newName').value,
+        email: document.getElementById('newEmail').value,
+        role: document.getElementById('newRole').value,
+        trusted: document.getElementById('newTrusted').checked
+      })
+    });
+    if(!res.ok || !data.success){
+      msgEl.className = 'msg error';
+      msgEl.textContent = data.error || 'Could not create account.';
+      msgEl.style.display = 'block';
+      return;
+    }
+    const c = data.credentials;
+    document.getElementById('credentialBox').innerHTML =
+      '<div class="cred"><div>Email: <code>' + esc(c.email) + '</code></div>' +
+      '<div style="margin-top:6px">Temporary password: <code id="tempPass">' + esc(c.temporaryPassword) + '</code></div>' +
+      '<button class="btn secondary small" style="margin-top:10px" onclick="copyCredentials()">Copy credentials</button>' +
+      '<div class="hint">Shown once only — store it securely and share it over a safe channel.</div></div>';
+    msgEl.className = 'msg ok';
+    msgEl.textContent = 'Account created.';
+    msgEl.style.display = 'block';
+    load();
+  } catch(e){
+    msgEl.className = 'msg error';
+    msgEl.textContent = e.message;
+    msgEl.style.display = 'block';
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function copyCredentials(){
+  const pw = document.getElementById('tempPass');
+  const email = document.getElementById('newEmail').value;
+  if(!pw) return;
+  const text = 'Email: ' + email + '\nTemporary password: ' + pw.textContent + '\nSign in at /admin/ and change your password when prompted.';
+  if(navigator.clipboard) navigator.clipboard.writeText(text).catch(()=>{});
+}
+
+async function changeStatus(uid, status){
+  if(!confirm('Set this account to ' + status + '?')) return;
+  const { res, data } = await api('/api/admin/team', { method:'PATCH', body: JSON.stringify({ uid: decodeURIComponent(uid), status }) });
+  if(!res.ok) pageMsg(data.error || 'Update failed.'); else load();
+}
+async function toggleTrusted(uid, trusted){
+  const { res, data } = await api('/api/admin/team', { method:'PATCH', body: JSON.stringify({ uid: decodeURIComponent(uid), trusted }) });
+  if(!res.ok) pageMsg(data.error || 'Update failed.'); else load();
+}
+async function changeRole(uid, role){
+  if(!confirm('Change this member\'s role to ' + role + '? Their active sessions will be revoked.')) return;
+  const { res, data } = await api('/api/admin/team', { method:'PATCH', body: JSON.stringify({ uid: decodeURIComponent(uid), role }) });
+  if(!res.ok) pageMsg(data.error || 'Update failed.'); else load();
+}
+async function resetPassword(uid){
+  if(!confirm('Send a password reset email to this member?')) return;
+  const { res, data } = await api('/api/admin/team', { method:'POST', body: JSON.stringify({ action:'reset-password', uid: decodeURIComponent(uid) }) });
+  if(!res.ok) pageMsg(data.error || 'Reset failed.'); else pageMsg('Password reset email sent.', 'ok');
+}
+async function removeMember(uid){
+  if(!confirm('Delete this team member? Their admin access will be revoked immediately.')) return;
+  const { res, data } = await api('/api/admin/team', { method:'DELETE', body: JSON.stringify({ uid: decodeURIComponent(uid) }) });
+  if(!res.ok) pageMsg(data.error || 'Delete failed.'); else load();
+}
+
+function mfaMsg(text, type='error'){
+  const el = document.getElementById('mfaMsg');
+  el.className = 'msg ' + type;
+  el.textContent = text;
+  el.style.display = text ? 'block' : 'none';
+}
+
+function renderMfaStatus(){
+  if(!me || !['owner','admin'].includes(me.role)) return;
+  const card = document.getElementById('mfaCard');
+  card.style.display = 'block';
+  const enabled = !!me.mfaEnabled;
+  document.getElementById('mfaStatus').textContent = enabled
+    ? 'MFA is enabled. A code is required at every login.'
+    : 'MFA is not enabled. Enable it to protect your account.';
+  document.getElementById('mfaSetupBtn').style.display = enabled ? 'none' : 'inline-flex';
+  document.getElementById('mfaDisableBtn').style.display = enabled ? 'inline-flex' : 'none';
+}
+
+async function mfaSetup(){
+  mfaMsg('');
+  const { res, data } = await api('/api/admin/auth', { method:'POST', body: JSON.stringify({ action:'mfa-setup' }) });
+  if(!res.ok || !data.secret){ mfaMsg(data.error || 'Could not start MFA setup.'); return; }
+  document.getElementById('mfaResult').innerHTML =
+    '<div class="cred"><div>Add this secret to your authenticator app:</div>' +
+    '<div style="margin-top:6px"><code>' + esc(data.secret) + '</code></div>' +
+    '<div class="hint">Or paste this URI: ' + esc(data.otpauthUrl) + '</div>' +
+    '<input id="mfaCode" inputmode="numeric" placeholder="6-digit code" style="margin-top:10px">' +
+    '<button class="btn small" style="margin-top:8px" onclick="mfaEnable()">Confirm &amp; enable</button></div>';
+}
+
+async function mfaEnable(){
+  const code = (document.getElementById('mfaCode').value || '').trim();
+  const { res, data } = await api('/api/admin/auth', { method:'POST', body: JSON.stringify({ action:'mfa-enable', code }) });
+  if(!res.ok || !data.success){ mfaMsg(data.error || 'Invalid code.'); return; }
+  me.mfaEnabled = true;
+  renderMfaStatus();
+  document.getElementById('mfaResult').innerHTML =
+    '<div class="cred"><div><b>Recovery codes</b> — save these now, each works once:</div>' +
+    '<div style="margin-top:6px"><code>' + esc(data.recoveryCodes.join('  ')) + '</code></div></div>';
+  mfaMsg('MFA enabled.', 'ok');
+}
+
+async function mfaDisable(){
+  const code = window.prompt('Enter your current 6-digit authenticator code:');
+  if(!code) return;
+  const password = window.prompt('Enter your password to confirm:');
+  if(!password) return;
+  const { res, data } = await api('/api/admin/auth', { method:'POST', body: JSON.stringify({ action:'mfa-disable', code, password }) });
+  if(!res.ok || !data.success){ mfaMsg(data.error || 'Could not disable MFA.'); return; }
+  me.mfaEnabled = false;
+  renderMfaStatus();
+  document.getElementById('mfaResult').innerHTML = '';
+  mfaMsg('MFA disabled.', 'ok');
+}
+
+// ── Admin permission editor (Owner only) ────────────────────────────────────
+const PERM_PRESETS = {
+  all: ['analytics.view','catalog.read','catalog.write','catalog.delete','catalog.approve','subtitle.read','subtitle.write','subtitle.approve','moderation.read','moderation.write','users.read','users.write','team.read','media.write','botfiles.write'],
+  content: ['analytics.view','catalog.read','catalog.write','catalog.delete','catalog.approve','subtitle.read','subtitle.approve'],
+  moderator: ['catalog.read','subtitle.read','subtitle.approve','moderation.read','moderation.write'],
+  subtitle: ['catalog.read','subtitle.read','subtitle.write','subtitle.approve'],
+  readonly: ['analytics.view','catalog.read','subtitle.read','moderation.read','users.read','team.read'],
+  none: []
+};
+
+function permOnChange(el){
+  const deps = String(el.dataset.dep || '').split(',').filter(Boolean);
+  if(el.checked){
+    deps.forEach(key => {
+      const dep = document.querySelector('#permGroups input[data-perm="' + key + '"]');
+      if(dep) dep.checked = true;
+    });
+  } else {
+    document.querySelectorAll('#permGroups input[data-perm]').forEach(child => {
+      if(String(child.dataset.dep || '').split(',').includes(el.dataset.perm)) child.checked = false;
+    });
+  }
+}
+
+function applyPermPreset(name){
+  const allowed = new Set(PERM_PRESETS[name] || []);
+  document.querySelectorAll('#permGroups input[data-perm]').forEach(el => {
+    el.checked = allowed.has(el.dataset.perm);
+  });
+}
+
+function openPermissions(uidEnc){
+  if(!me || me.role !== 'owner') return;
+  const uid = decodeURIComponent(uidEnc);
+  const members = window._teamMembers || [];
+  const member = members.find(m => m.uid === uid);
+  if(!member) return;
+  permEditingUid = uid;
+
+  const enabled = new Set(
+    Array.isArray(member.permissions)
+      ? member.permissions
+      : ROLE_DEFAULT_ADMIN_PERMS
+  );
+
+  document.getElementById('permWho').textContent = (member.name || member.email) + ' · ' + member.email;
+  document.getElementById('permPresets').innerHTML =
+    '<span class="hint" style="align-self:center;margin:0 2px 0 0">Presets:</span>' +
+    [['all','Full access'],['content','Content manager'],['moderator','Moderator'],['subtitle','Subtitle reviewer'],['readonly','Read only'],['none','None']]
+      .map(([key,label]) => '<button class="btn secondary small" onclick="applyPermPreset(\'' + key + '\')">' + label + '</button>').join('');
+
+  document.getElementById('permGroups').innerHTML = permCatalog.map(group =>
+    '<div style="margin-bottom:14px">' +
+      '<div class="hint" style="font-weight:800;text-transform:uppercase;letter-spacing:1px;margin:0 0 6px">' + esc(group.label) + '</div>' +
+      group.permissions.map(p =>
+        '<label style="display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border:1px solid var(--line);border-radius:10px;margin:0 0 6px;cursor:pointer;color:var(--text)">' +
+          '<input type="checkbox" data-perm="' + esc(p.key) + '" data-dep="' + esc((p.dependsOn||[]).join(',')) + '"' + (enabled.has(p.key) ? ' checked' : '') + ' onchange="permOnChange(this)" style="width:auto;margin-top:3px">' +
+          '<span><span style="font-size:13px;font-weight:700;' + (p.destructive ? 'color:#ff8a8a' : '') + '">' + esc(p.label) + (p.destructive ? ' ⚠' : '') + '</span>' +
+          '<span class="hint" style="display:block;margin:0">' + esc(p.description || '') + '</span></span>' +
+        '</label>'
+      ).join('') +
+    '</div>'
+  ).join('');
+
+  const msg = document.getElementById('permMsg');
+  msg.className = 'msg';
+  msg.textContent = '';
+  document.getElementById('permModal').classList.add('show');
+}
+
+async function savePermissions(){
+  if(!permEditingUid) return;
+  const btn = document.getElementById('permSaveBtn');
+  const msg = document.getElementById('permMsg');
+  const permissions = [...document.querySelectorAll('#permGroups input[data-perm]:checked')]
+    .map(el => el.dataset.perm);
+
+  if(btn){ btn.disabled = true; btn.textContent = 'Saving...'; }
+  try {
+    const { res, data } = await api('/api/admin/team', {
+      method: 'PATCH',
+      body: JSON.stringify({ uid: permEditingUid, permissions })
+    });
+    if(!res.ok || !data.success) throw new Error(data.error || 'Could not save permissions.');
+    msg.className = 'msg ok';
+    msg.textContent = 'Permissions saved. They apply on the next request.';
+    permEditingUid = '';
+    setTimeout(() => {
+      closeModal('permModal');
+      load();
+    }, 700);
+  } catch(e){
+    msg.className = 'msg error';
+    msg.textContent = e.message || 'Could not save permissions.';
+  } finally {
+    if(btn){ btn.disabled = false; btn.textContent = 'Save permissions'; }
+  }
+}
+
+(async function init(){
+  try {
+    const { res, data } = await api('/api/admin/auth', { method:'POST', body: JSON.stringify({ action:'session' }) });
+    if(!res.ok || !data.user){ location.replace('/admin/'); return; }
+    me = data.user;
+    if(me.role === 'subber'){ location.replace('/admin/index.html'); return; }
+    renderMfaStatus();
+    load();
+  } catch(_) {}
+})();
+</script>
+</body>
+</html>
