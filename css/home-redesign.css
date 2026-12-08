@@ -35,3 +35,7 @@ body{background:var(--rd-bg)!important}
 .rd-st{top:30px;left:6px;background:var(--rd-red);color:#fff}.rd-st.done{background:#1e9e55}
 .rd-t{position:absolute;z-index:2;left:8px;right:8px;bottom:8px;color:#fff;font:800 13px/1.25 Manrope,sans-serif}
 .rd-m{color:#8b8e9b;font:500 12px Manrope,sans-serif;margin-top:7px}
+.section-wrap.listing-only{display:block!important}
+.nav-icon-btn.menu,#accountSlot{order:0!important}
+#mainTopnav .logo-mark{border-radius:12px!important;width:40px;height:40px}
+.hero{height:390px!important}
