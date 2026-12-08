@@ -39,3 +39,38 @@ body{background:var(--rd-bg)!important}
 .nav-icon-btn.menu,#accountSlot{order:0!important}
 #mainTopnav .logo-mark{border-radius:12px!important;width:40px;height:40px}
 .hero{height:390px!important}
+
+/* v3: match mockup sizes (phone) */
+.topnav,.rd-hero,.rd-hero *,.section-wrap,.section-wrap .filter-pill,.rd-selects select,.rd-card *,.rd-login,#mainTopnav .logo-title,#mainTopnav .logo-mark{font-family:Roboto,system-ui,-apple-system,sans-serif!important}
+@media(max-width:699px){
+#mainTopnav{padding-left:16px!important;padding-right:16px!important}
+#mainTopnav .nav-logo{gap:9px!important}
+#mainTopnav .logo-mark{width:34px!important;height:34px!important;border-radius:9px!important;font-size:23px!important;font-weight:900!important;display:flex;align-items:center;justify-content:center}
+#mainTopnav .logo-title{font-size:17px!important;font-weight:800!important;white-space:nowrap}
+#mainTopnav .nav-icons{gap:11px!important}
+#mainTopnav .nav-icon-btn.search,#mainTopnav .nav-icon-btn.menu{width:37px!important;height:37px!important;border-radius:11px!important}
+#mainTopnav .nav-icon-btn.search svg,#mainTopnav .nav-icon-btn.menu svg{width:19px!important;height:19px!important;stroke-width:2.2!important}
+#mainTopnav .rd-login{height:38px;padding:0 14px;border-radius:11px;font-size:14px;font-weight:700}
+.hero{height:370px!important}
+.rd-hero{padding:88px 18px 46px}
+.rd-hero img{flex:0 0 157px;width:157px;max-width:40%}
+.rd-hero h1{font-size:24px}
+.rd-hero button{padding:11px 22px}
+#heroDots{left:auto!important;right:18px!important;bottom:14px!important;transform:none!important;width:auto!important;gap:6px!important}
+#heroDots .dot{width:7px!important;height:7px!important;border:0!important;padding:0!important;margin:0!important;background:#6b6d75!important}
+#heroDots .dot.active{width:24px!important;background:var(--rd-or)!important}
+.section-wrap.listing-only{padding:8px 12px 24px!important;margin-top:0!important}
+.section-wrap .filter-row{gap:8px!important;padding:0 0 12px 4px!important;margin:0!important}
+.section-wrap .filter-pill{height:35px!important;padding:0 16px!important;font-size:14px!important;font-weight:600!important;letter-spacing:0!important;display:flex;align-items:center;flex:0 0 auto;box-shadow:none!important}
+.rd-selects{padding:0 4px 12px}
+.rd-selects select{height:33px;padding:0 14px;font-size:13px}
+#movieGrid{gap:16px 10px!important;padding:0!important}
+}
+#movieGrid .movie-card.rd-card{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;aspect-ratio:auto!important}
+.rd-m{padding-left:2px}
+
+.rd-load{position:absolute;inset:0;z-index:5;background:rgba(0,0,0,.65);display:grid;place-items:center}
+.rd-load>*{grid-area:1/1}
+.rd-load b{width:30px;height:30px;border-radius:8px;background:var(--rd-red);color:#fff;display:grid;place-items:center;font:900 19px Roboto,system-ui,sans-serif}
+.rd-load i{width:56px;height:56px;border-radius:50%;border:3px solid transparent;border-top-color:var(--rd-red);border-right-color:var(--rd-or);animation:rdSpin .8s linear infinite}
+@keyframes rdSpin{to{transform:rotate(360deg)}}
