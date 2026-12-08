@@ -38,7 +38,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link href="/css/style-v6.css?v=1" rel="stylesheet">
 <link href="/css/nav-menu.css?v=1" rel="stylesheet">
 
@@ -349,6 +349,9 @@
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
 <script src="/player.js?v=11"></script>
 <link href="/css/auth-ui.css?v=1" rel="stylesheet">
+<link href="/css/home-nav.css?v=1" rel="stylesheet">
+<link href="/css/tv-redesign.css?v=1" rel="stylesheet">
+
 <script src="/auth-ui.js?v=1"></script>
 <style>.mmld-screen{display:none!important}</style>
 </head>
@@ -376,26 +379,26 @@
 </div>
 
   <!-- TOP NAV -->
-  <nav class="topnav">
-      <button class="nav-icon-btn menu" aria-label="Menu" onclick="openMenuDrawer()">
-        <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" /></svg>
+  <nav class="topnav" id="mainTopnav">
+    <div class="nav-logo" onclick="window.location.href='/'" style="cursor:pointer">
+      <div class="logo-mark">M</div>
+      <div class="logo-text">
+        <div class="logo-title">MOVIE MANIA <span>LK</span></div>
+        <div class="logo-tag">Cinematic Streaming</div>
+      </div>
+    </div>
+    <div class="nav-icons">
+      <button class="nav-icon-btn search" aria-label="Search" onclick="openSearchPopup()">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
       </button>
-      <div class="nav-logo" onclick="window.location.href='/'" style="cursor: pointer">
-        <div class="logo-mark">M</div>
-        <div class="logo-text">
-          <div class="logo-title">MOVIE MANIA <span>LK</span></div>
-          <div class="logo-tag">Cinematic Streaming</div>
-        </div>
+      <button class="nav-icon-btn menu" aria-label="Menu" onclick="openMenuDrawer()">
+        <svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+      <div id="accountSlot">
+        <button class="rd-login" onclick="openAuthModal()">Login</button>
       </div>
-      <div class="nav-icons">
-        <button class="nav-icon-btn search" aria-label="Search" onclick="openSearchPopup()">
-          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
-        </button>
-        <button class="nav-icon-btn nav-user" id="navUserBtn" aria-label="Login / Profile" onclick="openProfilePage()">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2" /><path d="M3.5 21c0-4.4 3.8-7 8.5-7s8.5 2.6 8.5 7z" /></svg>
-        </button>
-      </div>
-    </nav>
+    </div>
+  </nav>
 
   <!-- LOADING VIEW — main loader design (up-desing/main-loder.html) -->
   <div id="loadingView" class="loading-view mmld-screen" role="status" aria-live="polite">
@@ -792,6 +795,7 @@ function renderMovie(data) {
         <div class="dp-cast-fallback" id="castFallback_${ci}" style="display:${c.photo ? 'none' : 'flex'};align-items:center;justify-content:center;width:92px;height:92px;border-radius:50%;background:linear-gradient(135deg,#3a1410,#17130f);color:#f2ece2;font-weight:800;font-size:24px;border:2.5px solid rgba(242,236,226,0.55)">${esc((c.name||'?').charAt(0).toUpperCase())}</div>
       </div>
       <div class="dp-cast-name">${esc(c.name)}</div>
+      ${(c.role||c.character) ? `<div class="dp-cast-role">${esc(c.role||c.character)}</div>` : ''}
     </div>`).join('') : `<div class="dp-no-comment">Cast not added yet.</div>`;
 
   // Series
@@ -1198,14 +1202,15 @@ function buildTvLayout(m, o){
       const hasPlay = !!(ep.players && ep.players.length);
       return `
       <div class="tvx-ep" role="button" tabindex="0" onclick="openEpDetailsPage('${escAttr(m.id)}',${si},${epIdx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}">
-        <span class="tvx-ep-n">${esc(ep.ep != null ? ep.ep : epIdx+1)}</span>
-        <div class="tvx-ep-thumb" id="epThumb-${si}-${ep.ep}">
+        <span class="tvx-ep-n">EP ${esc(ep.ep != null ? ep.ep : epIdx+1)}</span>
+        <div class="tvx-ep-thumb" id="epThumb-${si}-${ep.ep}" data-ep="EP ${esc(ep.ep != null ? ep.ep : epIdx+1)}">
           ${thumb ? `<img src="${escAttr(thumb)}" alt="" loading="lazy" onerror="this.style.display='none'">` : ''}
           <div class="dp-ep-thumb-ph" id="epThumbPh-${si}-${ep.ep}"${thumb ? ' style="display:none"' : ''}><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
         </div>
         <div class="tvx-ep-info">
           <div class="tvx-ep-title" id="epTitle-${si}-${ep.ep}">${esc(ep.title || 'Episode '+(ep.ep != null ? ep.ep : epIdx+1))}${hasPlay ? '<span class="tvx-ep-flag" title="Watch online"></span>' : ''}</div>
-          <div class="tvx-ep-date" id="epMeta-${si}-${ep.ep}">${esc(tvxDate(ep.airDate))}</div>
+          ${(ep.desc||ep.description||ep.overview) ? `<div class="tvx-ep-desc">${esc(ep.desc||ep.description||ep.overview)}</div>` : ''}
+          <div class="tvx-ep-date" id="epMeta-${si}-${ep.ep}">${(ep.runtime||ep.duration) ? `<span class="tvx-ep-rt">${esc(ep.runtime||ep.duration)}${/^\d+$/.test(String(ep.runtime||ep.duration)) ? 'm' : ''}</span>` : ''}${esc(tvxDate(ep.airDate))}</div>
         </div>
       </div>`;
     }).join('');
@@ -1214,10 +1219,7 @@ function buildTvLayout(m, o){
 
   const seasonHTML = seasons.length ? `
     <div id="dpSeasonsWrap">
-      <label class="tvx-season">
-        <span class="sr-only" style="position:absolute;left:-9999px">Season</span>
-        <select aria-label="Select season" onchange="dpSwitchSeason(this.selectedIndex)">${options}</select>
-      </label>
+      <div class="tvx-season-tabs" role="tablist" aria-label="Seasons">${seasons.map((s,i)=>`<button type="button" role="tab" class="dp-season-tab${i===0?' active':''}" onclick="dpSwitchSeason(${i})">${esc(s.name || 'Season '+(i+1))}</button>`).join('')}</div>
       ${panels}
     </div>` : `<div id="dpSeasonsWrap" class="tvx-eps-empty">Episodes not added yet.</div>`;
 
@@ -1273,6 +1275,7 @@ function buildTvLayout(m, o){
 
   return `
   <div class="tvx" id="tvxRoot">
+    <a class="tvx-back" href="/" aria-label="Back to home"><svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>BACK TO HOME</a>
     <nav class="tvx-crumb" aria-label="Breadcrumb">
       <a href="/">Home</a><i>/</i><a href="/tv-series">TV Shows</a><i>/</i><b>${h1}</b>
     </nav>
@@ -1284,6 +1287,7 @@ function buildTvLayout(m, o){
     ${o.hasStream ? '<div class="player-notice"><div class="notice-title"><span class="notice-icon">ⓘ</span>PLAYER NOTICE</div><p>MovieManiaLK Player එක හරහා නැරඹීමේදී Sound හා රූප රාමු නිසි පරිදි ක්‍රියා නොකරන්නේ නම්, VLC Player හරහා නැරඹීමට උත්සාහ කරන්න.</p></div><div id="dpStreamSection"></div>' : ''}
 
     <div class="tvx-actions">
+      <button class="tvx-watch" type="button" onclick="tvxPlay()"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Watch now</button>
       <button class="tvx-act${saved?' on':''}" id="tvxWatchBtn" type="button" aria-label="Add to watchlist" title="Add to watchlist" onclick="tvxToggleWatchlist()">${ico.plus}</button>
       <button class="tvx-act${watched?' on':''}" id="tvxSeenBtn" type="button" aria-label="Mark as watched" title="Mark as watched" onclick="tvxToggleWatched()">${ico.check}</button>
       <button class="tvx-act" type="button" aria-label="Fullscreen" title="Fullscreen" onclick="tvxFullscreen()">${ico.expand}</button>
@@ -1294,7 +1298,13 @@ function buildTvLayout(m, o){
 
     ${seasonHTML}
 
+    <div class="tvx-poster"><img src="${escAttr(m.poster || m.backdrop || '')}" alt="${escAttr(m.title || '')}" onerror="this.style.opacity='.15'"></div>
     <h1 class="tvx-h1">${h1}</h1>
+    <div class="tvx-chips">
+      ${m.year ? `<span class="tvx-chip"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/></svg>${esc(m.year)}</span>` : ''}
+      ${genreList(m).filter(g => g.toLowerCase() !== '18+').slice(0,2).map(g => `<span class="tvx-chip">${esc(g)}</span>`).join('')}
+      ${isFinite(rt) ? `<span class="tvx-chip tvx-chip-rate"><b>TMDB</b>${rt.toFixed(1)}</span>` : ''}
+    </div>
     <div class="tvx-rate">
       <span class="tvx-rate-box">${rateBox}</span>
       ${tvxStars(m.rating)}
@@ -1304,8 +1314,8 @@ function buildTvLayout(m, o){
     ${genres ? `<p class="tvx-genres">${esc(genres)}</p>` : ''}
     <div class="tvx-desc">${escDesc(m.description, m.title) || '<p>No description.</p>'}</div>
     <div class="tvx-credits">
-      <span>Description by <b>${esc(m.describedBy || m.descBy || 'Movie Mania LK')}</b></span>
-      <span>Subtitles by <b>${esc(m.subBy || 'Movie Mania LK')}</b></span>
+      <span class="tvx-credit"><i><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></i><em>Description by<b>${esc(m.describedBy || m.descBy || 'Movie Mania LK')}</b></em></span>
+      <span class="tvx-credit"><i><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="6" y1="15" x2="10" y2="15"/><line x1="13" y1="15" x2="18" y2="15"/></svg></i><em>Subtitles by<b>${esc(m.subBy || 'Movie Mania LK')}</b></em></span>
     </div>
     <div class="dp-hero-ad tvx-ad" id="dpHeroAd" hidden></div>
 
@@ -1680,6 +1690,8 @@ function renderAccountSlot(){
     const admin = isAdminUser(currentUser);
     const initial = (currentUser.name||'?').charAt(0).toUpperCase();
     slot.innerHTML = `<div class="account-pill" onclick="openProfilePage()"><div class="account-pill-av-wrap${admin ? ' is-admin' : ''}">${admin ? crownBadgeHTML('crown-sm') : ''}<div class="account-pill-av">${initial}</div></div></div>`;
+  } else {
+    slot.innerHTML = '<button class="rd-login" onclick="openAuthModal()">Login</button>';
   }
 }
 
