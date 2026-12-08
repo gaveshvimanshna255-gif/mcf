@@ -1,0 +1,23 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /links/
+Disallow: /profile
+Disallow: /api/
+Allow: /api/seo
+Allow: /api/sitemap
+Disallow: /api/auth
+Disallow: /api/admin/
+Disallow: /api/comments
+Disallow: /api/requests
+Disallow: /api/views
+
+# Public prerender endpoints for link-preview / search crawlers (never linked,
+# but must stay fetchable if ever requested directly)
+Allow: /genre/
+Allow: /year/
+Allow: /movie/
+Allow: /tv/
+Allow: /sitemap.xml
+
+Sitemap: https://www.moviemanialk.com/sitemap.xml

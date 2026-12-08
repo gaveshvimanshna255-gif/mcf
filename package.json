@@ -1,0 +1,17 @@
+{
+  "name": "moviemanialk",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "local": "vercel dev",
+    "test": "node --test tests/*.test.mjs",
+    "deploy": "vercel --prod"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@vercel/edge": "^1.3.3",
+    "vercel": "^66.6.0"
+  }
+}

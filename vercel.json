@@ -1,0 +1,639 @@
+{
+  "regions": ["sin1"],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    },
+    {
+      "source": "/admin/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, no-cache, must-revalidate"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://api.themoviedb.org https://*.supabase.co https://firebasestorage.googleapis.com https://api3.adsterratools.com; media-src 'self' blob: https:; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+        }
+      ]
+    },
+    {
+      "source": "/api/admin/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/css/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/logo.png",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/baner.png",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/favicon.ico",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/icons/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/manifest.webmanifest",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        },
+        {
+          "key": "Service-Worker-Allowed",
+          "value": "/"
+        }
+      ]
+    },
+    {
+      "source": "/pwa.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/ad-slots.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/ads/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/movie.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "(?<id>.*-sinhala-subtitles)"
+        }
+      ],
+      "destination": "/movie/:id",
+      "permanent": true
+    },
+    {
+      "source": "/tv.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "(?<id>.*-sinhala-subtitles)"
+        }
+      ],
+      "destination": "/tv/:id",
+      "permanent": true
+    },
+    {
+      "source": "/movie.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "(?<id>.*)"
+        }
+      ],
+      "destination": "/movie/:id-sinhala-subtitles",
+      "permanent": true
+    },
+    {
+      "source": "/tv.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "(?<id>.*)"
+        }
+      ],
+      "destination": "/tv/:id-sinhala-subtitles",
+      "permanent": true
+    },
+    {
+      "source": "/seris/:id(.*-sinhala-subtitles)",
+      "destination": "/tv/:id",
+      "permanent": true
+    },
+    {
+      "source": "/seris/:id",
+      "destination": "/tv/:id-sinhala-subtitles",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    { "source": "/account", "destination": "/account.html" },
+    { "source": "/account/", "destination": "/account.html" },
+    { "source": "/keywords/:slug", "destination": "/keywords.html" },
+    { "source": "/keywords/:slug/", "destination": "/keywords.html" },
+    { "source": "/cast", "destination": "/cast.html" },
+    { "source": "/cast/", "destination": "/cast.html" },
+    { "source": "/cast/:slug", "destination": "/cast.html" },
+    { "source": "/cast/:slug/", "destination": "/cast.html" },
+    {
+      "source": "/api/settings",
+      "destination": "/api/settings"
+    },
+    {
+      "source": "/wp/download/:code",
+      "destination": "/api/wp/download?code=:code"
+    },
+    {
+      "source": "/wp/download/:code/",
+      "destination": "/api/wp/download?code=:code"
+    },
+    {
+      "source": "/links/:code",
+      "destination": "/links.html"
+    },
+    {
+      "source": "/links/:code/",
+      "destination": "/links.html"
+    },
+    {
+      "source": "/episodes/:slug",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(bot|Bot|inspectiontool|InspectionTool|Google-InspectionTool|GoogleOther|Google-Extended|crawler|Crawler|spider|Spider|facebookexternalhit|WhatsApp|TelegramBot|Discordbot|Slackbot|embedly|Pinterest|DuckDuckBot|YandexBot|Baiduspider|Applebot|BingPreview|cohere|mistral|ai-agent|Perplexity|Quora|Outbrain|VKShare).*"
+        }
+      ],
+      "destination": "/api/seo?type=tv&epslug=:slug"
+    },
+    {
+      "source": "/episodes/:slug",
+      "destination": "/tv.html"
+    },
+    {
+      "source": "/episodes/:slug/",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(bot|Bot|inspectiontool|InspectionTool|Google-InspectionTool|GoogleOther|Google-Extended|crawler|Crawler|spider|Spider|facebookexternalhit|WhatsApp|TelegramBot|Discordbot|Slackbot|embedly|Pinterest|DuckDuckBot|YandexBot|Baiduspider|Applebot|BingPreview|cohere|mistral|ai-agent|Perplexity|Quora|Outbrain|VKShare).*"
+        }
+      ],
+      "destination": "/api/seo?type=tv&epslug=:slug"
+    },
+    {
+      "source": "/episodes/:slug/",
+      "destination": "/tv.html"
+    },
+    {
+      "source": "/tv/:id/:ep",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(bot|Bot|inspectiontool|InspectionTool|Google-InspectionTool|GoogleOther|Google-Extended|crawler|Crawler|spider|Spider|facebookexternalhit|WhatsApp|TelegramBot|Discordbot|Slackbot|embedly|Pinterest|DuckDuckBot|YandexBot|Baiduspider|Applebot|BingPreview|cohere|mistral|ai-agent|Perplexity|Quora|Outbrain|VKShare).*"
+        }
+      ],
+      "destination": "/api/seo?type=tv&id=:id&ep=:ep"
+    },
+    {
+      "source": "/tv/:id/:ep",
+      "destination": "/tv.html"
+    },
+    {
+      "source": "/genre/:slug",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(bot|Bot|inspectiontool|InspectionTool|Google-InspectionTool|GoogleOther|Google-Extended|crawler|Crawler|spider|Spider|facebookexternalhit|WhatsApp|TelegramBot|Discordbot|Slackbot|embedly|Pinterest|DuckDuckBot|YandexBot|Baiduspider|Applebot|BingPreview|cohere|mistral|ai-agent|Perplexity|Quora|Outbrain|VKShare).*"
+        }
+      ],
+      "destination": "/api/seo?archive=genre&slug=:slug"
+    },
+    {
+      "source": "/genre/:slug",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/genre/:slug/",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(bot|Bot|inspectiontool|InspectionTool|Google-InspectionTool|GoogleOther|Google-Extended|crawler|Crawler|spider|Spider|facebookexternalhit|WhatsApp|TelegramBot|Discordbot|Slackbot|embedly|Pinterest|DuckDuckBot|YandexBot|Baiduspider|Applebot|BingPreview|cohere|mistral|ai-agent|Perplexity|Quora|Outbrain|VKShare).*"
+        }
+      ],
+      "destination": "/api/seo?archive=genre&slug=:slug"
+    },
+    {
+      "source": "/genre/:slug/",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/year/:year",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(bot|Bot|inspectiontool|InspectionTool|Google-InspectionTool|GoogleOther|Google-Extended|crawler|Crawler|spider|Spider|facebookexternalhit|WhatsApp|TelegramBot|Discordbot|Slackbot|embedly|Pinterest|DuckDuckBot|YandexBot|Baiduspider|Applebot|BingPreview|cohere|mistral|ai-agent|Perplexity|Quora|Outbrain|VKShare).*"
+        }
+      ],
+      "destination": "/api/seo?archive=year&year=:year"
+    },
+    {
+      "source": "/year/:year",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/year/:year/",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(bot|Bot|inspectiontool|InspectionTool|Google-InspectionTool|GoogleOther|Google-Extended|crawler|Crawler|spider|Spider|facebookexternalhit|WhatsApp|TelegramBot|Discordbot|Slackbot|embedly|Pinterest|DuckDuckBot|YandexBot|Baiduspider|Applebot|BingPreview|cohere|mistral|ai-agent|Perplexity|Quora|Outbrain|VKShare).*"
+        }
+      ],
+      "destination": "/api/seo?archive=year&year=:year"
+    },
+    {
+      "source": "/year/:year/",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/movies",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(bot|Bot|inspectiontool|InspectionTool|Google-InspectionTool|GoogleOther|Google-Extended|crawler|Crawler|spider|Spider|facebookexternalhit|WhatsApp|TelegramBot|Discordbot|Slackbot|embedly|Pinterest|DuckDuckBot|YandexBot|Baiduspider|Applebot|BingPreview|cohere|mistral|ai-agent|Perplexity|Quora|Outbrain|VKShare).*"
+        }
+      ],
+      "destination": "/api/seo?archive=type&slug=movie"
+    },
+    {
+      "source": "/movies",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/movies/",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(bot|Bot|inspectiontool|InspectionTool|Google-InspectionTool|GoogleOther|Google-Extended|crawler|Crawler|spider|Spider|facebookexternalhit|WhatsApp|TelegramBot|Discordbot|Slackbot|embedly|Pinterest|DuckDuckBot|YandexBot|Baiduspider|Applebot|BingPreview|cohere|mistral|ai-agent|Perplexity|Quora|Outbrain|VKShare).*"
+        }
+      ],
+      "destination": "/api/seo?archive=type&slug=movie"
+    },
+    {
+      "source": "/movies/",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/tv-series",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(bot|Bot|inspectiontool|InspectionTool|Google-InspectionTool|GoogleOther|Google-Extended|crawler|Crawler|spider|Spider|facebookexternalhit|WhatsApp|TelegramBot|Discordbot|Slackbot|embedly|Pinterest|DuckDuckBot|YandexBot|Baiduspider|Applebot|BingPreview|cohere|mistral|ai-agent|Perplexity|Quora|Outbrain|VKShare).*"
+        }
+      ],
+      "destination": "/api/seo?archive=type&slug=tv"
+    },
+    {
+      "source": "/tv-series",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/tv-series/",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(bot|Bot|inspectiontool|InspectionTool|Google-InspectionTool|GoogleOther|Google-Extended|crawler|Crawler|spider|Spider|facebookexternalhit|WhatsApp|TelegramBot|Discordbot|Slackbot|embedly|Pinterest|DuckDuckBot|YandexBot|Baiduspider|Applebot|BingPreview|cohere|mistral|ai-agent|Perplexity|Quora|Outbrain|VKShare).*"
+        }
+      ],
+      "destination": "/api/seo?archive=type&slug=tv"
+    },
+    {
+      "source": "/tv-series/",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/movie",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(bot|Bot|inspectiontool|InspectionTool|Google-InspectionTool|GoogleOther|Google-Extended|crawler|Crawler|spider|Spider|facebookexternalhit|WhatsApp|TelegramBot|Discordbot|Slackbot|embedly|Pinterest|DuckDuckBot|YandexBot|Baiduspider|Applebot|BingPreview|cohere|mistral|ai-agent|Perplexity|Quora|Outbrain|VKShare).*"
+        }
+      ],
+      "destination": "/api/seo?archive=type&slug=movie"
+    },
+    {
+      "source": "/movie",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/asian",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(bot|Bot|inspectiontool|InspectionTool|Google-InspectionTool|GoogleOther|Google-Extended|crawler|Crawler|spider|Spider|facebookexternalhit|WhatsApp|TelegramBot|Discordbot|Slackbot|embedly|Pinterest|DuckDuckBot|YandexBot|Baiduspider|Applebot|BingPreview|cohere|mistral|ai-agent|Perplexity|Quora|Outbrain|VKShare).*"
+        }
+      ],
+      "destination": "/api/seo?archive=region&slug=asian"
+    },
+    {
+      "source": "/asian",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/asian/",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/indian",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(bot|Bot|inspectiontool|InspectionTool|Google-InspectionTool|GoogleOther|Google-Extended|crawler|Crawler|spider|Spider|facebookexternalhit|WhatsApp|TelegramBot|Discordbot|Slackbot|embedly|Pinterest|DuckDuckBot|YandexBot|Baiduspider|Applebot|BingPreview|cohere|mistral|ai-agent|Perplexity|Quora|Outbrain|VKShare).*"
+        }
+      ],
+      "destination": "/api/seo?archive=region&slug=indian"
+    },
+    {
+      "source": "/indian",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/indian/",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/movie/",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(bot|Bot|inspectiontool|InspectionTool|Google-InspectionTool|GoogleOther|Google-Extended|crawler|Crawler|spider|Spider|facebookexternalhit|WhatsApp|TelegramBot|Discordbot|Slackbot|embedly|Pinterest|DuckDuckBot|YandexBot|Baiduspider|Applebot|BingPreview|cohere|mistral|ai-agent|Perplexity|Quora|Outbrain|VKShare).*"
+        }
+      ],
+      "destination": "/api/seo?archive=type&slug=movie"
+    },
+    {
+      "source": "/movie/",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/tv",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(bot|Bot|inspectiontool|InspectionTool|Google-InspectionTool|GoogleOther|Google-Extended|crawler|Crawler|spider|Spider|facebookexternalhit|WhatsApp|TelegramBot|Discordbot|Slackbot|embedly|Pinterest|DuckDuckBot|YandexBot|Baiduspider|Applebot|BingPreview|cohere|mistral|ai-agent|Perplexity|Quora|Outbrain|VKShare).*"
+        }
+      ],
+      "destination": "/api/seo?archive=type&slug=tv"
+    },
+    {
+      "source": "/tv",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/tv/",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(bot|Bot|inspectiontool|InspectionTool|Google-InspectionTool|GoogleOther|Google-Extended|crawler|Crawler|spider|Spider|facebookexternalhit|WhatsApp|TelegramBot|Discordbot|Slackbot|embedly|Pinterest|DuckDuckBot|YandexBot|Baiduspider|Applebot|BingPreview|cohere|mistral|ai-agent|Perplexity|Quora|Outbrain|VKShare).*"
+        }
+      ],
+      "destination": "/api/seo?archive=type&slug=tv"
+    },
+    {
+      "source": "/tv/",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/movie/:id/",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(bot|Bot|inspectiontool|InspectionTool|Google-InspectionTool|GoogleOther|Google-Extended|crawler|Crawler|spider|Spider|facebookexternalhit|WhatsApp|TelegramBot|Discordbot|Slackbot|embedly|Pinterest|DuckDuckBot|YandexBot|Baiduspider|Applebot|BingPreview|cohere|mistral|ai-agent|Perplexity|Quora|Outbrain|VKShare).*"
+        }
+      ],
+      "destination": "/api/seo?type=movie&id=:id"
+    },
+    {
+      "source": "/movie/:id/",
+      "destination": "/movie.html"
+    },
+    {
+      "source": "/tv/:id/",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(bot|Bot|inspectiontool|InspectionTool|Google-InspectionTool|GoogleOther|Google-Extended|crawler|Crawler|spider|Spider|facebookexternalhit|WhatsApp|TelegramBot|Discordbot|Slackbot|embedly|Pinterest|DuckDuckBot|YandexBot|Baiduspider|Applebot|BingPreview|cohere|mistral|ai-agent|Perplexity|Quora|Outbrain|VKShare).*"
+        }
+      ],
+      "destination": "/api/seo?type=tv&id=:id"
+    },
+    {
+      "source": "/tv/:id/",
+      "destination": "/tv.html"
+    },
+    {
+      "source": "/movie/:id*",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(bot|Bot|inspectiontool|InspectionTool|Google-InspectionTool|GoogleOther|Google-Extended|crawler|Crawler|spider|Spider|facebookexternalhit|WhatsApp|TelegramBot|Discordbot|Slackbot|embedly|Pinterest|DuckDuckBot|YandexBot|Baiduspider|Applebot|BingPreview|cohere|mistral|ai-agent|Perplexity|Quora|Outbrain|VKShare).*"
+        }
+      ],
+      "destination": "/api/seo?type=movie&id=:id"
+    },
+    {
+      "source": "/movie/:id*",
+      "destination": "/movie.html"
+    },
+    {
+      "source": "/tv/:id*",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(bot|Bot|inspectiontool|InspectionTool|Google-InspectionTool|GoogleOther|Google-Extended|crawler|Crawler|spider|Spider|facebookexternalhit|WhatsApp|TelegramBot|Discordbot|Slackbot|embedly|Pinterest|DuckDuckBot|YandexBot|Baiduspider|Applebot|BingPreview|cohere|mistral|ai-agent|Perplexity|Quora|Outbrain|VKShare).*"
+        }
+      ],
+      "destination": "/api/seo?type=tv&id=:id"
+    },
+    {
+      "source": "/tv/:id*",
+      "destination": "/tv.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(bot|Bot|inspectiontool|InspectionTool|Google-InspectionTool|GoogleOther|Google-Extended|crawler|Crawler|spider|Spider|facebookexternalhit|WhatsApp|TelegramBot|Discordbot|Slackbot|embedly|Pinterest|DuckDuckBot|YandexBot|Baiduspider|Applebot|BingPreview|cohere|mistral|ai-agent|Perplexity|Quora|Outbrain|VKShare).*"
+        }
+      ],
+      "destination": "/api/home"
+    },
+    {
+      "source": "/",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/profile",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/request",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/request/",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/profile/:tab",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/admin",
+      "destination": "/admin/index.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/about.html"
+    },
+    {
+      "source": "/about/",
+      "destination": "/about.html"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
+    },
+    {
+      "source": "/admin/app",
+      "destination": "/admin/app.html"
+    },
+    {
+      "source": "/admin/team",
+      "destination": "/admin/team.html"
+    },
+    {
+      "source": "/admin/sub",
+      "destination": "/admin/sub.html"
+    },
+    {
+      "source": "/admin/post",
+      "destination": "/admin/post.html"
+    }
+  ]
+}
