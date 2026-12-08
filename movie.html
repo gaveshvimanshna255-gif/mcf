@@ -80,11 +80,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link href="/css/style-v6.css?v=1" rel="stylesheet" />
     <link href="/css/details-redesign.css?v=7" rel="stylesheet" />
+    <link href="/css/home-nav.css?v=1" rel="stylesheet" />
+    <link href="/css/movie-redesign.css?v=1" rel="stylesheet" />
 
     <!-- Inline logo styles (Tailwind conversion) -->
     <style>
@@ -637,11 +639,8 @@
     </div>
 
     <!-- TOP NAV -->
-    <nav class="topnav">
-      <button class="nav-icon-btn menu" aria-label="Menu" onclick="openMenuDrawer()">
-        <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" /></svg>
-      </button>
-      <div class="nav-logo" onclick="window.location.href='/'" style="cursor: pointer">
+    <nav class="topnav" id="mainTopnav">
+      <div class="nav-logo" onclick="window.location.href='/'" style="cursor:pointer">
         <div class="logo-mark">M</div>
         <div class="logo-text">
           <div class="logo-title">MOVIE MANIA <span>LK</span></div>
@@ -650,11 +649,12 @@
       </div>
       <div class="nav-icons">
         <button class="nav-icon-btn search" aria-label="Search" onclick="openSearchPopup()">
-          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         </button>
-        <button class="nav-icon-btn nav-user" id="navUserBtn" aria-label="Login / Profile" onclick="openProfilePage()">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2" /><path d="M3.5 21c0-4.4 3.8-7 8.5-7s8.5 2.6 8.5 7z" /></svg>
+        <button class="nav-icon-btn menu" aria-label="Menu" onclick="openMenuDrawer()">
+          <svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
         </button>
+        <div id="accountSlot"><button class="rd-login" onclick="openAuthModal()">Login</button></div>
       </div>
     </nav>
 
@@ -1647,16 +1647,15 @@ function escDesc(text, title){
       <div class="dp-hero-scrim"></div>
       <div class="dp-hero-ember"></div>
       <div class="dp-hero-inner">
-        <nav class="dp-crumb"><a href="/">Home</a><span>/</span><a href="/">${isTV ? "TV Series" : "Movies"}</a><span>/</span><b>${esc(m.title)}${m.year ? " (" + esc(m.year) + ")" : ""} Sinhala Subtitles | සිංහල උපසිරැසි</b></nav>
-        ${hasStream ? `<div class="player-notice"><div class="notice-title"><span class="notice-icon">ⓘ</span>PLAYER NOTICE</div><p>MovieManiaLK Player එක හරහා නැරඹීමේදී Sound හා රූප රාමු නිසි පරිදි ක්‍රියා නොකරන්නේ නම්, VLC Player හරහා නැරඹීමට උත්සාහ කරන්න.</p></div>` : ""}
+        <a class="mv-back" href="/" aria-label="Back to home"><svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>BACK TO HOME</a>
+        <nav class="dp-crumb"><a href="/">Home</a><span>/</span><a href="/">${isTV ? "TV Series" : "Movies"}</a><span>/</span><b>${esc(m.title)}${m.year ? " (" + esc(m.year) + ")" : ""}</b></nav>
         <div class="dp-hero-grid${hasStream ? " has-stream" : ""}">
-          ${hasStream ? '<div id="dpStreamSection"></div>' : `<div class="dp-banner"><img src="${escAttr(m.backdrop || m.poster || "")}" alt="" onerror="this.style.display='none'"></div>`}
-          ${circHTML}${srvHTML}
-          <div class="dp-poster-wrap"><img class="dp-poster" src="${escAttr(
-            m.poster || ""
-          )}" alt="${escAttr(m.title || "")}"></div>
+          <div class="mv-stage" id="mvStage">
+            <div class="mv-poster-wrap"><div class="mv-poster-in"><img class="mv-poster" src="${escAttr(m.poster || m.backdrop || "")}" alt="${escAttr(m.title || "")}" onerror="this.style.opacity='.15'"></div></div>
+            ${hasStream ? `<div class="mv-player-wrap"><div class="mv-player-in"><div class="player-notice"><div class="notice-title"><span class="notice-icon">ⓘ</span>PLAYER NOTICE</div><p>MovieManiaLK Player එක හරහා නැරඹීමේදී Sound හා රූප රාමු නිසි පරිදි ක්‍රියා නොකරන්නේ නම්, VLC Player හරහා නැරඹීමට උත්සාහ කරන්න.</p></div><div id="dpStreamSection"></div>${srvHTML}</div></div>` : ""}
+          </div>
           <div class="dp-hero-info">
-    <h1 class="dp-title">${esc(m.title)}${m.year ? " (" + esc(m.year) + ")" : ""} Sinhala Subtitles | සිංහල උපසිරැසි</h1>
+    <h1 class="dp-title">${esc(m.title)}${m.year ? " (" + esc(m.year) + ")" : ""}</h1>
     ${starsHTML}
     <div class="dp-badges">${_trailerUrl ? `<a class="dp-badge dp-badge-trailer" href="${escAttr(_trailerUrl)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M2 6a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zm14 4 6-4v12l-6-4z"/></svg>Trailer</a>` : ""}<span class="dp-badge dp-badge-ep">${esc(m.quality || "HD")}</span>${_lang ? `<span class="dp-badge dp-badge-ep">${esc(_lang)}</span>` : ""}<span class="dp-badge dp-badge-rate">${_imdb ? "IMDb: " + esc(_imdb) : "TMDB: " + ratingText(m)}</span></div>
     <div class="dp-runviews">${_runViews}</div>
@@ -1664,6 +1663,7 @@ function escDesc(text, title){
     ${dpBannerHTML(m)}<div class="dp-desc">${escDesc(dpSplitDesc(m).rest, m.title) || "<p>No description.</p>"}</div>
     <div class="dp-facts" id="dpFacts">${m.year ? `<div class="dp-fact"><b>Year:</b> ${esc(m.year)}</div>` : ""}</div>
     <div class="dp-hero-ad" id="dpHeroAd" hidden></div>
+    <div class="mv-actions">${hasStream ? `<button class="mv-watch" type="button" onclick="mvWatch()"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Watch now</button>` : ""}${hasDownloads ? `<button class="mv-dl${hasStream ? "" : " primary"}" type="button" onclick="dpScrollTo('dpDlWrap')"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download</button>` : ""}</div>
     <div class="dp-hero-actions">${actionsHTML}</div>
           </div>
         </div>
@@ -1950,6 +1950,18 @@ function escDesc(text, title){
           .forEach((p, i) => p.classList.toggle("active", i === idx));
       }
 
+      function mvWatch() {
+        const st = document.getElementById("mvStage");
+        if (!st) return;
+        if (!st.classList.contains("playing")) {
+          st.classList.add("playing");
+          setTimeout(() => {
+            const pl = window.__dpPlayer;
+            if (pl && pl.startPlayer) { try { pl.startPlayer(0); } catch (_) {} }
+          }, 420);
+        }
+        setTimeout(() => st.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+      }
       function dpPlayServer(i) {
         const pl = window.__dpPlayer;
         dpScrollTo("dpStreamSection");
@@ -2347,6 +2359,8 @@ function finalizeDownload(url){ var target = url || (typeof _gatewayUrl !== 'und
           const admin = isAdminUser(currentUser);
           const initial = (currentUser.name || "?").charAt(0).toUpperCase();
           slot.innerHTML = `<div class="account-pill" onclick="openProfilePage()"><div class="account-pill-av-wrap${admin ? ' is-admin' : ''}">${admin ? crownBadgeHTML('crown-sm') : ''}<div class="account-pill-av">${initial}</div></div></div>`;
+        } else {
+          slot.innerHTML = '<button class="rd-login" onclick="openAuthModal()">Login</button>';
         }
       }
 
