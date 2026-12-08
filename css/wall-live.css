@@ -1,0 +1,400 @@
+/* ═══════════════════════════════════════════════════════════════
+   MOVIE MANIA LK — "WALL POSTER" RESTYLE OF THE LIVE HOME PAGE
+   Loaded only by app-wall.html, after style-v6.css + home-rows.css.
+   All original markup, data and scripts are untouched.
+   ═══════════════════════════════════════════════════════════════ */
+:root{
+  --wp-blue:#1236C9;
+  --wp-blue-deep:#0A2392;
+  --wp-cream:#F8F0DA;
+  --wp-paper:#FFF8E6;
+  --wp-coral:#FF5A3C;
+  --wp-coral-deep:#D8402A;
+  --wp-sun:#FFC531;
+  --wp-ink:#0C0A12;
+  --wp-line:rgba(12,10,18,.22);
+}
+html,body{
+  background:var(--wp-blue)!important;
+  color:var(--wp-cream)!important;
+  font-family:'Karla',Arial,sans-serif!important;
+  scrollbar-color:var(--wp-sun) var(--wp-blue-deep)!important;
+}
+body{
+  background-image:radial-gradient(rgba(255,255,255,.10) .7px,transparent .8px)!important;
+  background-size:6px 6px!important;
+}
+::-webkit-scrollbar-track{background:var(--wp-blue-deep)!important}
+::-webkit-scrollbar-thumb{background:var(--wp-sun)!important;border:2px solid var(--wp-blue-deep)!important;border-radius:0!important}
+::selection{background:var(--wp-coral)!important;color:#fff!important}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--wp-sun)!important;outline-offset:3px!important}
+
+/* ─── top navigation ─────────────────────────────────────────── */
+.topnav,
+.topnav.topnav-over-hero,
+.topnav.topnav-over-hero.scrolled,
+body.menu-open .topnav.topnav-over-hero,
+body.menu-open .topnav{
+  height:72px!important;
+  background:var(--wp-blue)!important;
+  border-bottom:3px solid var(--wp-ink)!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  transition:none!important;
+}
+.logo-mark{
+  width:34px!important;height:34px!important;
+  background:var(--wp-ink)!important;
+  color:var(--wp-sun)!important;
+  border:2px solid var(--wp-sun)!important;
+  border-radius:50%!important;
+  font-family:'Bricolage Grotesque',sans-serif!important;
+  font-size:18px!important;
+  font-weight:800!important;
+  transform:rotate(-7deg)!important;
+}
+.logo-title{
+  font-family:'Bricolage Grotesque',sans-serif!important;
+  font-weight:800!important;
+  font-size:18px!important;
+  letter-spacing:-.03em!important;
+  color:var(--wp-cream)!important;
+}
+.logo-title span{color:var(--wp-sun)!important}
+.logo-tag{
+  color:rgba(248,240,218,.72)!important;
+  letter-spacing:.16em!important;
+  font-weight:700!important;
+}
+.nav-icon-btn.menu,.nav-icon-btn.search{width:42px!important;height:42px!important;border:2px solid var(--wp-cream)!important}
+.nav-icon-btn.account{width:42px!important;height:42px!important;background:var(--wp-sun)!important;border:2px solid var(--wp-ink)!important;border-radius:0!important}
+.nav-icon-btn svg{stroke:var(--wp-cream)!important}
+.nav-icon-btn.account svg{stroke:var(--wp-ink)!important}
+.nav-icon-btn.menu.open svg{stroke:var(--wp-sun)!important}
+
+/* ─── notice ticker ──────────────────────────────────────────── */
+.notice-wrap{top:75px!important}
+.notice-capsule{
+  background:var(--wp-sun)!important;
+  border:2px solid var(--wp-ink)!important;
+  border-radius:0!important;
+  box-shadow:5px 5px 0 var(--wp-ink)!important;
+  padding:8px 14px!important;
+  animation:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+.notice-dot{background:var(--wp-coral)!important;border-radius:0!important;box-shadow:none!important;animation:none!important}
+.notice-text{
+  color:var(--wp-ink)!important;
+  font-family:'Bricolage Grotesque',sans-serif!important;
+  font-size:12px!important;
+  font-weight:800!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+@media(min-width:768px){.notice-wrap{top:78px!important}.notice-capsule{padding:9px 18px!important}.notice-text{font-size:13px!important}}
+
+/* ─── hero: a pasted, taped poster print beside painted type ─── */
+.hero{
+  width:100%!important;
+  max-width:none!important;
+  margin:76px auto 0!important;
+  height:clamp(500px,64vh,640px)!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  background:var(--wp-blue)!important;
+  overflow:hidden!important;
+}
+.hero-media{
+  position:absolute!important;
+  inset:auto var(--gutter) auto auto!important;
+  top:8%!important;
+  left:auto!important;
+  width:34%!important;
+  height:84%!important;
+  z-index:0!important;
+  background:var(--wp-cream)!important;
+  padding:12px 12px 0!important;
+  box-shadow:10px 14px 0 rgba(12,10,18,.28)!important;
+  transform:rotate(1.8deg)!important;
+}
+.hero-media::before,.hero-media::after{
+  content:"";position:absolute;z-index:3;width:92px;height:24px;
+  background:rgba(255,197,49,.88);box-shadow:0 1px 3px rgba(0,0,0,.16);
+}
+.hero-media::before{top:16px;left:-22px;transform:rotate(-38deg)}
+.hero-media::after{top:16px;right:-22px;transform:rotate(38deg)}
+.hero-media img{
+  display:block!important;
+  position:relative!important;
+  z-index:1!important;
+  width:100%!important;
+  height:100%!important;
+  aspect-ratio:2/3!important;
+  object-fit:cover!important;
+  object-position:center top!important;
+}
+.hero-scrim,.hero-ember,.hero-vignette{display:none!important}
+.hero-content{
+  position:relative!important;
+  inset:auto!important;
+  z-index:2!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  padding:0!important;
+}
+.hero-copy{
+  width:62%!important;
+  max-width:none!important;
+  padding:clamp(40px,7vw,110px) 0 0 var(--gutter)!important;
+  box-sizing:border-box!important;
+}
+.hero-slide .title{
+  font-family:'Bricolage Grotesque',sans-serif!important;
+  font-size:clamp(3rem,7.2vw,6.4rem)!important;
+  font-weight:800!important;
+  line-height:.88!important;
+  letter-spacing:-.05em!important;
+  color:var(--wp-cream)!important;
+  text-shadow:none!important;
+  text-wrap:balance!important;
+  margin:0!important;
+  opacity:1!important;
+  transform:none!important;
+}
+.hero-chips{margin:26px 0 12px!important;gap:8px!important}
+.hero-chips .hc{
+  background:var(--wp-ink)!important;
+  color:var(--wp-cream)!important;
+  border:2px solid var(--wp-ink)!important;
+  border-radius:0!important;
+  padding:5px 9px!important;
+  font-family:'Bricolage Grotesque',sans-serif!important;
+  font-size:11px!important;
+  font-weight:800!important;
+  letter-spacing:.08em!important;
+  text-transform:uppercase!important;
+}
+.hero-chips .hc.q{background:var(--wp-sun)!important;color:var(--wp-ink)!important}
+.hero-genre{
+  font-family:'Bricolage Grotesque',sans-serif!important;
+  font-size:clamp(12px,1.1vw,15px)!important;
+  font-weight:800!important;
+  letter-spacing:.18em!important;
+  text-transform:uppercase!important;
+  color:var(--wp-sun)!important;
+  opacity:1!important;
+  margin:0 0 30px!important;
+}
+.hero-actions{gap:12px!important}
+.hero-slide .watch-btn.compact{
+  height:54px!important;
+  padding:0 28px!important;
+  border:2px solid var(--wp-ink)!important;
+  border-radius:0!important;
+  background:var(--wp-sun)!important;
+  color:var(--wp-ink)!important;
+  box-shadow:5px 5px 0 var(--wp-ink)!important;
+  font-family:'Bricolage Grotesque',sans-serif!important;
+  font-size:15px!important;
+  font-weight:800!important;
+  text-transform:uppercase!important;
+  letter-spacing:.02em!important;
+  opacity:1!important;
+  transform:none!important;
+}
+.hero-slide .watch-btn.compact:hover{background:var(--wp-coral)!important;color:#fff!important}
+.watch-btn svg,.hero-slide .watch-btn.compact svg{fill:var(--wp-ink)!important}
+.hero-plus{
+  width:54px!important;height:54px!important;
+  background:transparent!important;
+  border:2px solid var(--wp-cream)!important;
+  border-radius:0!important;
+  color:var(--wp-cream)!important;
+  font-family:'Bricolage Grotesque',sans-serif!important;
+  font-size:24px!important;
+}
+.hero-plus.on{background:var(--wp-coral)!important;border-color:var(--wp-ink)!important;color:#fff!important}
+.hero .dots{left:auto!important;right:var(--gutter)!important;transform:none!important;bottom:18px!important;gap:8px!important}
+.hero .dot{height:10px!important;width:10px!important;border:2px solid var(--wp-cream)!important;border-radius:0!important;background:rgba(248,240,218,.25)!important;box-shadow:none!important}
+.hero .dot.active{width:34px!important;background:var(--wp-sun)!important;border-color:var(--wp-ink)!important;box-shadow:none!important}
+.hero-skel{background:var(--wp-blue)!important}
+.hero-skel-badge,.hero-skel-btn{background:rgba(255,197,49,.35)!important;border:0!important;border-radius:0!important}
+.hero-skel-title{background:rgba(248,240,218,.25)!important;border-radius:0!important}
+.hero-skel-synopsis{background:rgba(248,240,218,.16)!important;border-radius:0!important}
+
+@media(max-width:1023px){
+  .hero{
+    height:auto!important;
+    min-height:0!important;
+    padding:60px var(--gutter) 96px!important;
+    display:block!important;
+  }
+  .hero-slide{position:relative!important;inset:auto!important;display:none!important}
+  .hero-slide.active{display:flex!important;flex-direction:column;align-items:stretch}
+  .hero-media{
+    position:relative!important;
+    inset:auto!important;
+    top:auto!important;right:auto!important;left:auto!important;
+    order:2!important;
+    width:min(78%,330px)!important;
+    height:auto!important;
+    margin:34px auto 0!important;
+    transform:rotate(-1.4deg)!important;
+  }
+  .hero-media img{height:auto!important;aspect-ratio:2/3!important}
+  .hero-content{height:auto!important;order:1!important}
+  .hero-copy{width:100%!important;padding:0!important}
+  .hero-slide .title{font-size:clamp(2.6rem,10vw,4.4rem)!important;white-space:normal!important}
+  .hero .dots{bottom:20px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important}
+}
+@media(max-width:520px){
+  .hero{padding-bottom:88px!important}
+  .hero-chips{margin:18px 0 10px!important}
+  .hero-genre{margin-bottom:20px!important}
+  .hero-slide .watch-btn.compact{height:48px!important;padding:0 18px!important;font-size:13px!important}
+  .hero-plus{height:48px!important;width:48px!important}
+  .hr-arrow{display:none!important}
+}
+
+/* ─── home rows: a wall of pasted paper posters ──────────────── */
+.hr-wrap{max-width:1320px!important;padding:24px var(--gutter) 60px!important}
+.hr-section{margin:0 0 34px!important}
+.hr-head{padding:26px 2px 16px!important;border-bottom:3px solid var(--wp-ink)!important}
+.hr-head h2{
+  font-family:'Bricolage Grotesque',sans-serif!important;
+  font-size:clamp(1.9rem,3.6vw,3.1rem)!important;
+  font-weight:800!important;
+  letter-spacing:-.04em!important;
+  line-height:1!important;
+  color:var(--wp-cream)!important;
+  position:relative!important;
+}
+.hr-head h2::after{content:"";display:block;width:58px;height:7px;margin-top:8px;background:var(--wp-coral)!important;transform:rotate(-1deg)}
+.hr-viewall{
+  font-family:'Bricolage Grotesque',sans-serif!important;
+  font-size:12px!important;font-weight:800!important;
+  color:var(--wp-ink)!important;
+  background:var(--wp-sun)!important;
+  border:2px solid var(--wp-ink)!important;
+  padding:6px 10px!important;
+  text-decoration:none!important;
+  opacity:1!important;
+  box-shadow:3px 3px 0 var(--wp-ink)!important;
+}
+.hr-viewall:hover{background:var(--wp-coral)!important;color:#fff!important}
+.hr-track{gap:20px!important;padding:18px 70px 26px!important;overflow-x:auto!important}
+.hr-arrow{background:var(--wp-ink)!important;border:2px solid var(--wp-sun)!important;border-radius:0!important;color:var(--wp-sun)!important;font-size:28px!important}
+.hr-arrow:hover{background:var(--wp-coral)!important;color:#fff!important}
+.hr-arrow.prev{left:0!important}.hr-arrow.next{right:0!important}
+
+.hr-card{
+  width:172px!important;
+  max-width:210px!important;
+  border:6px solid var(--wp-cream)!important;
+  border-radius:0!important;
+  background:var(--wp-ink)!important;
+  box-shadow:6px 9px 0 rgba(12,10,18,.3)!important;
+  transform:rotate(-1deg)!important;
+}
+.hr-track .hr-card:nth-child(2n){transform:rotate(1.1deg)!important}
+.hr-track .hr-card:nth-child(3n){transform:rotate(-1.7deg)!important}
+.hr-card:hover,.hr-track .hr-card:nth-child(2n):hover,.hr-track .hr-card:nth-child(3n):hover{transform:rotate(0) translateY(-7px)!important}
+.hr-card::before{
+  content:"";position:absolute;z-index:5;top:-10px;left:50%;
+  width:58px;height:16px;background:rgba(255,197,49,.9);
+  transform:translateX(-50%) rotate(-3deg);box-shadow:0 1px 3px rgba(0,0,0,.2);
+}
+.hr-card::after{background:linear-gradient(180deg,transparent 50%,rgba(12,10,18,.82) 100%)!important}
+.hr-tag{border-radius:0!important;font-family:'Bricolage Grotesque',sans-serif!important;font-size:10px!important;letter-spacing:.06em!important;text-transform:uppercase!important}
+.hr-tag.red{background:var(--wp-coral)!important;color:#fff!important}
+.hr-tag.blue{background:var(--wp-blue-deep)!important;color:#fff!important}
+.hr-tag.green{background:var(--wp-sun)!important;color:var(--wp-ink)!important}
+.hr-tag.ongoing{background:var(--wp-cream)!important;color:var(--wp-ink)!important}
+.hr-title{font-family:'Bricolage Grotesque',sans-serif!important;font-size:14px!important;line-height:1.15!important;text-shadow:0 2px 5px rgba(0,0,0,.9)!important}
+
+.hr-wrap #homeRows > .hr-section:first-child .hr-arrow{display:none!important}
+.hr-top-item{width:260px!important;height:150px!important}
+.hr-top-num{
+  font-family:'Bricolage Grotesque',sans-serif!important;
+  font-size:170px!important;
+  line-height:.8!important;
+  color:var(--wp-sun)!important;
+  -webkit-text-stroke:3px var(--wp-ink)!important;
+  letter-spacing:-14px!important;
+  bottom:-14px!important;
+}
+.hr-top-item.n10 .hr-top-num{font-size:138px!important;letter-spacing:-18px!important}
+.hr-top-poster{
+  height:100%!important;
+  width:auto!important;
+  border:5px solid var(--wp-cream)!important;
+  border-radius:0!important;
+  box-shadow:6px 8px 0 rgba(12,10,18,.32)!important;
+  transform:rotate(1.4deg)!important;
+}
+.hr-ep{border:5px solid var(--wp-cream)!important;border-radius:0!important;box-shadow:6px 8px 0 rgba(12,10,18,.3)!important}
+.hr-ep-title{font-family:'Bricolage Grotesque',sans-serif!important}
+.hr-ep-chip{background:var(--wp-sun)!important;color:var(--wp-ink)!important;border-radius:0!important;font-family:'Bricolage Grotesque',sans-serif!important}
+@media(min-width:768px){.hr-top-item{width:300px!important;height:160px!important}.hr-top-num{font-size:188px!important}}
+@media(max-width:520px){.hr-top-item{width:232px!important;height:132px!important}.hr-top-num{font-size:136px!important}}
+
+/* ─── footer ─────────────────────────────────────────────────── */
+.site-footer{background:var(--wp-blue-deep)!important;border-top:3px solid var(--wp-ink)!important;color:var(--wp-cream)!important}
+.footer-copy,.site-footer a{color:var(--wp-cream)!important}
+
+/* ─── overlays: paint them as paper sheets ───────────────────── */
+.search-popup{
+  background:var(--wp-paper)!important;
+  border:3px solid var(--wp-ink)!important;
+  border-radius:0!important;
+  box-shadow:8px 8px 0 var(--wp-coral)!important;
+  color:var(--wp-ink)!important;
+}
+.search-popup-input{background:#fff!important;border:2px solid var(--wp-ink)!important;border-radius:0!important;color:var(--wp-ink)!important;font-family:'Karla',sans-serif!important}
+.search-popup-close{background:transparent!important;border:2px solid var(--wp-ink)!important;border-radius:0!important}
+.search-popup-close svg{stroke:var(--wp-ink)!important}
+.search-count-pill{color:var(--wp-ink)!important}
+.menu-drawer.menu-dd{background:var(--wp-ink)!important;border-top:3px solid var(--wp-sun)!important}
+.mdd-row{font-family:'Bricolage Grotesque',sans-serif!important;color:var(--wp-cream)!important;border-bottom-color:rgba(248,240,218,.14)!important}
+.mdd-row svg{fill:var(--wp-cream)!important}
+.mdd-sub{background:var(--wp-ink)!important}
+.age-modal{background:rgba(12,10,18,.84)!important}
+.age-card{
+  background:var(--wp-paper)!important;
+  border:3px solid var(--wp-ink)!important;
+  border-radius:0!important;
+  box-shadow:10px 10px 0 var(--wp-coral)!important;
+  color:var(--wp-ink)!important;
+  animation:none!important;
+}
+.age-icon-ring{border-color:var(--wp-coral)!important;box-shadow:none!important;border-radius:0!important;transform:rotate(45deg)}
+.age-icon-ring.d2{border-color:var(--wp-ink)!important;border-radius:0!important}
+.age-icon svg{stroke:var(--wp-coral)!important}
+.age-attention,.age-title,.age-desc,.age-rated,.age-safety{color:var(--wp-ink)!important}
+.age-desc span{color:var(--wp-coral-deep)!important}
+.age-btn{
+  background:var(--wp-coral)!important;
+  border:2px solid var(--wp-ink)!important;
+  border-radius:0!important;
+  box-shadow:4px 4px 0 var(--wp-ink)!important;
+  color:#fff!important;
+  font-family:'Bricolage Grotesque',sans-serif!important;
+  text-transform:uppercase!important;
+}
+.age-btn svg{stroke:#fff!important}
+.auth-sheet{background:var(--wp-paper)!important;border:3px solid var(--wp-ink)!important;border-radius:0!important;color:var(--wp-ink)!important}
+.auth-tab{color:var(--wp-ink)!important}
+.auth-tab.active{color:var(--wp-coral-deep)!important}
+.auth-field label{color:var(--wp-ink)!important}
+.auth-submit{background:var(--wp-coral)!important;color:#fff!important;border:2px solid var(--wp-ink)!important;border-radius:0!important}
+
+/* ─── reduced motion ─────────────────────────────────────────── */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
