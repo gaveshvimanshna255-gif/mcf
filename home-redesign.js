@@ -113,3 +113,37 @@ openDetail = function(el){
     } catch (_) { loaded = false; }
   }).observe(popup, {attributes:true, attributeFilter:['class']});
 })();
+
+// Premium login popup
+(function(){
+  const modal = document.getElementById('authModal');
+  if (!modal) return;
+  const sheet = modal.querySelector('.auth-sheet'), tabs = sheet.querySelector('.auth-tabs');
+  tabs.insertAdjacentHTML('beforebegin', '<button type="button" class="rd-x" aria-label="Close" onclick="closeAuthModal()">✕</button><div class="rd-mark">M</div><h2 id="rdHi">Welcome Back</h2><p id="rdSub">Sign in to continue your movie experience.</p>');
+  ['loginPassword','regPassword'].forEach(id => {
+    const inp = document.getElementById(id); if (!inp) return;
+    const wrap = document.createElement('div'); wrap.className = 'rd-pw'; inp.before(wrap); wrap.append(inp);
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Show';
+    b.onclick = () => { const show = inp.type === 'password'; inp.type = show ? 'text' : 'password'; b.textContent = show ? 'Hide' : 'Show'; };
+    wrap.append(b);
+  });
+  const status = document.getElementById('loginStatus');
+  status.insertAdjacentHTML('beforebegin', '<button type="button" class="rd-forgot">Forgot Password?</button>');
+  sheet.querySelector('.rd-forgot').onclick = async function(){
+    const email = document.getElementById('loginEmail').value.trim();
+    if (!email) { status.textContent = 'Enter your email first'; return; }
+    this.disabled = true;
+    try {
+      const r = await fetch('/api/auth', {method:'POST', headers:{'Content-Type':'application/json','X-Frontend-Access':'true'}, body:JSON.stringify({action:'reset', email})});
+      status.textContent = r.ok ? 'Reset link sent. Check your email.' : 'Could not send the reset email.';
+    } catch (_) { status.textContent = 'Network error. Try again.'; }
+    this.disabled = false;
+  };
+  document.getElementById('loginBtn').textContent = 'Sign In';
+  const swap = switchAuthTab;
+  switchAuthTab = function(tab){
+    swap(tab);
+    document.getElementById('rdHi').textContent = tab === 'login' ? 'Welcome Back' : 'Create Account';
+    document.getElementById('rdSub').textContent = tab === 'login' ? 'Sign in to continue your movie experience.' : 'Join MovieManiaLK in a few seconds.';
+  };
+})();
