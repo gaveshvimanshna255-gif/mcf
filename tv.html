@@ -1041,6 +1041,18 @@ async function fetchTmdbEpisodeStills(m) {
             if (/\.(mkv|mp4|avi|webm)\b|\b(480|720|1080|2160)p\b|web-?rip|web-?dl|blu-?ray|x26[45]|10bit/i.test(cur)) node.textContent = te.name;
           }
         } catch(_) {}
+        // Fill episode details (overview / runtime / air date) from TMDB when missing
+        try {
+          const own = (s.episodes || []).find(e => Number(e.ep) === Number(epNum)) || {};
+          const dEl = document.getElementById(`epDesc-${si}-${epNum}`);
+          if (dEl && !dEl.textContent.trim() && te.overview) dEl.textContent = te.overview;
+          const mEl = document.getElementById(`epMeta-${si}-${epNum}`);
+          if (mEl) {
+            const rt = own.runtime || own.duration || te.runtime;
+            const dt = own.airDate || te.air_date;
+            mEl.innerHTML = (rt ? `<span class="tvx-ep-rt">${esc(rt)}${/^\d+$/.test(String(rt)) ? 'm' : ''}</span>` : '') + esc(tvxDate(dt));
+          }
+        } catch(_) {}
         if (!te.still_path) return;
         const stillUrl = TMDB_IMG + 'w300' + te.still_path;
         const thumbEl = document.getElementById(`epThumb-${si}-${epNum}`);
@@ -1179,7 +1191,8 @@ function tvxShareHTML(plainTitle, poster){
 function buildTvLayout(m, o){
   const seasons = m.seasons || [];
   const yr = m.year ? ` (${esc(m.year)})` : '';
-  const h1 = `${esc(m.title || 'TV Series')}${yr} Sinhala Subtitles | \u0DC3\u0DD2\u0D82\u0DC4\u0DBD \u0D8B\u0DB4\u0DC3\u0DD2\u0DBB\u0DD0\u0DC3\u0DD2`;
+  const h1 = `${esc(m.title || 'TV Series')}${yr}`;
+  const h1full = h1 + ' Sinhala Subtitles | \u0DC3\u0DD2\u0D82\u0DC4\u0DBD \u0D8B\u0DB4\u0DC3\u0DD2\u0DBB\u0DD0\u0DC3\u0DD2';
   const plainTitle = `${m.title || 'TV Series'}${m.year ? ' ('+m.year+')' : ''}`;
   const saved = (typeof watchlist !== 'undefined' && watchlist.indexOf(m.id) > -1);
   let watched = false;
@@ -1209,7 +1222,7 @@ function buildTvLayout(m, o){
         </div>
         <div class="tvx-ep-info">
           <div class="tvx-ep-title" id="epTitle-${si}-${ep.ep}">${esc(ep.title || 'Episode '+(ep.ep != null ? ep.ep : epIdx+1))}${hasPlay ? '<span class="tvx-ep-flag" title="Watch online"></span>' : ''}</div>
-          ${(ep.desc||ep.description||ep.overview) ? `<div class="tvx-ep-desc">${esc(ep.desc||ep.description||ep.overview)}</div>` : ''}
+          <div class="tvx-ep-desc" id="epDesc-${si}-${ep.ep}">${esc(ep.desc||ep.description||ep.overview||'')}</div>
           <div class="tvx-ep-date" id="epMeta-${si}-${ep.ep}">${(ep.runtime||ep.duration) ? `<span class="tvx-ep-rt">${esc(ep.runtime||ep.duration)}${/^\d+$/.test(String(ep.runtime||ep.duration)) ? 'm' : ''}</span>` : ''}${esc(tvxDate(ep.airDate))}</div>
         </div>
       </div>`;
@@ -1277,7 +1290,7 @@ function buildTvLayout(m, o){
   <div class="tvx" id="tvxRoot">
     <a class="tvx-back" href="/" aria-label="Back to home"><svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>BACK TO HOME</a>
     <nav class="tvx-crumb" aria-label="Breadcrumb">
-      <a href="/">Home</a><i>/</i><a href="/tv-series">TV Shows</a><i>/</i><b>${h1}</b>
+      <a href="/">Home</a><i>/</i><a href="/tv-series">TV Shows</a><i>/</i><b>${h1full}</b>
     </nav>
 
     <div class="tvx-player" id="tvxPlayer">
@@ -1404,7 +1417,32 @@ function tvxScroll(id, dir){
   if (t) t.scrollBy({ left: dir * t.clientWidth * 0.8, behavior: 'smooth' });
 }
 
+async function tvxFixCast(){
+  const items = document.querySelectorAll('#dpCastRow .dp-cast-item');
+  for (const it of items) {
+    const img = it.querySelector('img.dp-cast-avatar');
+    if (img && img.complete && img.naturalWidth > 0) continue;
+    if (img && !img.complete) continue; // still loading
+    const name = (it.querySelector('.dp-cast-name') || {}).textContent;
+    if (!name) continue;
+    try {
+      const d = await tmdbFetch('/search/person?query=' + encodeURIComponent(name));
+      const pp = d && d.results && d.results[0] && d.results[0].profile_path;
+      if (!pp) continue;
+      const wrap = it.querySelector('.dp-cast-avatar-wrap');
+      const fb = it.querySelector('.dp-cast-fallback');
+      const n = document.createElement('img');
+      n.className = 'dp-cast-avatar'; n.alt = name; n.loading = 'lazy';
+      n.onload = () => { if (fb) fb.style.display = 'none'; };
+      n.src = TMDB_IMG + 'w185' + pp;
+      if (img) img.remove();
+      wrap.insertBefore(n, wrap.firstChild);
+    } catch(_) {}
+  }
+}
+
 function tvxInit(){
+  setTimeout(tvxFixCast, 1200);
   // stills: auto-scroll + dots that follow the scroll position
   const track = document.getElementById('tvxStillsTrack');
   const dotsWrap = document.getElementById('tvxDots');
