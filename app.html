@@ -127,7 +127,7 @@
 
 <link href="/css/auth-ui.css?v=1" rel="stylesheet">
 <script src="/auth-ui.js?v=1"></script>
-<link href="/css/home-redesign.css?v=1" rel="stylesheet">
+<link href="/css/home-redesign.css?v=2" rel="stylesheet">
 </head>
 <body>
 <!-- MM MAIN BOOT LOADER — paints immediately on load -->
@@ -192,9 +192,7 @@ setTimeout(hideBootLoader, 4000); // safety net — never trap the user on the l
 
   <nav class="topnav topnav-over-hero" id="mainTopnav">
     <div class="nav-left">
-      <button class="nav-icon-btn menu" aria-label="Menu" onclick="openMenuDrawer()">
-        <svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
-      </button>
+      
       <div class="nav-logo">
         <div class="logo-mark">M</div>
         <div class="logo-text">
@@ -206,6 +204,9 @@ setTimeout(hideBootLoader, 4000); // safety net — never trap the user on the l
     <div class="nav-icons">
       <button class="nav-icon-btn search" aria-label="Search" onclick="openSearchPopup()">
         <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <button class="nav-icon-btn menu" aria-label="Menu" onclick="openMenuDrawer()">
+        <svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
       </button>
       <div id="accountSlot">
         <button class="nav-icon-btn account" aria-label="Login" onclick="openAuthModal()">
@@ -1231,7 +1232,7 @@ function renderGrid(){
   // Full render (initial load / filter switch). No per-card animation needed here
   // beyond a subtle first-paint stagger — keeps existing card design intact.
   // Listing pages (/movie, /tv) use the same clean poster cards as the home rows.
-  grid.innerHTML = MOVIES.map(m => (IS_LISTING_PAGE && typeof hrCard === 'function') ? hrCard(m) : cardHTML(m, -1)).join('');
+  grid.innerHTML = MOVIES.map(m => cardHTML(m, -1)).join('');
   // Gentle entrance for the whole batch without changing layout
   requestAnimationFrame(()=>{
     grid.classList.remove('grid-enter');
@@ -5251,6 +5252,6 @@ function dpOpenSettings() {
 
     
   </script>
-<script src="/home-redesign.js?v=1"></script>
+<script src="/home-redesign.js?v=2"></script>
 </body>
 </html>
