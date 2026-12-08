@@ -1,0 +1,20 @@
+{
+  "rules": {
+    "admin": {
+      ".read": "auth != null && auth.uid == 'REPLACE_WITH_SERVER_UID'",
+      ".write": "auth != null && auth.uid == 'REPLACE_WITH_SERVER_UID'"
+    },
+    "adminSecurity": {
+      ".read": "auth != null && auth.uid == 'REPLACE_WITH_SERVER_UID'",
+      ".write": "auth != null && auth.uid == 'REPLACE_WITH_SERVER_UID'"
+    },
+    "movieDrafts": {
+      ".read": "auth != null && auth.uid == 'REPLACE_WITH_SERVER_UID'",
+      ".write": "auth != null && auth.uid == 'REPLACE_WITH_SERVER_UID'"
+    },
+    "movies": {
+      ".read": true,
+      ".write": "auth != null && auth.uid == 'REPLACE_WITH_SERVER_UID'"
+    }
+  }
+}
