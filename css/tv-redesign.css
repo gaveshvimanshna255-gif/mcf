@@ -1,0 +1,165 @@
+/* ═══ TV DETAILS — rounded dark-card redesign (tv.html) · loaded after inline tvx styles ═══ */
+body{background:#000}
+#movieContent.dp-wrap{background:#000}
+.tvx{--tvx-line:rgba(255,255,255,.07);--tvx-mute:rgba(255,255,255,.6);--tvx-card:#0b0b0c;--rd-red:#e11d2e;
+  display:flex;flex-direction:column;max-width:760px;padding:84px 24px 48px;font-family:'Poppins','Noto Sans Sinhala','Manrope',system-ui,sans-serif;color:#fff}
+.tvx>*{order:50;min-width:0}
+/* flow order */
+.tvx-back{order:1}.tvx-crumb{order:2}.tvx-poster{order:3}.tvx-h1{order:4}.tvx-chips{order:5}
+.tvx-rate{order:6}.tvx-views{order:7}
+.tvx>.tvx-actions{order:8}.tvx>.tvx-player{order:9}.tvx>.player-notice{order:9}.tvx>#dpStreamSection{order:9}
+.tvx-genres{order:10}.tvx-desc{order:11}.tvx-credits{order:12}.tvx-ad{order:13}
+.tvx>.tvx-stills{order:20}
+.tvx>section[aria-label="Top cast"]{order:21}
+.tvx>#dpSeasonsWrap{order:22}
+.tvx>section[aria-label="Links"]{order:23}
+.tvx>section[aria-label="You may also like"]{order:24}
+.tvx>section[aria-label="Comments"]{order:25}
+.tvx>.tvx-tags{order:30}.tvx>.tvx-share{order:31}
+
+/* back pill */
+.tvx-back{align-self:flex-start;display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 26px 0 22px;margin:0 0 26px;border:1px solid var(--tvx-line);border-radius:999px;background:#0b0b0c;font-size:14px;font-weight:700;letter-spacing:2px;color:#fff;transition:background-color .15s}
+.tvx-back:hover{background:#17171a}
+.tvx-back svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tvx-crumb{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* poster + title */
+.tvx-poster{align-self:center;width:min(66%,300px);margin:6px 0 26px;position:relative}
+.tvx-poster::before{content:"";position:absolute;inset:-8% -14% -4%;background:radial-gradient(closest-side,rgba(225,29,46,.28),transparent 72%);z-index:0;pointer-events:none}
+.tvx-poster img{position:relative;z-index:1;display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:34px;border:1px solid rgba(255,255,255,.1);background:#17101a}
+.tvx-h1{text-align:center;margin:0 0 18px;font-size:clamp(24px,7vw,38px);font-weight:800;line-height:1.22;letter-spacing:-.4px}
+
+/* chips */
+.tvx-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:0 0 22px}
+.tvx-chip{display:inline-flex;align-items:center;gap:9px;height:46px;padding:0 20px;border:1px solid var(--tvx-line);border-radius:999px;background:#0b0b0c;font-size:16px;font-weight:600}
+.tvx-chip svg{width:18px;height:18px;fill:none;stroke:#ff4d57;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tvx-chip-rate{gap:10px;padding-left:10px}
+.tvx-chip-rate b{background:#f5c518;color:#000;border-radius:6px;padding:3px 8px;font-size:15px;font-weight:800;line-height:1.2}
+.tvx-rate,.tvx-views{display:none}   /* rating now lives in chips */
+.tvx-genres{display:none}
+
+/* actions */
+.tvx-actions{justify-content:center;flex-wrap:wrap;gap:10px;margin:0 0 24px}
+.tvx-actions .sp{display:none}
+.tvx-watch{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 28px;border:0;border-radius:999px;background:var(--rd-red);color:#fff;font:700 16px 'Poppins',sans-serif;cursor:pointer;box-shadow:0 8px 28px -8px rgba(225,29,46,.7);transition:transform .1s,background-color .15s}
+.tvx-watch svg{width:20px;height:20px;fill:#fff}
+.tvx-watch:hover{background:#c8101f}.tvx-watch:active{transform:scale(.97)}
+.tvx-act{width:52px;height:52px;border:1px solid var(--tvx-line);background:#0b0b0c}
+.tvx-act svg{width:20px;height:20px}
+.tvx-act[aria-label="Fullscreen"]{display:none}
+.tvx-act:hover{background:#17171a;border-color:rgba(255,255,255,.2)}
+.tvx-act.on{background:var(--rd-red);border-color:var(--rd-red)}
+/* old backdrop+play block is replaced by the poster / Watch now button; real stream player stays */
+.tvx>.tvx-player{display:none}
+#dpStreamSection{margin:0 0 22px;border-radius:28px;overflow:hidden}
+.tvx>.player-notice{border-radius:22px}
+
+/* description */
+.tvx-desc{font-size:17px;line-height:1.95;color:#fff;max-width:none;margin:6px 0 24px}
+.tvx-desc p{margin:0 0 22px}
+.tvx-credits{justify-content:center;gap:12px;margin:0 0 30px}
+.tvx-credit{display:inline-flex;align-items:center;gap:14px;padding:12px 28px 12px 14px;border:1px solid var(--tvx-line);border-radius:999px;background:#0b0b0c}
+.tvx-credit i{width:48px;height:48px;border-radius:50%;background:#1b1b1e;display:grid;place-items:center;flex-shrink:0}
+.tvx-credit i svg{width:20px;height:20px;fill:none;stroke:rgba(255,255,255,.75);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tvx-credit em{font-style:normal;display:flex;flex-direction:column;font-size:11.5px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--tvx-mute);line-height:1.5}
+.tvx-credit em b{font-size:17px;font-weight:700;letter-spacing:0;text-transform:none;color:#fff}
+
+/* section headings */
+.tvx-sec{border-top:0;padding-top:0;margin:34px 0 0}
+.tvx-h2{font-size:20px;font-weight:700;letter-spacing:3px;text-transform:uppercase;gap:14px;margin:0 0 18px}
+.tvx-h2 svg{width:24px;height:24px;stroke:#fff}
+#dpCommentsHead{font-size:30px;letter-spacing:0;text-transform:none;font-weight:800;gap:14px}
+#dpCommentCount{display:inline-grid;place-items:center;min-width:44px;height:36px;padding:0 12px;border-radius:999px;background:var(--rd-red);color:#fff;font-size:17px;font-weight:700}
+#dpCommentCount:empty{display:none}
+.tvx-sec[aria-label="You may also like"] .tvx-h2,.tvx-sec[aria-label="Links"] .tvx-h2{text-transform:none;letter-spacing:0;font-size:26px;font-weight:800}
+
+/* stills */
+.tvx-stills{margin:6px 0 34px}
+.tvx-stills::before{content:"STILLS";display:block;margin:0 0 18px;font-size:20px;font-weight:700;letter-spacing:3px}
+.tvx .tvx-stills-track{gap:14px}
+.tvx .tvx-stills-track img{flex:0 0 78%;width:78%;border-radius:28px;border:1px solid var(--tvx-line);aspect-ratio:16/10}
+@media(min-width:700px){.tvx .tvx-stills-track img{flex-basis:calc(50% - 7px);width:calc(50% - 7px)}}
+.tvx-dots i{background:#2c2c30}.tvx-dots i.on{background:#fff}
+
+/* cast */
+.tvx .dp-cast-row{gap:22px}
+.tvx .dp-cast-item{flex:0 0 120px}
+.tvx .dp-cast-avatar-wrap,.tvx .dp-cast-avatar,.tvx .dp-cast-fallback{width:116px!important;height:116px!important}
+.tvx .dp-cast-avatar,.tvx .dp-cast-fallback{border:3px solid #2a2a30}
+.tvx .dp-cast-name{margin-top:12px;font-size:16px;font-weight:700}
+.tvx .dp-cast-role{display:block;margin-top:3px;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--tvx-mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tvx .dp-cast-scrollbar{height:5px;margin:8px 0 0;background:#161214}
+.tvx .dp-cast-scrollbar-fill{background:#a32127}
+
+/* seasons: pills + episode cards */
+.tvx>#dpSeasonsWrap{margin:34px 0 0}
+.tvx-season-tabs{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 20px;scrollbar-width:none}
+.tvx-season-tabs::-webkit-scrollbar{display:none}
+.tvx-season-tabs .dp-season-tab{flex:0 0 auto;height:56px;padding:0 34px;border:1px solid var(--tvx-line);border-radius:999px;background:#0b0b0c;color:rgba(255,255,255,.8);font:700 18px 'Poppins',sans-serif;cursor:pointer;transition:background-color .15s}
+.tvx-season-tabs .dp-season-tab.active{background:var(--rd-red);border-color:var(--rd-red);color:#fff;box-shadow:0 10px 30px -10px rgba(225,29,46,.7)}
+.tvx-eps.active{display:flex;flex-direction:column;gap:18px}
+.tvx-eps .tvx-ep:first-child{margin-top:0;border-top:1px solid var(--tvx-line)}
+.tvx-ep{align-items:flex-start;gap:18px;padding:22px;border:1px solid var(--tvx-line);border-radius:30px;background:#070708}
+.tvx-ep:hover{background:#101012}
+.tvx-ep-n{position:absolute;z-index:2;left:10px;top:10px;flex:none;padding:4px 10px;border-radius:10px;background:rgba(10,10,12,.82);font-size:13px;font-weight:800;line-height:1.3}
+.tvx-ep-thumb{flex:0 0 min(38%,170px);aspect-ratio:1.38;border-radius:20px}
+.tvx-ep-thumb{position:relative}
+.tvx-ep-n{display:none}
+.tvx-ep-thumb::after{content:attr(data-ep);position:absolute;left:10px;top:10px;padding:4px 10px;border-radius:10px;background:rgba(10,10,12,.82);font-size:13px;font-weight:800}
+.tvx-ep-title{font-size:20px;font-weight:700;text-transform:none;letter-spacing:0;line-height:1.25}
+.tvx-ep-desc{margin-top:8px;font-size:16px;line-height:1.5;color:var(--tvx-mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tvx-ep-date{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:16px;font-weight:600;color:rgba(255,255,255,.72)}
+.tvx-ep-rt::before{content:"◷ "}
+.tvx-ep.cur{background:var(--rd-red)}
+
+/* links */
+.tvx-link{border-radius:22px;padding:16px 20px;background:#070708}
+.tvx-link span{font-size:16px}
+
+/* similar */
+.tvx-sim-card{border-radius:22px;border:1px solid var(--tvx-line)}
+.tvx-arrow{border-radius:50%!important;width:40px;height:40px}
+.tvx-arrow.l{left:6px}.tvx-arrow.r{right:6px}
+
+/* tags + share */
+.tvx-tags{justify-content:flex-start;border-top:1px solid var(--tvx-line);margin-top:34px}
+.tvx-tag{border-radius:999px;padding:8px 16px}
+.tvx-share{border-color:var(--tvx-line)}
+.tvx-share a{border-radius:12px}
+
+/* comments */
+.tvx-cform{padding:28px;border:1px solid var(--tvx-line);border-radius:36px;background:#070708;gap:14px}
+.tvx-cform::before{content:"Add a comment";font-size:24px;font-weight:800;margin-bottom:4px}
+.tvx-cform textarea,.tvx-cform input[type=text],.tvx-cform input[type=email]{background:#000;border:1px solid var(--tvx-line);border-radius:26px;padding:20px 24px;font-size:17px;color:#fff}
+.tvx-cform textarea{min-height:150px}
+.tvx-cform textarea:focus,.tvx-cform input:focus{outline:2px solid rgba(225,29,46,.8)}
+.tvx-csave{font-size:14px;color:var(--tvx-mute)}
+.tvx-cpost{padding:20px 34px;border-radius:24px;font-size:18px;font-weight:700;background:var(--rd-red)}
+#dpCommentsList{margin-top:30px}
+#dpCommentsList .dp-comment-item{display:flex;gap:16px;padding:0 0 26px;border:0;position:relative}
+#dpCommentsList .dp-comment-avatar{width:62px;height:62px;border-radius:50%;font-size:24px;font-weight:700;color:#fff;background:linear-gradient(135deg,#9b1c4a,#5b1f6a)}
+#dpCommentsList .dp-comment-body{padding:0;background:none}
+#dpCommentsList .dp-comment-name{display:inline;font-size:19px;font-weight:700;margin-right:10px}
+#dpCommentsList .dp-comment-time{display:inline;font-size:15px;color:var(--tvx-mute)}
+#dpCommentsList .dp-comment-text{margin:0;font-size:19px;line-height:1.5}
+/* bubble: name+text in a card */
+#dpCommentsList .dp-comment-body>.dp-comment-name,#dpCommentsList .dp-comment-body>.dp-comment-text{background:#0b0b0c}
+#dpCommentsList .dp-comment-body{display:flex;flex-direction:column;border:1px solid var(--tvx-line);border-radius:28px;background:#0b0b0c;padding:20px 24px}
+#dpCommentsList .dp-comment-name{order:0;display:block;margin:0 0 6px}
+#dpCommentsList .dp-comment-time{order:1;display:block;margin:10px 0 0;font-size:13px}
+#dpCommentsList .dp-comment-text{order:0}
+
+@media(max-width:480px){
+  .tvx{padding:78px 16px 40px}
+  .tvx-ep{padding:16px;gap:14px;border-radius:26px}
+  .tvx-ep-title{font-size:18px}
+  .tvx-ep-desc,.tvx-ep-date{font-size:14px}
+  .tvx-cform{padding:20px;border-radius:30px}
+}
+
+/* polish */
+.tvx{padding-top:96px}
+.tvx-watch{flex:1 1 100%;justify-content:center}
+.tvx-actions{gap:12px}
+#dpCommentsList .dp-comment-avatar{font-family:'Poppins',sans-serif}
+@media(max-width:480px){.tvx{padding-top:92px}}

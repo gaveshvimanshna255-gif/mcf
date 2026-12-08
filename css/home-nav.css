@@ -1,0 +1,14 @@
+/* Home-page nav bar (copied from home-redesign.css) for details pages */
+#mainTopnav .logo-tag{display:none!important}
+#mainTopnav .nav-icons{display:flex;gap:11px;align-items:center}
+#mainTopnav .logo-mark{background:#e11d2e!important;color:#fff!important;width:34px!important;height:34px!important;border-radius:9px!important;font-size:23px!important;font-weight:900!important;display:flex;align-items:center;justify-content:center}
+#mainTopnav .nav-logo{gap:9px!important}
+#mainTopnav .logo-title{font-family:Roboto,system-ui,-apple-system,sans-serif!important;font-weight:800!important;color:#fff!important;letter-spacing:0!important;font-size:17px!important;white-space:nowrap}
+#mainTopnav .logo-title span{color:#ff3d4a!important}
+#mainTopnav .nav-icon-btn{background:rgba(255,255,255,.1)!important;border:0!important}
+#mainTopnav .nav-icon-btn.search,#mainTopnav .nav-icon-btn.menu{width:37px!important;height:37px!important;border-radius:11px!important}
+#mainTopnav .nav-icon-btn.search svg,#mainTopnav .nav-icon-btn.menu svg{width:19px!important;height:19px!important;stroke-width:2.2!important}
+#mainTopnav .nav-icon-btn.menu,#mainTopnav #accountSlot{order:0}
+#mainTopnav .rd-login{background:#ffa01c;color:#111;border:0;border-radius:11px;height:38px;padding:0 14px;font:700 14px Roboto,system-ui,sans-serif;cursor:pointer}
+@media(max-width:699px){#mainTopnav{padding-left:16px!important;padding-right:16px!important}}
+@media(min-width:700px){#mainTopnav .logo-mark{width:40px!important;height:40px!important;border-radius:12px!important}#mainTopnav .rd-login{height:42px;padding:0 16px;border-radius:14px}}
