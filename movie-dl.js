@@ -110,12 +110,40 @@
       '<p class="cvq-note">Pick any quality, then any option: Direct, Telegram or WhatsApp.</p></div>';
   };
 
+  /* 3 · SUBTITLES download box (Sinhala subtitle) ---------------------------- */
+  function buildSubs() {
+    var m = typeof _currentMovie !== 'undefined' ? _currentMovie : null;
+    if (!m || document.getElementById('dpSubWrap')) return;
+    if (m.type === 'tv' || m.type === 'series') return;
+    var url = m.dlSubUrl || m.subUrl;
+    if (!url) return;
+    var anchor = document.getElementById('dpDlWrap') || document.getElementById('dpSimHead') || document.getElementById('dpCommentsHead');
+    if (!anchor) return;
+    var by = String(m.subBy || 'Movie Mania LK').toUpperCase();
+    var box = document.createElement('div');
+    box.className = 'dp-dl-wrap dp-sub-wrap';
+    box.id = 'dpSubWrap';
+    box.innerHTML =
+      '<div class="dp-dl-header"><div class="dp-dl-header-icon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 11h4M13 11h5M6 15h7M16 15h2"/></svg></div><div class="dp-dl-header-label">SUBTITLES</div></div>' +
+      '<div class="dp-dl-card dp-sub-card" role="button" tabindex="0" onclick="doDownload(\'' + ea(url) + '\',null,null,null,null,true)">' +
+      '<div class="dp-dl-inner"><div class="dp-sub-qbox"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>' +
+      '<div class="dp-dl-info"><div class="dp-sub-label">Sinhala Subtitle</div><div class="dp-sub-by">BY ' + e(by) + '</div></div></div>' +
+      '<div class="dp-dl-btn dp-sub-btn">' + IC.dl + '</div></div>';
+    if (anchor.id === 'dpDlWrap') anchor.insertAdjacentElement('afterend', box);
+    else anchor.parentNode.insertBefore(box, anchor);
+  }
+  var _origGoSub = window.dpGoSub;
+  window.dpGoSub = function () {
+    if (document.getElementById('dpSubWrap') && typeof dpScrollTo === 'function') return dpScrollTo('dpSubWrap');
+    return _origGoSub && _origGoSub();
+  };
+
   var busy = false;
   new MutationObserver(function () {
     if (busy) return;
     busy = true;
-    try { buildCards(); } catch (err) { /* keep the page working */ }
+    try { buildCards(); buildSubs(); } catch (err) { /* keep the page working */ }
     busy = false;
   }).observe(root, { childList: true, subtree: true });
-  try { buildCards(); } catch (err) {}
+  try { buildCards(); buildSubs(); } catch (err) {}
 })();
