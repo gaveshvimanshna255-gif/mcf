@@ -58,8 +58,9 @@
       var gid = Object.keys(_dlGroupsById).find(function (k) { return _dlGroupsById[k] === d; });
       if (!gid) { gid = 'cq' + i; _dlGroupsById[gid] = d; }
       var res = resOf(d), k = keyOf(res), fhd = k === '1080' || k === '2160';
-      var codec = d.codec ? '<span class="dp-dl-chip ' + (/265|hevc/i.test(d.codec) ? 'hevc' : 'h264') + '">' + e(d.codec) + '</span>' : '';
-      var size = d.size ? '<span class="dp-dl-size">' + e(d.size) + '</span>' : '';
+      var cpu = '<svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg>';
+      var codec = d.codec ? '<span class="dp-dl-chip ' + (/265|hevc/i.test(d.codec) ? 'hevc' : 'h264') + '">' + cpu + e(d.codec) + '</span>' : '';
+      var size = d.size ? '<span class="dp-dl-size">' + e(d.size) + '</span>' + (codec ? '<span class="dp-dl-sep"></span>' : '') : '';
       html += '<div class="dp-dl-card" role="button" tabindex="0" onclick="doDownload(\'' + ea(firstUrl(d)) + '\',\'' + ea(res) + '\',\'' + ea(d.size || '') + '\',\'DL SERVER 1\',\'' + gid + '\')">' +
         '<div class="dp-dl-inner"><div class="dp-dl-qbox' + (fhd ? ' fhd' : '') + '"><div class="dp-dl-qtype">' + (TIER[k] || 'HD') + '</div><div class="dp-dl-qres">' + e(res) + '</div></div>' +
         '<div class="dp-dl-info"><div class="dp-dl-title-row"><span class="dp-dl-label">Download</span><span class="dp-dl-tag">' + e(d.quality || m.quality || 'WEB-DL') + '</span></div>' +
@@ -68,7 +69,7 @@
     });
     wrap.className = 'dp-dl-wrap';
     wrap.setAttribute('data-cvq', '1');
-    wrap.innerHTML = '<div class="dp-dl-header"><div class="dp-dl-header-icon">' + IC.drive + '</div><div class="dp-dl-header-label">SELECT QUALITY</div></div><div class="dp-dl-list">' + html + '</div>';
+    wrap.innerHTML = '<div class="dp-dl-header"><div class="dp-dl-header-icon">' + IC.drive + '</div><div class="dp-dl-header-label">SELECT QUALITY</div><span class="dp-dl-info-btn" title="Pick a quality, then choose Direct, Telegram or WhatsApp on the next page">i</span></div><div class="dp-dl-list">' + html + '</div>';
   }
 
   /* 2 · final download page: every quality, three ways each ----------------- */
