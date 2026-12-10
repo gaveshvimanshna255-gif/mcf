@@ -33,6 +33,8 @@
     try { if (typeof _gatewayTimer !== 'undefined' && _gatewayTimer) clearInterval(_gatewayTimer); } catch (_) {}
   }
 
+  var BRAND = '<span class="dlx-brand"><i>M</i><b>MOVIE MANIA <em>LK</em></b></span>';
+
   var IC = {
     file: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><polygon points="10 12 15 15 10 18 10 12"/></svg>',
     dd: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>',
@@ -48,7 +50,7 @@
     stopTimer();
     el.innerHTML =
       '<div class="dlg-s1 dlx-s1"><section class="dl1-group">' +
-        '<div class="dl1-orbit" aria-hidden="true"><span class="dl1-track"></span><span class="dl1-arc"></span><span class="dl1-arc2"></span><span class="dl1-glow"></span><span class="dl1-logo">M</span></div>' +
+        '<div class="dl1-orbit" aria-hidden="true"><span class="dl1-track"></span><span class="dl1-arc"></span><span class="dl1-arc2"></span><span class="dl1-glow"></span><span class="dlx-ring-brand">' + BRAND + '</span></div>' +
         '<p class="dlx-loading">L O A D I N G</p>' +
         '<div class="dlx-bar"><i id="dlxFill"></i></div>' +
         '<div class="dlx-bar-row"><span>MOVIEMANIA CLOUD</span><b id="dlxPct">0%</b></div>' +
@@ -80,7 +82,7 @@
     var el = document.getElementById('dlGateway');
     el.innerHTML =
       '<div class="dlx-ready">' +
-        '<img class="dlx-logo" src="/logo.png" alt="Movie Mania LK" onerror="this.style.display=\'none\'">' +
+        '<div class="dlx-logo">' + BRAND + '</div>' +
         '<h2>Ready to Download!</h2>' +
         '<button class="dlx-go" type="button" onclick="renderGatewayDownloadPage()">Go to Download page</button>' +
         '<button class="dlx-back-link" type="button" onclick="closeDownloadGateway()">Back to movie</button>' +
@@ -133,5 +135,17 @@
         '</div>' +
       '</div>';
     el.scrollTop = 0;
+  };
+
+  /* ---------- Direct download (no /links/ "Continue" page) ---------- */
+  function goDirect(url) {
+    if (!url) return;
+    try { if (typeof fireAdNetwork === 'function') fireAdNetwork(); } catch (_) {}
+    window.location.href = url;
+  }
+  window.showLinkInterstitial = function (url) { goDirect(url); };
+  window.finalizeDownload = function (url) {
+    var target = url || (typeof _gatewayUrl !== 'undefined' ? _gatewayUrl : '');
+    goDirect(target);
   };
 })();
