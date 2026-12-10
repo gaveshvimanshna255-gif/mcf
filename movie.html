@@ -83,12 +83,14 @@
       href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&display=swap" rel="stylesheet" />
     <link href="/css/style-v6.css?v=1" rel="stylesheet" />
     <link href="/css/details-redesign.css?v=7" rel="stylesheet" />
     <link href="/css/home-nav.css?v=1" rel="stylesheet" />
     <link href="/css/movie-redesign.css?v=1" rel="stylesheet" />
-    <link href="/css/movie-cv.css?v=3" rel="stylesheet" />
+    <link href="/css/movie-cv.css?v=4" rel="stylesheet" />
+    <link href="/css/movie-perf.css?v=1" rel="stylesheet" />
 
     <!-- Inline logo styles (Tailwind conversion) -->
     <style>
@@ -3499,9 +3501,17 @@ function openActorPage(name) {
         dots.className = "dp-stills-dots";
         dots.innerHTML = Array.from({ length: pages }, (_, i) => `<button type="button" aria-label="Slide ${i + 1}" class="${i ? "" : "on"}"></button>`).join("");
         row.after(dots);
+        const dotBtns = dots.querySelectorAll("button");
+        let lastDot = 0, dotRaf = 0;
         const upd = () => {
-          const i = Math.min(pages - 1, Math.round(row.scrollLeft / Math.max(1, row.clientWidth)));
-          dots.querySelectorAll("button").forEach((b, k) => b.classList.toggle("on", k === i));
+          if (dotRaf) return;
+          dotRaf = requestAnimationFrame(() => {
+            dotRaf = 0;
+            const i = Math.min(pages - 1, Math.round(row.scrollLeft / Math.max(1, row.clientWidth)));
+            if (i === lastDot) return;
+            lastDot = i;
+            dotBtns.forEach((b, k) => b.classList.toggle("on", k === i));
+          });
         };
         row.addEventListener("scroll", upd, { passive: true });
         dots.addEventListener("click", (e) => {
@@ -3561,10 +3571,13 @@ function openActorPage(name) {
         );
         fill.style.width = fillW + "px";
         const maxT = trackW - fillW;
+        let castRaf = 0;
         row.onscroll = () => {
-          fill.style.transform = `translateX(${
-            (row.scrollLeft / max) * maxT
-          }px)`;
+          if (castRaf) return;
+          castRaf = requestAnimationFrame(() => {
+            castRaf = 0;
+            fill.style.transform = `translateX(${(row.scrollLeft / max) * maxT}px)`;
+          });
         };
       }
 
@@ -3585,10 +3598,13 @@ function openActorPage(name) {
         );
         fill.style.width = fillW + "px";
         const maxT = trackW - fillW;
+        let colRaf = 0;
         scroll.onscroll = () => {
-          fill.style.transform = `translateX(${
-            (scroll.scrollLeft / max) * maxT
-          }px)`;
+          if (colRaf) return;
+          colRaf = requestAnimationFrame(() => {
+            colRaf = 0;
+            fill.style.transform = `translateX(${(scroll.scrollLeft / max) * maxT}px)`;
+          });
         };
       }
 
@@ -3706,5 +3722,6 @@ function openActorPage(name) {
   <script src="/dl-gateway.js?v=1"></script>
 <script src="/movie-cv.js?v=1"></script>
 <script src="/movie-dl.js?v=3"></script>
+<script src="/movie-perf.js?v=1" defer></script>
 </body>
 </html>
