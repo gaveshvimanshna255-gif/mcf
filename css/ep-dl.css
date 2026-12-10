@@ -1,0 +1,67 @@
+/* Episode details – SELECT QUALITY box + final download page (matches the movie page) */
+
+/* ── SELECT QUALITY / SUBTITLES box ── */
+.epq-box{--q-ac:209,42,42;margin:0 0 18px;padding:18px 12px 12px;border-radius:30px;overflow:hidden;
+  background:linear-gradient(180deg,#0b0b0c,#050506);border:1px solid rgba(var(--q-ac),.26);
+  box-shadow:0 0 0 1px rgba(0,0,0,.65),0 0 60px -22px rgba(var(--q-ac),.55),inset 0 0 44px rgba(var(--q-ac),.05);
+  font-family:'Poppins','Noto Sans Sinhala',system-ui,sans-serif}
+.epq-head{display:flex;align-items:center;gap:12px;padding:0 8px 14px;margin:0 0 12px;border-bottom:1px solid rgba(255,255,255,.07)}
+.epq-head-ico{width:22px;height:22px;flex:none;color:#c9c9d0}
+.epq-head-ico svg{width:22px;height:22px}
+.epq-head-t{font:700 14px/1 'Poppins',sans-serif;letter-spacing:.16em;color:#fff}
+.epq-list{display:flex;flex-direction:column;gap:10px}
+.epq-card{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:22px;cursor:pointer;
+  background:linear-gradient(135deg,#0e0708 0%,#1d0e10 60%,#2a1114 100%);border:1px solid rgba(var(--q-ac),.2);
+  box-shadow:inset 0 0 30px rgba(var(--q-ac),.05);transition:border-color .2s,box-shadow .2s,transform .15s;-webkit-tap-highlight-color:transparent}
+.epq-card:hover,.epq-card:focus-visible{border-color:rgba(var(--q-ac),.75);box-shadow:0 0 0 1px rgba(var(--q-ac),.5),0 0 30px -10px rgba(var(--q-ac),.7);outline:0}
+.epq-card:active{transform:scale(.985)}
+.epq-qbox{width:56px;height:48px;border-radius:15px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  background:linear-gradient(160deg,#5b1b1f,#3b1215);border:1px solid rgba(var(--q-ac),.3);color:#fff}
+.epq-qbox.fhd{background:linear-gradient(160deg,#c93030,#8f1c1c);border-color:rgba(255,120,120,.45);box-shadow:0 8px 22px -8px rgba(var(--q-ac),.8)}
+.epq-qtype{font:700 9.5px/1 'Poppins',sans-serif;letter-spacing:.14em;color:#e9b4b6}
+.epq-qbox.fhd .epq-qtype{color:#fff}
+.epq-qres{font:800 14px/1 'Poppins',sans-serif}
+.epq-subq{color:#f5c518;border-color:rgba(245,197,24,.35);background:linear-gradient(160deg,#3a2f0a,#241c05)}
+.epq-subq svg{width:22px;height:22px}
+.epq-info{flex:1;min-width:0}
+.epq-row1{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.epq-row1 b{font:700 15px/1.2 'Poppins',sans-serif;color:#fff}
+.epq-sub .epq-row1 b{color:#f5c518}
+.epq-tag{padding:3px 8px;border-radius:8px;background:rgba(255,255,255,.08);font:700 10px/1 'Poppins',sans-serif;letter-spacing:.06em;color:#cfcfd6}
+.epq-row2{display:flex;align-items:center;gap:8px;margin-top:6px;font:600 12px/1 'Poppins',sans-serif;color:#9a9aa5}
+.epq-size{color:#cfcfd6}
+.epq-w{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:7px;background:rgba(255,255,255,.06)}
+.epq-w svg{width:12px;height:12px}
+.epq-w-dd{color:#e8262a}.epq-w-tg{color:#3fa9f5}.epq-w-wa{color:#25d366}
+.epq-btn{flex:none;width:44px;height:44px;border-radius:15px;display:grid;place-items:center;color:#c9c9d0;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.epq-btn svg{width:21px;height:21px}
+.epq-card:hover .epq-btn{background:linear-gradient(180deg,#a12525,#7d1a1a);color:#fff}
+.epq-hint{margin:12px 8px 2px;font:500 11.5px/1.5 'Poppins',sans-serif;color:#6b6b75;text-align:center}
+.epq-subbox{--q-ac:245,197,24}
+
+/* ── Final download page: every quality, Direct · Telegram · WhatsApp ── */
+.cvq-page{padding:18px 16px 60px;max-width:640px;margin:0 auto}
+.cvq-head{display:flex;align-items:center;gap:14px;margin:6px 0 20px}
+.cvq-head img{width:96px;height:58px;object-fit:cover;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:#17101a}
+.cvq-title{font:800 20px/1.2 'Poppins',sans-serif;color:#fff}
+.cvq-meta{margin-top:4px;font:600 13px 'Poppins',sans-serif;color:#9a9aa5}
+.cvq-sec{margin:0 0 16px;padding:14px;border-radius:30px;background:linear-gradient(180deg,#0d0d0f,#070708);border:1px solid rgba(255,255,255,.08)}
+.cvq-sec.on{border-color:rgba(209,42,42,.55);box-shadow:0 0 50px -18px rgba(209,42,42,.6);background:linear-gradient(135deg,#150a0b,#240e11)}
+.cvq-sec>header{display:flex;align-items:center;gap:12px;padding:2px 4px 12px;margin-bottom:12px;border-bottom:1px solid rgba(255,255,255,.07)}
+.cvq-res{padding:8px 16px;border-radius:14px;background:linear-gradient(160deg,#5a1a1d,#3a1114);border:1px solid #6a2226;font:800 20px/1 'Poppins',sans-serif;color:#fff}
+.cvq-sec.on .cvq-res{background:linear-gradient(160deg,#c42f2f,#8f1c1c);border-color:#e04a4a}
+.cvq-sz{font:600 13px 'Poppins',sans-serif;color:#9a9aa5}
+.cvq-row{--ac:#d12a2a;display:flex;align-items:center;gap:12px;width:100%;margin:0 0 10px;padding:12px 14px;border-radius:20px;border:1px solid #2f2f36;background:linear-gradient(180deg,#1b1b20,#151518);color:#fff;text-align:left;cursor:pointer;font-family:'Poppins',sans-serif;transition:border-color .2s,box-shadow .2s,transform .15s}
+.cvq-row:last-child{margin-bottom:0}
+.cvq-tg{--ac:#3fa9f5}
+.cvq-wa{--ac:#25d366}
+.cvq-row:hover,.cvq-row:focus-visible{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac),0 10px 26px -12px var(--ac)}
+.cvq-row:active{transform:scale(.98)}
+.cvq-ico{flex:none;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;color:var(--ac);background:rgba(255,255,255,.05);border:1px solid #34343b}
+.cvq-ico svg{width:19px;height:19px}
+.cvq-mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.cvq-mid b{font-size:15.5px;font-weight:700}
+.cvq-mid small{font-size:12px;color:#8e8e98}
+.cvq-go{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--ac)}
+.cvq-go svg{width:16px;height:16px}
+.cvq-note{margin:18px 0 0;text-align:center;font:500 12.5px 'Poppins',sans-serif;color:#6b6b75}
