@@ -144,6 +144,19 @@
     window.location.href = url;
   }
   window.showLinkInterstitial = function (url) { goDirect(url); };
+
+  /* The download buttons call doDownload(), which logs the click and then used to jump straight to the
+     /links/ page. Keep the logging, but open the Loading → Ready → Download page flow instead. */
+  var origDoDownload = window.doDownload;
+  if (typeof origDoDownload === 'function' && typeof window.openDownloadGateway === 'function') {
+    window.doDownload = function (url, quality, size, server, gid, isSub) {
+      var keep = window.showLinkInterstitial;
+      window.showLinkInterstitial = function () {};            // swallow the redirect, keep the counters/logging
+      try { origDoDownload.apply(this, arguments); } catch (_) {}
+      window.showLinkInterstitial = keep;
+      window.openDownloadGateway(url, quality, size, server, gid, isSub);
+    };
+  }
   window.finalizeDownload = function (url) {
     var target = url || (typeof _gatewayUrl !== 'undefined' ? _gatewayUrl : '');
     goDirect(target);
