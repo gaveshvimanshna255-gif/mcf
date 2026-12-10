@@ -178,3 +178,14 @@ body,.dp-wrap{background:#000}
 .dp-wrap .dp-dl-btn svg,.dp-wrap .dp-sub-btn svg{width:21px;height:21px;fill:none;stroke:var(--dl-yellow);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 @media(prefers-reduced-motion:reduce){.dp-wrap .dp-dl-card,.dp-wrap .dp-sub-card{transition:none}}
+
+/* server pills – same look as the episode page */
+.mv-player-in .dp-servers{flex-direction:row;gap:8px;padding:12px 0 0;overflow-x:auto;scrollbar-width:none}
+.mv-player-in .dp-servers::-webkit-scrollbar{display:none}
+.mv-player-in .dp-server{flex:0 0 auto;width:auto;gap:8px;padding:0 16px;height:42px;min-height:42px;border-radius:999px;background:#0b0b0c;border:1px solid var(--dr-line);font-size:12.5px;white-space:nowrap}
+.mv-player-in .dp-server:hover{background:#17171a}
+.mv-player-in .dp-server svg{width:13px;height:13px}
+.mv-player-in .dp-server-k{font-size:12.5px;font-weight:500;color:rgba(255,255,255,.55)}
+.mv-player-in .dp-server-n{font-size:12.5px;font-weight:800}
+.mv-player-in .dp-server.on{background:var(--dr-red,#e11d2e);border-color:var(--dr-red,#e11d2e);box-shadow:0 8px 24px -10px rgba(225,29,46,.8)}
+.mv-player-in .dp-server.on .dp-server-k{color:rgba(255,255,255,.8)}
