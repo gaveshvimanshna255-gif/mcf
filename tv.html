@@ -357,6 +357,7 @@
 <style>.mmld-screen{display:none!important}</style>
 <link href="/css/dl-gateway.css?v=1" rel="stylesheet">
 <link href="/css/dl-flow.css?v=1" rel="stylesheet">
+<link href="/css/ep-dl.css?v=1" rel="stylesheet">
 </head>
 <body>
 
@@ -2179,13 +2180,23 @@ function buildEpPage(c){
     { id: 'pd', name: 'Pixeldrain', rows: pix },
     { id: 'sub', name: 'Subtitles', rows: sub }
   ].filter(t => t.rows.length);
-  const linksHTML = tabs.length ? `
+  let linksHTML = tabs.length ? `
     <div class="epx-tabs" role="tablist">${tabs.map((t, i) => `<button class="epx-tab${i === 0 ? ' on' : ''}" type="button" role="tab" data-tab="${t.id}" onclick="epxTab('${t.id}')">${t.name}</button>`).join('')}</div>
     ${tabs.map((t, i) => `
       <div class="epx-tpanel${i === 0 ? ' on' : ''}" data-tab="${t.id}">
         <div class="epx-th"><span>Options</span><span>Quality</span><span>Size</span></div>
         ${t.rows.map(r => `<div class="epx-tr" role="button" tabindex="0" onclick="epxGo(${r.go})" onkeydown="if(event.key==='Enter')this.click()"><span class="o">${r.icon}${esc(r.name)}</span><span>${esc(r.q)}</span><span>${esc(r.size || '\u2014')}</span></div>`).join('')}
       </div>`).join('')}` : '<div class="tvx-eps-empty">Download links are not added yet.</div>';
+  // Movie-style flow: SELECT QUALITY cards → Loading → Go to Download page → Direct / Telegram / WhatsApp (ep-dl.js)
+  if (typeof window.epDlBox === 'function') {
+    const boxHTML = window.epDlBox({
+      ep, gid: epGid, movieId, subUrl, subBy: m.subBy,
+      title: m.title || 'Series', code: 'S' + String(sNum).padStart(2, '0') + 'E' + String(eNum).padStart(2, '0'),
+      epTitle: epTitle, img: ep.img || ep.thumb || ep.image || m.backdrop || m.poster || '',
+      quality: ep.quality || m.quality || 'WEB-DL'
+    });
+    if (boxHTML) linksHTML = boxHTML;
+  }
 
   // ---- header data ----
   const rt = parseFloat(m.rating);
@@ -2821,6 +2832,7 @@ boot();
  <script>(AdProvider = window.AdProvider || []).push({"serve": {}});</script>
 <script src="/dl-gateway.js?v=1"></script>
 <script src="/dl-flow.js?v=1"></script>
+<script src="/ep-dl.js?v=1"></script>
 <script src="/req-bot.js?v=6" defer></script>
 </body>
 </html>
