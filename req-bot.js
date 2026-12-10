@@ -1,10 +1,14 @@
 /* ══════════════════════════════════════════════════════════════════════════
-   MovieMania LK — Request Bot (floating chat widget)
-   - Red robot button on the LEFT side; click → chat popup
-   - The bot ONLY takes: 🎬 Movie / TV requests  and  ✨ Feature requests
-   - Self-contained: injects its own CSS + DOM. Add to any page with:
-       <script src="/req-bot.js?v=1" defer></script>
-   Talks to: GET /api/tmdb?q=...   POST /api/requests
+   MovieMania LK — Request Bot v2 (floating chat widget)
+   - Red robot button on the RIGHT side; click → chat popup
+   - Bot ONLY takes: 🎬 Movie / TV requests  and  ✨ Feature requests
+   - v2: new "robot typing" indicator + typewriter replies (tap to skip),
+         bot avatar, read ticks, progress bar, rich cards, "already on site"
+         check, "already requested" check, receipt card, 📋 My Requests,
+         smart replies for free text.
+   Self-contained (injects its own CSS + DOM). Add to any page with:
+       <script src="/req-bot.js?v=2" defer></script>
+   Talks to: GET /api/tmdb?q=  GET /api/movies?q=  GET|POST /api/requests
    ══════════════════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
@@ -16,13 +20,13 @@
 
   /* ── CSS ─────────────────────────────────────────────────────────────── */
   var css = '' +
-    '#rbFab{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;border:0;background:#e8262a;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:9998;box-shadow:0 6px 20px rgba(232,38,42,.45),0 2px 6px rgba(0,0,0,.5);transition:transform .15s ease;-webkit-tap-highlight-color:transparent}' +
+    '#rbFab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;border:0;background:#e8262a;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:9998;box-shadow:0 6px 20px rgba(232,38,42,.45),0 2px 6px rgba(0,0,0,.5);transition:transform .15s ease;-webkit-tap-highlight-color:transparent}' +
     '#rbFab:hover{transform:scale(1.07)}#rbFab:active{transform:scale(.95)}' +
     '#rbFab svg{width:30px;height:30px}' +
     '#rbFab::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #e8262a;animation:rbPulse 2.4s ease-out infinite;pointer-events:none}' +
     '#rbFab.open::after{display:none}' +
     '@keyframes rbPulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.6);opacity:0}}' +
-    '#rbPanel{position:fixed;left:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));width:350px;max-width:calc(100vw - 20px);height:min(540px,calc(100vh - 110px));background:#141110;color:#f2ece2;border:1px solid rgba(255,255,255,.08);border-radius:18px;display:flex;flex-direction:column;overflow:hidden;z-index:9999;box-shadow:0 18px 50px rgba(0,0,0,.65);font-family:"Nunito",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;opacity:0;transform:translateY(14px) scale(.97);pointer-events:none;transition:opacity .18s ease,transform .18s ease;transform-origin:bottom left}' +
+    '#rbPanel{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));width:350px;max-width:calc(100vw - 20px);height:min(560px,calc(100vh - 110px));background:#141110;color:#f2ece2;border:1px solid rgba(255,255,255,.08);border-radius:18px;display:flex;flex-direction:column;overflow:hidden;z-index:9999;box-shadow:0 18px 50px rgba(0,0,0,.65);font-family:"Nunito",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;opacity:0;transform:translateY(14px) scale(.97);pointer-events:none;transition:opacity .18s ease,transform .18s ease;transform-origin:bottom right}' +
     '#rbPanel.open{opacity:1;transform:none;pointer-events:auto}' +
     '.rb-head{display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(135deg,#e8262a,#b81418);flex-shrink:0}' +
     '.rb-av{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;flex-shrink:0}' +
@@ -32,32 +36,54 @@
     '.rb-dot{width:7px;height:7px;border-radius:50%;background:#4ade80;display:inline-block}' +
     '.rb-x{background:rgba(255,255,255,.15);border:0;color:#fff;width:30px;height:30px;border-radius:50%;font-size:18px;line-height:1;cursor:pointer}' +
     '.rb-x:hover{background:rgba(255,255,255,.28)}' +
-    '#rbMsgs{flex:1;overflow-y:auto;padding:14px 12px 6px;display:flex;flex-direction:column;gap:8px;scroll-behavior:smooth;overscroll-behavior:contain}' +
+    '.rb-prog{height:3px;background:rgba(255,255,255,.07);flex-shrink:0}' +
+    '.rb-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e8262a,#ff7a59);transition:width .45s ease}' +
+    '#rbMsgs{flex:1;overflow-y:auto;padding:14px 12px 6px;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}' +
     '#rbMsgs::-webkit-scrollbar{width:5px}#rbMsgs::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:5px}' +
-    '.rb-m{max-width:84%;padding:9px 12px;border-radius:14px;font-size:13.5px;line-height:1.5;word-wrap:break-word;overflow-wrap:anywhere;white-space:pre-wrap;animation:rbIn .2s ease}' +
+    '.rb-row{display:flex;align-items:flex-end;gap:7px;animation:rbIn .2s ease}' +
+    '.rb-row.me{justify-content:flex-end}' +
     '@keyframes rbIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}' +
-    '.rb-m.bot{background:#241f1c;border:1px solid rgba(255,255,255,.06);border-bottom-left-radius:4px;align-self:flex-start}' +
-    '.rb-m.me{background:#e8262a;color:#fff;border-bottom-right-radius:4px;align-self:flex-end}' +
-    '.rb-time{font-size:9.5px;opacity:.5;margin-top:3px;text-align:right}' +
-    '.rb-typing{display:flex;gap:4px;padding:12px 14px}' +
-    '.rb-typing i{width:6px;height:6px;border-radius:50%;background:#9a928a;animation:rbDot 1.1s infinite}' +
-    '.rb-typing i:nth-child(2){animation-delay:.15s}.rb-typing i:nth-child(3){animation-delay:.3s}' +
-    '@keyframes rbDot{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-4px);opacity:1}}' +
-    '.rb-chips{display:flex;flex-wrap:wrap;gap:7px;padding:2px 12px 8px;flex-shrink:0}' +
+    '.rb-av-s{width:26px;height:26px;border-radius:50%;background:#e8262a;color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}' +
+    '.rb-av-s svg{width:16px;height:16px}.rb-av-s.ghost{visibility:hidden}' +
+    '.rb-m{max-width:calc(100% - 40px);padding:9px 12px;border-radius:14px;font-size:13.5px;line-height:1.5;word-wrap:break-word;overflow-wrap:anywhere;white-space:pre-wrap}' +
+    '.rb-m.bot{background:#241f1c;border:1px solid rgba(255,255,255,.06);border-bottom-left-radius:4px;cursor:default}' +
+    '.rb-m.me{background:#e8262a;color:#fff;border-bottom-right-radius:4px;max-width:84%}' +
+    '.rb-time{font-size:9.5px;opacity:.55;margin-top:3px;text-align:right;white-space:normal}' +
+    '.rb-tick{margin-left:4px;letter-spacing:-2px}.rb-tick.seen{color:#7fd6ff;opacity:1}' +
+    '.rb-cur{display:inline-block;width:2px;height:1em;background:#e8262a;margin-left:1px;vertical-align:-2px;animation:rbBlink .7s steps(1) infinite}' +
+    '@keyframes rbBlink{50%{opacity:0}}' +
+    /* new typing indicator: blinking robot eyes + equalizer wave */
+    '.rb-tp{display:flex;align-items:center;gap:9px;padding:8px 12px}' +
+    '.rb-eq{display:flex;align-items:center;gap:3px;height:16px}' +
+    '.rb-eq i{width:3px;height:5px;border-radius:2px;background:#e8262a;animation:rbEq 1s ease-in-out infinite}' +
+    '.rb-eq i:nth-child(2){animation-delay:.12s}.rb-eq i:nth-child(3){animation-delay:.24s}.rb-eq i:nth-child(4){animation-delay:.36s}.rb-eq i:nth-child(5){animation-delay:.48s}' +
+    '@keyframes rbEq{0%,100%{height:4px;opacity:.5}50%{height:16px;opacity:1}}' +
+    '.rb-tl{font-size:11px;color:#9a928a;font-style:italic}' +
+    '.rb-av-s.think svg circle[r="1.2"]{transform-box:fill-box;transform-origin:center;animation:rbEye 1.6s infinite}' +
+    '@keyframes rbEye{0%,42%,50%,100%{transform:scaleY(1)}46%{transform:scaleY(.1)}}' +
+    '.rb-chips{display:flex;flex-wrap:wrap;gap:7px;padding:2px 12px 8px;flex-shrink:0;max-height:120px;overflow-y:auto}' +
     '.rb-chip{background:transparent;color:#f2ece2;border:1px solid rgba(232,38,42,.6);border-radius:18px;padding:7px 13px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit}' +
     '.rb-chip:hover{background:rgba(232,38,42,.18)}' +
-    '.rb-picks{display:flex;flex-direction:column;gap:7px;align-self:stretch}' +
+    '.rb-picks{display:flex;flex-direction:column;gap:7px;flex:1;min-width:0}' +
     '.rb-pick{display:flex;align-items:center;gap:10px;background:#241f1c;border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:7px;cursor:pointer;text-align:left;color:inherit;font-family:inherit;width:100%}' +
     '.rb-pick:hover{border-color:#e8262a;background:#2c2623}' +
     '.rb-pick img,.rb-ph{width:38px;height:56px;border-radius:6px;object-fit:cover;flex-shrink:0;background:#3a322d;display:flex;align-items:center;justify-content:center;font-size:16px}' +
     '.rb-pt{font-size:13px;font-weight:800;line-height:1.25}.rb-ps{font-size:11px;opacity:.6;margin-top:2px}' +
+    '.rb-card{display:flex;gap:10px;background:#1c1816;border:1px solid rgba(255,255,255,.09);border-left:3px solid #e8262a;border-radius:12px;padding:9px;flex:1;min-width:0;animation:rbIn .25s ease}' +
+    '.rb-card.ok{border-left-color:#22c55e}' +
+    '.rb-card img,.rb-card .rb-ph{width:46px;height:68px}' +
+    '.rb-ci{min-width:0;flex:1}.rb-ct{font-size:13.5px;font-weight:800;line-height:1.25;word-break:break-word}' +
+    '.rb-cs{font-size:11px;opacity:.65;margin:2px 0 5px}' +
+    '.rb-badge{display:inline-block;font-size:10px;font-weight:800;padding:2px 8px;border-radius:10px;background:rgba(232,38,42,.18);color:#ff7a7d}' +
+    '.rb-badge.ok{background:rgba(34,197,94,.18);color:#4ade80}.rb-badge.wait{background:rgba(250,204,21,.16);color:#facc15}' +
+    '.rb-cm{font-size:10px;opacity:.5;margin-top:5px}' +
     '.rb-in{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(255,255,255,.07);flex-shrink:0;background:#141110}' +
     '#rbText{flex:1;min-width:0;background:#241f1c;border:1px solid rgba(255,255,255,.1);border-radius:20px;color:#f2ece2;padding:10px 14px;font-size:16px;font-family:inherit;outline:none}' +
     '#rbText:focus{border-color:#e8262a}#rbText::placeholder{color:#8d857d}' +
     '#rbSend{width:40px;height:40px;border-radius:50%;border:0;background:#e8262a;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}' +
     '#rbSend:disabled,#rbText:disabled{opacity:.45;cursor:not-allowed}' +
     '#rbSend svg{width:18px;height:18px}' +
-    '@media(max-width:480px){#rbPanel{left:10px;right:10px;width:auto;max-width:none;bottom:calc(82px + env(safe-area-inset-bottom,0px))}#rbFab{left:12px}}';
+    '@media(max-width:480px){#rbPanel{left:10px;right:10px;width:auto;max-width:none;bottom:calc(82px + env(safe-area-inset-bottom,0px))}#rbFab{right:12px}}';
 
   var st = document.createElement('style');
   st.textContent = css;
@@ -88,6 +114,7 @@
     '<div class="rb-ht"><div class="rb-name">MovieMania Bot</div>' +
     '<div class="rb-sub"><span class="rb-dot"></span>Request Assistant</div></div>' +
     '<button type="button" class="rb-x" id="rbClose" aria-label="Close">&times;</button></div>' +
+    '<div class="rb-prog"><i id="rbProg"></i></div>' +
     '<div id="rbMsgs"></div>' +
     '<div class="rb-chips" id="rbChips"></div>' +
     '<div class="rb-in"><input id="rbText" type="text" maxlength="300" autocomplete="off" placeholder="Type here..." />' +
@@ -99,14 +126,11 @@
   }
   if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
 
-  var $msgs, $chips, $text, $send;
-  function refs() {
-    $msgs = panel.querySelector('#rbMsgs');
-    $chips = panel.querySelector('#rbChips');
-    $text = panel.querySelector('#rbText');
-    $send = panel.querySelector('#rbSend');
-  }
-  refs();
+  var $msgs = panel.querySelector('#rbMsgs');
+  var $chips = panel.querySelector('#rbChips');
+  var $text = panel.querySelector('#rbText');
+  var $send = panel.querySelector('#rbSend');
+  var $prog = panel.querySelector('#rbProg');
 
   /* ── Helpers ─────────────────────────────────────────────────────────── */
   function nowStr() {
@@ -122,27 +146,121 @@
     if (txt != null) e.textContent = txt;
     return e;
   }
-  function addMsg(text, who) {
-    var m = el('div', 'rb-m ' + who);
-    m.appendChild(document.createTextNode(text));
-    m.appendChild(el('div', 'rb-time', nowStr()));
-    $msgs.appendChild(m);
-    scrollDown();
-    return m;
+  function setProg(p) { $prog.style.width = p + '%'; }
+  function normT(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9\u0d80-\u0dff]+/g, ''); }
+  function posterUrl(p) {
+    if (!p) return '';
+    return /^https?:/.test(p) ? p : TMDB_IMG + 'w185' + p;
   }
+  function isTVType(t) {
+    t = String(t || '').toLowerCase();
+    return t === 'tv' || t === 'series' || t === 'tv-series';
+  }
+
+  /* bot row with avatar (avatar hidden for consecutive bot rows) */
+  function botRow(think) {
+    var last = $msgs.lastElementChild;
+    var consecutive = last && last.classList.contains('bot') && !last.classList.contains('rb-tprow');
+    var row = el('div', 'rb-row bot');
+    var av = el('div', 'rb-av-s' + (consecutive && !think ? ' ghost' : '') + (think ? ' think' : ''));
+    av.innerHTML = ROBOT;
+    row.appendChild(av);
+    return row;
+  }
+
+  function addMsg(text, who) {
+    if (who === 'me') {
+      var row = el('div', 'rb-row me');
+      var m = el('div', 'rb-m me');
+      m.appendChild(document.createTextNode(text));
+      var tm = el('div', 'rb-time', nowStr());
+      var tick = el('span', 'rb-tick', '\u2713');
+      tm.appendChild(tick);
+      m.appendChild(tm);
+      row.appendChild(m);
+      $msgs.appendChild(row);
+      scrollDown();
+      setTimeout(function () { tick.textContent = '\u2713\u2713'; tick.className = 'rb-tick seen'; }, 650);
+      return m;
+    }
+    return null;
+  }
+
+  /* NEW typing indicator: blinking robot eyes + equalizer wave */
+  function showTyping() {
+    var row = botRow(true);
+    row.classList.add('rb-tprow');
+    var b = el('div', 'rb-m bot rb-tp');
+    b.innerHTML = '<span class="rb-eq"><i></i><i></i><i></i><i></i><i></i></span><span class="rb-tl">typing…</span>';
+    row.appendChild(b);
+    $msgs.appendChild(row);
+    scrollDown();
+    return function () { if (row.parentNode) row.parentNode.removeChild(row); };
+  }
+
+  /* typewriter reply — tap the bubble to skip */
   function botSay(text, delay) {
     return new Promise(function (res) {
-      var t = el('div', 'rb-m bot rb-typing');
-      t.innerHTML = '<i></i><i></i><i></i>';
-      $msgs.appendChild(t);
-      scrollDown();
+      var stop = showTyping();
+      var wait = delay == null ? 380 + Math.min(520, text.length * 6) : delay;
       setTimeout(function () {
-        t.remove();
-        addMsg(text, 'bot');
-        res();
-      }, delay == null ? 550 : delay);
+        stop();
+        var row = botRow(false);
+        var m = el('div', 'rb-m bot');
+        var tx = el('span', 'rb-tx');
+        var cur = el('span', 'rb-cur');
+        m.appendChild(tx); m.appendChild(cur);
+        row.appendChild(m);
+        $msgs.appendChild(row);
+        scrollDown();
+
+        var chars = Array.from(text), n = chars.length, i = 0, fin = false;
+        var total = Math.min(1900, n * 24);
+        var step = Math.max(1, Math.ceil(n / (total / 20)));
+        var timer = setInterval(function () {
+          i = Math.min(n, i + step);
+          tx.textContent = chars.slice(0, i).join('');
+          scrollDown();
+          if (i >= n) finish();
+        }, 20);
+        function finish() {
+          if (fin) return;
+          fin = true;
+          clearInterval(timer);
+          tx.textContent = text;
+          if (cur.parentNode) cur.parentNode.removeChild(cur);
+          m.appendChild(el('div', 'rb-time', nowStr()));
+          scrollDown();
+          res();
+        }
+        m.addEventListener('click', finish);
+      }, wait);
     });
   }
+
+  /* rich card (poster + title + badge) */
+  function addCard(o) {
+    var row = botRow(false);
+    var card = el('div', 'rb-card' + (o.ok ? ' ok' : ''));
+    var pu = posterUrl(o.poster);
+    if (pu) {
+      var img = new Image(); img.src = pu; img.alt = ''; img.loading = 'lazy';
+      img.onerror = function () { var ph = el('div', 'rb-ph', o.icon || '🎬'); card.replaceChild(ph, img); };
+      card.appendChild(img);
+    } else {
+      card.appendChild(el('div', 'rb-ph', o.icon || '🎬'));
+    }
+    var info = el('div', 'rb-ci');
+    info.appendChild(el('div', 'rb-ct', o.title));
+    if (o.sub) info.appendChild(el('div', 'rb-cs', o.sub));
+    if (o.badge) info.appendChild(el('span', 'rb-badge ' + (o.badgeCls || ''), o.badge));
+    if (o.meta) info.appendChild(el('div', 'rb-cm', o.meta));
+    card.appendChild(info);
+    row.appendChild(card);
+    $msgs.appendChild(row);
+    scrollDown();
+  }
+
   function setChips(list) {
     $chips.innerHTML = '';
     list.forEach(function (c) {
@@ -181,108 +299,209 @@
       localStorage.setItem('mm_rb_cnt', JSON.stringify({ d: d, n: o.d === d ? (o.n || 0) + 1 : 1 }));
     } catch (_) {}
   }
+  function getMine() { try { return JSON.parse(localStorage.getItem('mm_rb_mine') || '[]') || []; } catch (_) { return []; } }
+  function saveMine(item) {
+    try {
+      var l = getMine(); l.unshift(item); if (l.length > 30) l.length = 30;
+      localStorage.setItem('mm_rb_mine', JSON.stringify(l));
+    } catch (_) {}
+  }
+  function getJSON(url) {
+    return fetch(url, { headers: HDR }).then(function (r) { return r.json(); });
+  }
 
   /* ── Conversation state ──────────────────────────────────────────────── */
   var S = { step: 'menu', kind: null, pick: null, text: '', name: '', email: '', busy: false };
 
   function resetFlow() { S.step = 'menu'; S.kind = null; S.pick = null; S.text = ''; }
 
+  function menuChips() {
+    return [
+      { label: '🎬 Movie / TV Request', run: startMovie },
+      { label: '✨ Feature Request', run: startFeature },
+      { label: '📋 My Requests', run: showMine }
+    ];
+  }
   function showMenu(intro) {
-    resetFlow();
+    resetFlow(); setProg(0);
     lockInput(false, 'Choose an option below...');
     var p = intro ? botSay(intro) : Promise.resolve();
-    return p.then(function () {
-      setChips([
-        { label: '🎬 Movie / TV Request', run: startMovie },
-        { label: '✨ Feature Request', run: startFeature }
-      ]);
-    });
+    return p.then(function () { setChips(menuChips()); });
   }
+  function cancelFlow() { showMenu('හරි, cancel කළා 👍'); }
 
+  function limitMsg() {
+    return botSay('අද දවසට request 5ක් දැනටමත් යවලා තියෙනවා 😅 හෙට ආයෙත් එන්න!').then(function () { showMenu(); });
+  }
   function startMovie() {
-    if (tooMany()) {
-      return botSay('අද දවසට request 5ක් දැනටමත් යවලා තියෙනවා 😅 හෙට ආයෙත් එන්න!').then(function () { showMenu(); });
-    }
-    S.kind = 'movie'; S.step = 'movie_title';
+    if (tooMany()) return limitMsg();
+    S.kind = 'movie'; S.step = 'movie_title'; setProg(20);
     lockInput(false, 'Movie / TV series name...');
     botSay('හරි! 🎬 ඔයාට ඕන Movie එකේ හරි TV Series එකේ හරි නම type කරන්න.').then(function () { $text.focus(); });
   }
   function startFeature() {
-    if (tooMany()) {
-      return botSay('අද දවසට request 5ක් දැනටමත් යවලා තියෙනවා 😅 හෙට ආයෙත් එන්න!').then(function () { showMenu(); });
-    }
-    S.kind = 'feature'; S.step = 'feature_text';
+    if (tooMany()) return limitMsg();
+    S.kind = 'feature'; S.step = 'feature_text'; setProg(25);
     lockInput(false, 'Describe the feature...');
     botSay('නියමයි! ✨ Site එකට එකතු වෙන්න ඕන feature එක කෙටියෙන් විස්තර කරන්න.').then(function () { $text.focus(); });
   }
 
+  /* ── 📋 My Requests ──────────────────────────────────────────────────── */
+  function showMine() {
+    var mine = getMine();
+    if (!mine.length) {
+      return botSay('ඔයා තවම request එකක්වත් කරලා නැහැ 🙂').then(function () { showMenu(); });
+    }
+    var stop = showTyping();
+    getJSON('/api/requests').catch(function () { return []; }).then(function (list) {
+      stop();
+      var byId = {};
+      (Array.isArray(list) ? list : []).forEach(function (r) { byId[r.id] = r; });
+      var shown = mine.slice(0, 6);
+      return botSay('ඔයාගේ අන්තිම requests ' + shown.length + ' 👇').then(function () {
+        shown.forEach(function (it) {
+          var d = new Date(it.time).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+          if (it.kind === 'feature') {
+            addCard({ icon: '💡', title: it.title, sub: 'Feature Request', badge: '📩 Received', badgeCls: 'wait', meta: d });
+          } else {
+            var live = byId[it.id];
+            var done = live && live.status === 'done';
+            addCard({
+              poster: it.posterPath, title: it.title,
+              sub: it.mediaType === 'tv' ? 'TV Series' : 'Movie',
+              badge: done ? '✅ Added' : '⏳ Pending', badgeCls: done ? 'ok' : 'wait',
+              ok: done, meta: d
+            });
+          }
+        });
+        return showMenu();
+      });
+    });
+  }
+
+  /* ── TMDB search ─────────────────────────────────────────────────────── */
   function searchTitle(q) {
     S.busy = true; lockInput(true);
-    var typing = el('div', 'rb-m bot rb-typing');
-    typing.innerHTML = '<i></i><i></i><i></i>';
-    $msgs.appendChild(typing); scrollDown();
-    fetch('/api/tmdb?q=' + encodeURIComponent(q), { headers: HDR })
-      .then(function (r) { return r.json(); })
+    var stop = showTyping();
+    getJSON('/api/tmdb?q=' + encodeURIComponent(q))
       .then(function (d) { return (d && d.results) || []; })
       .catch(function () { return []; })
       .then(function (list) {
-        typing.remove();
+        stop();
         S.busy = false; lockInput(false, 'Movie / TV series name...');
         list = list.filter(function (x) { return x.media_type === 'movie' || x.media_type === 'tv'; }).slice(0, 5);
         if (!list.length) {
-          S.pick = { title: q, tmdbId: null, mediaType: 'movie', posterPath: '' };
+          S.pick = { title: q, tmdbId: null, mediaType: 'movie', posterPath: '', year: '' };
           return botSay('TMDB එකේ "' + q + '" හොයාගන්න බැරි උනා 🤔 ඒත් ඔයා type කරපු නමින්ම request එක යවමුද?').then(function () {
             setChips([
-              { label: '✅ ඔව්, යවන්න', run: askIdentity },
+              { label: '✅ ඔව්, ඉදිරියට', run: afterPick },
               { label: '🔁 වෙන නමක් try කරන්න', run: function () { S.step = 'movie_title'; botSay('හරි, නම ආයෙ type කරන්න.'); } },
-              { label: '❌ Cancel', run: function () { showMenu('හරි, cancel කළා.'); } }
+              { label: '❌ Cancel', run: cancelFlow }
             ]);
           });
         }
-        S.step = 'movie_pick';
+        S.step = 'movie_pick'; setProg(40);
         return botSay('මේවා හම්බුනා 👇 ඔයාට ඕන එක තෝරන්න:').then(function () {
+          var row = botRow(false);
           var box = el('div', 'rb-picks');
           list.forEach(function (it) {
             var b = el('button', 'rb-pick'); b.type = 'button';
-            var poster = it.poster_path
-              ? (function () { var i = new Image(); i.src = it.poster_path; i.alt = ''; i.loading = 'lazy'; return i; })()
-              : el('div', 'rb-ph', it.media_type === 'tv' ? '📺' : '🎬');
+            var poster;
+            if (it.poster_path) { poster = new Image(); poster.src = it.poster_path; poster.alt = ''; poster.loading = 'lazy'; }
+            else poster = el('div', 'rb-ph', it.media_type === 'tv' ? '📺' : '🎬');
             var info = el('div');
             info.appendChild(el('div', 'rb-pt', it.title));
             info.appendChild(el('div', 'rb-ps', (it.media_type === 'tv' ? 'TV Series' : 'Movie') + (it.release_date ? ' · ' + it.release_date.slice(0, 4) : '')));
             b.appendChild(poster); b.appendChild(info);
             b.addEventListener('click', function () {
-              box.remove(); setChips([]);
+              row.remove(); setChips([]);
               addMsg(it.title + (it.release_date ? ' (' + it.release_date.slice(0, 4) + ')' : ''), 'me');
               S.pick = {
                 title: it.title,
                 tmdbId: it.id,
                 mediaType: it.media_type === 'tv' ? 'tv' : 'movie',
-                posterPath: it.poster_path ? it.poster_path.replace(/^.*\/t\/p\/w\d+/, '') : ''
+                posterPath: it.poster_path ? it.poster_path.replace(/^.*\/t\/p\/w\d+/, '') : '',
+                year: it.release_date ? it.release_date.slice(0, 4) : ''
               };
-              askIdentity();
+              afterPick();
             });
             box.appendChild(b);
           });
-          $msgs.appendChild(box); scrollDown();
+          row.appendChild(box);
+          $msgs.appendChild(row); scrollDown();
           setChips([
-            { label: '🔁 වෙන නමක්', run: function () { box.remove(); S.step = 'movie_title'; botSay('හරි, නම ආයෙ type කරන්න.'); } },
-            { label: '❌ Cancel', run: function () { box.remove(); showMenu('හරි, cancel කළා.'); } }
+            { label: '🔁 වෙන නමක්', run: function () { row.remove(); S.step = 'movie_title'; botSay('හරි, නම ආයෙ type කරන්න.'); } },
+            { label: '❌ Cancel', run: function () { row.remove(); cancelFlow(); } }
           ]);
         });
       });
   }
 
+  /* ── Pre-check: already on site? already requested? ──────────────────── */
+  function afterPick() {
+    var p = S.pick, key = normT(p.title);
+    S.step = 'checking'; lockInput(true);
+    var stop = showTyping();
+    var onSite = getJSON('/api/movies?q=' + encodeURIComponent(p.title.toLowerCase()) + '&limit=20')
+      .then(function (d) { return (d && d.movies) || []; }).catch(function () { return []; });
+    var reqs = getJSON('/api/requests')
+      .then(function (d) { return Array.isArray(d) ? d : []; }).catch(function () { return []; });
+    Promise.all([onSite, reqs]).then(function (a) {
+      stop(); lockInput(false);
+      var found = null;
+      a[0].forEach(function (m) {
+        if (found || normT(m.title) !== key) return;
+        if (p.year && m.year && String(m.year) !== String(p.year)) return;
+        found = m;
+      });
+      if (found) return showOnSite(found);
+      var dup = a[1].filter(function (r) {
+        return r.status !== 'done' && ((p.tmdbId && String(r.tmdbId) === String(p.tmdbId)) || normT(r.movie) === key);
+      }).length;
+      if (dup) return showDup(dup);
+      return askIdentity();
+    });
+  }
+
+  function showOnSite(m) {
+    var tv = isTVType(m.type);
+    S.step = 'menu';
+    return botSay('ෂා! 🎉 මේක දැනටමත් අපේ site එකේ තියෙනවා!').then(function () {
+      addCard({
+        poster: m.poster, title: m.title,
+        sub: (tv ? 'TV Series' : 'Movie') + (m.year ? ' · ' + m.year : ''),
+        badge: '✅ Available on MovieMania', badgeCls: 'ok', ok: true
+      });
+      setChips([
+        { label: '▶ Open now', run: function () { window.location.href = (tv ? '/tv/' : '/movie/') + encodeURIComponent(m.id); } },
+        { label: '🎬 වෙන එකක් request කරන්න', run: startMovie },
+        { label: '🏠 Menu', run: function () { showMenu(); } }
+      ]);
+    });
+  }
+
+  function showDup(n) {
+    S.step = 'dup';
+    return botSay('මේක දැනටමත් request කරලා තියෙනවා ⏳ (දැනට ඉල්ලලා තියෙන්නේ ' + n + ' දෙනෙක්). Admin add කරනකම් ටිකක් ඉන්න වෙනවා.\n\nඔයත් ඉල්ලුවොත් demand එක වැඩි වෙලා ඉක්මනින් add වෙන්න පුළුවන් 👍').then(function () {
+      setChips([
+        { label: '👍 Me too (+1)', run: askIdentity },
+        { label: '🎬 වෙන එකක්', run: startMovie },
+        { label: '❌ Cancel', run: cancelFlow }
+      ]);
+    });
+  }
+
+  /* ── Identity → confirm → submit ─────────────────────────────────────── */
   function askIdentity() {
     var u = getUser();
     if (u) { S.name = u.name; S.email = u.email; return confirmStep(); }
-    S.step = 'ask_name';
+    S.step = 'ask_name'; setProg(60);
     lockInput(false, 'Your name...');
     botSay('Request එක යවන්න ඔයාගේ නම මොකක්ද?').then(function () { $text.focus(); });
   }
 
   function confirmStep() {
-    S.step = 'confirm';
+    S.step = 'confirm'; setProg(90);
     lockInput(true, 'Choose an option below...');
     var line = S.kind === 'movie'
       ? '🎬 ' + S.pick.title + ' (' + (S.pick.mediaType === 'tv' ? 'TV Series' : 'Movie') + ')'
@@ -290,10 +509,12 @@
     botSay('Request එක යවන්න කලින් check කරන්න:\n\n' + line + '\n👤 ' + S.name + '\n✉️ ' + S.email).then(function () {
       setChips([
         { label: '🚀 Send Request', run: submit },
-        { label: '❌ Cancel', run: function () { showMenu('හරි, cancel කළා.'); } }
+        { label: '❌ Cancel', run: cancelFlow }
       ]);
     });
   }
+
+  function shortId(id) { return String(id || '').slice(-6).toUpperCase(); }
 
   function submit() {
     if (S.busy) return;
@@ -308,24 +529,48 @@
       payload = { type: 'feature', movie: S.text, note: S.text, user: S.name, email: S.email };
     }
     try { localStorage.setItem('cf_req_user', JSON.stringify({ name: S.name, email: S.email })); } catch (_) {}
-    var typing = el('div', 'rb-m bot rb-typing');
-    typing.innerHTML = '<i></i><i></i><i></i>';
-    $msgs.appendChild(typing); scrollDown();
+    var stop = showTyping();
     fetch('/api/requests', { method: 'POST', headers: HDR, body: JSON.stringify(payload) })
       .then(function (r) { if (!r.ok) throw new Error('fail'); return r.json(); })
-      .then(function () {
-        typing.remove(); S.busy = false; bump();
-        return botSay(S.kind === 'movie'
-          ? 'Request එක යැවුවා ✅ Movie එක add උනාම site එකේ පෙන්නනවා. Thanks! ❤️'
-          : 'Feature request එක යැවුවා ✅ අපි බලලා එකතු කරන්න try කරනවා. Thanks! ❤️', 400);
+      .then(function (d) {
+        stop(); S.busy = false; bump(); setProg(100);
+        var rid = d && (d.id || d.name);
+        var isMovie = S.kind === 'movie';
+        saveMine({
+          id: rid, kind: S.kind, time: Date.now(),
+          title: isMovie ? S.pick.title : S.text,
+          mediaType: isMovie ? S.pick.mediaType : 'feature',
+          tmdbId: isMovie ? S.pick.tmdbId : null,
+          posterPath: isMovie ? S.pick.posterPath : ''
+        });
+        return botSay(isMovie
+          ? 'Request එක යැවුවා ✅🎉 Movie එක add උනාම site එකේ පෙන්නනවා. Thanks! ❤️'
+          : 'Feature request එක යැවුවා ✅🎉 අපි බලලා එකතු කරන්න try කරනවා. Thanks! ❤️', 400)
+          .then(function () {
+            var now = new Date().toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+            if (isMovie) {
+              addCard({
+                poster: S.pick.posterPath, title: S.pick.title,
+                sub: (S.pick.mediaType === 'tv' ? 'TV Series' : 'Movie') + (S.pick.year ? ' · ' + S.pick.year : ''),
+                badge: '⏳ Pending', badgeCls: 'wait',
+                meta: 'Request #' + shortId(rid) + ' · ' + now
+              });
+            } else {
+              addCard({
+                icon: '💡', title: S.text.length > 80 ? S.text.slice(0, 80) + '…' : S.text,
+                sub: 'Feature Request', badge: '📩 Received', badgeCls: 'wait',
+                meta: 'Request #' + shortId(rid) + ' · ' + now
+              });
+            }
+          });
       })
       .then(function () { return showMenu('තව මොනවා හරි request කරන්න ඕනද?'); })
       .catch(function () {
-        typing.remove(); S.busy = false;
+        stop(); S.busy = false;
         botSay('අයියෝ, request එක යවන්න බැරි උනා 😕 Internet එක check කරලා ආයෙ try කරන්න.').then(function () {
           setChips([
             { label: '🔁 Try again', run: submit },
-            { label: '❌ Cancel', run: function () { showMenu(); } }
+            { label: '❌ Cancel', run: cancelFlow }
           ]);
         });
       });
@@ -337,20 +582,21 @@
     var v = $text.value.trim();
     if (!v) return;
     $text.value = '';
-    setChips([]);
     addMsg(v, 'me');
 
     switch (S.step) {
       case 'movie_title':
+        setChips([]);
         if (v.length < 2) return botSay('නම ටිකක් දිග කරලා type කරන්න 🙂');
         return searchTitle(v);
       case 'feature_text':
+        setChips([]);
         if (v.length < 8) return botSay('ටිකක් විස්තර කරලා කියන්න (අකුරු 8කට වැඩියෙන්) 🙂');
         S.text = v.slice(0, 300);
         return askIdentity();
       case 'ask_name':
         if (v.length < 2) return botSay('නම හරියට type කරන්න 🙂');
-        S.name = v.slice(0, 60); S.step = 'ask_email';
+        S.name = v.slice(0, 60); S.step = 'ask_email'; setProg(75);
         $text.placeholder = 'Your email...';
         $text.type = 'email';
         return botSay('ස්තූතියි ' + S.name + '! දැන් email එක type කරන්න (request එක add උනාම දැනුම් දෙන්න):');
@@ -359,17 +605,39 @@
         S.email = v.slice(0, 100);
         $text.type = 'text';
         return confirmStep();
+      case 'menu':
+        return smartMenuReply(v);
       default:
-        // menu / pick / confirm → bot only handles requests
-        return botSay('සමාවෙන්න 🙏 මම Movie / TV request සහ Feature request ගන්න විතරයි. පහලින් එකක් තෝරන්න 👇').then(function () {
-          if (S.step === 'menu') {
-            setChips([
-              { label: '🎬 Movie / TV Request', run: startMovie },
-              { label: '✨ Feature Request', run: startFeature }
-            ]);
-          }
-        });
+        // pick / confirm / dup / checking → remind to use the options
+        return botSay('පහලින් තියෙන options වලින් එකක් තෝරන්න 👇');
     }
+  }
+
+  /* smart reply for free text typed at the menu */
+  function smartMenuReply(v) {
+    setChips([]);
+    if (/feature|suggest|idea|option|improve|add .*(button|page|section)|එකතු කරන්න/i.test(v) && v.length > 10) {
+      S.kind = 'feature'; S.text = v.slice(0, 300);
+      return botSay('ඒක Feature request එකක් වගේ 💡 ඒක ඒ විදිහටම යවමුද?').then(function () {
+        setChips([
+          { label: '✅ ඔව්, යවමු', run: function () { if (tooMany()) return limitMsg(); askIdentity(); } },
+          { label: '🏠 Menu', run: function () { showMenu(); } }
+        ]);
+      });
+    }
+    if (/^(hi|hello|hey|hy|ayubowan|ආයුබෝවන්)\b/i.test(v)) {
+      return botSay('හායි! 👋 මොනවද request කරන්න ඕන?').then(function () { setChips(menuChips()); });
+    }
+    if (/my request|status|මගේ/i.test(v)) return showMine();
+    if (/request|movie|film|series|tv\b|drama|cartoon/i.test(v) && v.split(/\s+/).length <= 4) return startMovie();
+    var title = v.slice(0, 80);
+    return botSay('"' + title + '" කියන්නේ Movie / TV එකක නමක්ද? 🤔').then(function () {
+      setChips([
+        { label: '🔍 ඔව්, search කරන්න', run: function () { if (tooMany()) return limitMsg(); S.kind = 'movie'; S.step = 'movie_title'; setProg(20); searchTitle(title); } },
+        { label: '✨ Feature idea එකක්', run: function () { if (tooMany()) return limitMsg(); S.kind = 'feature'; S.text = v.slice(0, 300); if (v.length >= 8) askIdentity(); else startFeature(); } },
+        { label: '❌ නෑ', run: function () { showMenu('මම Movie / TV request සහ Feature request ගන්න විතරයි 🙏'); } }
+      ]);
+    });
   }
 
   /* ── Open / close ────────────────────────────────────────────────────── */
@@ -380,7 +648,7 @@
     fab.setAttribute('aria-label', 'Close request bot');
     if (!started) {
       started = true;
-      botSay('ආයුබෝවන්! 👋 මම MovieMania Request Bot.\nMovie / TV Series request කරන්න, නැත්නම් site එකට අලුත් feature එකක් suggest කරන්න මට පුළුවන්.', 500)
+      botSay('ආයුබෝවන්! 👋 මම MovieMania Request Bot.\nMovie / TV Series request කරන්න, නැත්නම් site එකට අලුත් feature එකක් suggest කරන්න මට පුළුවන්.', 600)
         .then(function () { return showMenu(); });
     }
   }
