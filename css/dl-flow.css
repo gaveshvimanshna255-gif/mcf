@@ -10,9 +10,9 @@
 /* Ready */
 .dlx-ready{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;
   background:radial-gradient(ellipse at 50% 38%,#3a0d10 0%,#14080a 45%,#050505 80%)}
-.dlx-ready h2{margin:0;font:800 26px/1.2 'Manrope',system-ui,sans-serif;color:#fff;text-align:center}
-.dlx-go{width:100%;max-width:420px;padding:20px 16px;border:1px solid rgba(255,90,60,.55);border-radius:14px;cursor:pointer;
-  font:800 18px 'Manrope',system-ui,sans-serif;color:#fff;background:linear-gradient(90deg,#dc2626,#a31b1b);
+.dlx-ready h2{margin:0;font:800 22px/1.2 'Manrope',system-ui,sans-serif;color:#fff;text-align:center}
+.dlx-go{width:100%;max-width:420px;padding:16px;border:1px solid rgba(255,90,60,.55);border-radius:16px;cursor:pointer;
+  font:800 16px 'Manrope',system-ui,sans-serif;color:#fff;background:linear-gradient(90deg,#dc2626,#a31b1b);
   box-shadow:0 10px 34px -10px rgba(220,38,38,.8);transition:transform .15s}
 .dlx-go:active{transform:scale(.97)}
 .dlx-back-link{background:none;border:0;color:#8e8e98;font:700 12px 'Manrope',sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;padding:6px}
@@ -20,38 +20,39 @@
 /* Download page */
 .dlx-page{max-width:560px;margin:0 auto;padding:22px 16px calc(40px + env(safe-area-inset-bottom));min-height:100dvh;
   background:radial-gradient(ellipse at 50% 0%,rgba(190,20,30,.22),transparent 55%)}
-.dlx-back{display:flex;align-items:center;gap:10px;margin:6px auto 24px;padding:14px 26px;border-radius:99px;cursor:pointer;
-  border:1px solid #34343b;background:#17171b;color:#e9e9ec;font:800 14px 'Manrope',system-ui,sans-serif;letter-spacing:.16em}
-.dlx-back svg{width:18px;height:18px}
-.dlx-file{display:flex;flex-direction:column;align-items:center;gap:18px;padding:30px 20px;margin-bottom:22px;border-radius:30px;text-align:center;
+.dlx-back{display:flex;align-items:center;gap:10px;margin:6px auto 18px;padding:11px 20px;border-radius:14px;cursor:pointer;
+  border:1px solid #34343b;background:#17171b;color:#e9e9ec;font:800 12px 'Manrope',system-ui,sans-serif;letter-spacing:.14em}
+.dlx-back svg{width:16px;height:16px}
+.dlx-file{display:flex;flex-direction:column;align-items:center;gap:12px;padding:20px 16px;margin-bottom:16px;border-radius:20px;text-align:center;
   border:1px solid rgba(220,38,38,.4);background:linear-gradient(180deg,#1a0b0d,#0c0708);box-shadow:0 0 50px -18px rgba(220,38,38,.55)}
-.dlx-file-ico{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;color:#ff4d4d;
+.dlx-file-ico{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;color:#ff4d4d;
   background:rgba(220,38,38,.12);border:1px solid rgba(220,38,38,.45)}
-.dlx-file-ico svg{width:36px;height:36px}
-.dlx-file-name{font:800 19px/1.35 'Manrope',system-ui,sans-serif;color:#fff;word-break:break-word}
-.dlx-file-size{padding:9px 22px;border-radius:99px;background:#ececf0;color:#111;font:800 14px 'Manrope',sans-serif}
+.dlx-file-ico svg{width:26px;height:26px}
+.dlx-file-name{font:700 15px/1.4 'Manrope',system-ui,sans-serif;color:#fff;word-break:break-word}
+.dlx-file-size{padding:7px 16px;border-radius:10px;background:#ececf0;color:#111;font:800 12.5px 'Manrope',sans-serif}
 
-.dlx-btns{display:flex;flex-direction:column;gap:16px}
-.dlx-btn{display:flex;align-items:center;gap:12px;width:100%;padding:16px 16px;border:0;border-radius:34px;cursor:pointer;text-align:left;color:#fff;
+.dlx-btns{display:flex;flex-direction:column;gap:12px}
+.dlx-btn{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:0;border-radius:18px;cursor:pointer;text-align:left;color:#fff;
   background:linear-gradient(100deg,#d92d3a 0%,#f2663c 60%,#f97316 100%);box-shadow:0 14px 30px -14px rgba(249,115,22,.7);transition:transform .15s}
 .dlx-btn:active{transform:scale(.98)}
 .dlx-tg{background:linear-gradient(100deg,#1d8fe6 0%,#4a7bf0 55%,#6d6bf5 100%);box-shadow:0 14px 30px -14px rgba(77,107,245,.7)}
 .dlx-wa{background:linear-gradient(100deg,#128c7e 0%,#25d366 100%);box-shadow:0 14px 30px -14px rgba(37,211,102,.6)}
-.dlx-btn-ico{flex:none;width:54px;height:54px;border-radius:20px;display:grid;place-items:center;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.18)}
-.dlx-btn-ico svg{width:26px;height:26px}
-.dlx-btn-mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
-.dlx-btn-mid b{font:800 16px/1.25 'Manrope',system-ui,sans-serif}
-.dlx-btn-mid small{font:700 12.5px 'Manrope',sans-serif;letter-spacing:.08em;opacity:.75}
-.dlx-btn-badge{flex:none;white-space:nowrap;padding:9px 12px;border-radius:99px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.16);
-  font:800 10.5px/1.2 'Manrope',sans-serif;letter-spacing:.06em;text-align:center}
-@media(max-width:380px){.dlx-btn-ico{width:46px;height:46px}.dlx-btn-mid b{font-size:14px}.dlx-btn-badge{font-size:9.5px;padding:8px 9px;letter-spacing:.03em}}
+.dlx-btn-ico{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.18)}
+.dlx-btn-ico svg{width:22px;height:22px}
+.dlx-btn-mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.dlx-btn-mid b{font:700 13.5px/1.3 'Manrope',system-ui,sans-serif}
+.dlx-btn-mid small{font:700 11px 'Manrope',sans-serif;letter-spacing:.08em;opacity:.75}
+.dlx-btn-badge{flex:none;white-space:nowrap;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.16);
+  font:800 9.5px/1.2 'Manrope',sans-serif;letter-spacing:.06em;text-align:center}
+@media(max-width:380px){.dlx-btn-ico{width:40px;height:40px}.dlx-btn-mid b{font-size:12.5px}.dlx-btn-badge{font-size:9px;padding:7px 8px;letter-spacing:.03em}}
 .dlx-empty{color:#8e8e98;text-align:center;font:600 14px 'Manrope',sans-serif}
 
-.dlx-note{margin-top:30px;padding:26px 20px;border-radius:26px;text-align:center;border:1px solid rgba(234,179,8,.35);background:linear-gradient(180deg,#120d05,#0a0804)}
+.dlx-note{margin-top:22px;padding:18px 16px;border-radius:18px;text-align:center;border:1px solid rgba(234,179,8,.35);background:linear-gradient(180deg,#120d05,#0a0804)}
 .dlx-note-ico{color:#eab308;display:grid;place-items:center;margin-bottom:10px}
-.dlx-note-ico svg{width:46px;height:46px}
-.dlx-note h3{margin:0 0 10px;font:800 19px 'Manrope',system-ui,sans-serif;color:#fff}
-.dlx-note p{margin:0;font:600 14.5px/1.6 'Manrope',system-ui,sans-serif;color:#cfcfd6}
+.dlx-note-ico svg{width:34px;height:34px}
+.dlx-note h3{margin:0 0 8px;font:800 16px 'Manrope',system-ui,sans-serif;color:#fff}
+.dlx-note p+p{margin-top:10px}
+.dlx-note p{margin:0;font:600 13px/1.6 'Manrope',system-ui,sans-serif;color:#cfcfd6}
 .dlx-note b{color:#eab308}
 
 /* Brand lockup (crisp, no image) */
@@ -66,3 +67,32 @@
 .dlx-ring-brand .dlx-brand{flex-direction:column;gap:.7em}
 .dlx-ring-brand .dlx-brand i{width:2.5em;height:2.5em;font-size:1em}
 .dlx-ring-brand .dlx-brand b{font-size:.78em;letter-spacing:.04em}
+
+/* Join channels card */
+.dlx-join{position:relative;margin-top:18px;padding:20px 16px 16px;border-radius:20px;text-align:center;overflow:hidden;
+  border:1px solid rgba(255,255,255,.1);background:radial-gradient(ellipse at 50% -20%,rgba(76,111,255,.22),transparent 60%),linear-gradient(180deg,#141418,#0b0b0e)}
+.dlx-join:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(120deg,rgba(37,211,102,.7),rgba(255,255,255,0) 40%,rgba(42,171,238,.7));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.dlx-join-live{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:99px;background:rgba(37,211,102,.12);border:1px solid rgba(37,211,102,.35);
+  color:#4ade80;font:800 9.5px 'Manrope',sans-serif;letter-spacing:.16em}
+.dlx-join-live i{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.7);animation:dlxPulse 1.6s infinite}
+.dlx-join h3{margin:12px 0 6px;font:800 16px/1.4 'Manrope',system-ui,sans-serif;color:#fff}
+.dlx-join p{margin:0 0 16px;font:600 12.5px/1.6 'Manrope',system-ui,sans-serif;color:#b9b9c2}
+.dlx-jbtn{position:relative;display:flex;align-items:center;gap:12px;margin-top:10px;padding:11px 12px;border-radius:16px;color:#fff;text-decoration:none;text-align:left;overflow:hidden;transition:transform .15s}
+.dlx-jbtn:active{transform:scale(.98)}
+.dlx-jwa{background:linear-gradient(100deg,#0f7a6b,#22c55e);box-shadow:0 12px 26px -14px rgba(34,197,94,.9)}
+.dlx-jtg{background:linear-gradient(100deg,#1b86d9,#4f7bf3);box-shadow:0 12px 26px -14px rgba(60,120,245,.9)}
+.dlx-jbtn:after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;transform:skewX(-20deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);animation:dlxShine 3.6s ease-in-out infinite}
+.dlx-jtg:after{animation-delay:1.8s}
+.dlx-jico{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.2)}
+.dlx-jico svg{width:21px;height:21px}
+.dlx-jtxt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.dlx-jtxt b{font:800 13.5px/1.2 'Manrope',system-ui,sans-serif}
+.dlx-jtxt small{font:600 10.5px/1.3 'Manrope',sans-serif;opacity:.82}
+.dlx-jgo{flex:none;display:inline-flex;align-items:center;gap:5px;padding:8px 11px;border-radius:10px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.18);font:800 10px 'Manrope',sans-serif;letter-spacing:.1em}
+.dlx-jgo svg{width:12px;height:12px}
+@keyframes dlxShine{0%,55%{left:-60%}100%{left:130%}}
+@keyframes dlxPulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.7)}70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+@media(prefers-reduced-motion:reduce){.dlx-jbtn:after,.dlx-join-live i{animation:none}}
