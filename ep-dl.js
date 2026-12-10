@@ -179,7 +179,7 @@
     var filename = [c.title, code].filter(Boolean).join(' ') + ' [' + q.res + '] [MovieManiaLK].mkv';
 
     var btns = items.map(function (it) {
-      return '<button type="button" class="dlx-btn dlx-' + it.kind + '" onclick="finalizeDownload(\'' + ea(it.url) + '\')">' +
+      return '<button type="button" class="dlx-btn dlx-' + it.kind + '" onclick="finalizeDownload(\'' + ea(it.url) + '\',this)">' +
         '<span class="dlx-btn-ico">' + (it.kind === 'tg' ? XI.tg : IC[it.kind]) + '</span>' +
         '<span class="dlx-btn-mid"><b>' + e(what) + '</b><small>' + e(tag) + '</small></span>' +
         '<span class="dlx-btn-badge">' + e(it.badge) + '</span></button>';

@@ -902,4 +902,22 @@
   $send.addEventListener('click', onSend);
   $text.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); onSend(); } });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePanel(); });
+
+  /* ── Home page only: show the robot just on "/" (the page is a SPA, so re-check on every navigation) ── */
+  function isHome() {
+    var p = location.pathname.replace(/\/+$/, '') || '/';
+    return p === '/' || p === '/home' || p === '/index.html';
+  }
+  function syncVisibility() {
+    var show = isHome();
+    if (show) { fab.style.removeProperty('display'); panel.style.removeProperty('display'); }
+    else { closePanel(); fab.style.setProperty('display', 'none', 'important'); panel.style.setProperty('display', 'none', 'important'); }
+  }
+  ['pushState', 'replaceState'].forEach(function (fn) {
+    var orig = history[fn];
+    history[fn] = function () { var r = orig.apply(this, arguments); setTimeout(syncVisibility, 0); return r; };
+  });
+  window.addEventListener('popstate', syncVisibility);
+  window.addEventListener('hashchange', syncVisibility);
+  syncVisibility();
 })();

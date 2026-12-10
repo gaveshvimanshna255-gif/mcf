@@ -119,7 +119,7 @@
 
     var btns = G.servers.map(function (s) {
       var info = serverInfo(s);
-      return '<button type="button" class="dlx-btn dlx-' + info.kind + '" onclick="finalizeDownload(\'' + ea(s.url) + '\')">' +
+      return '<button type="button" class="dlx-btn dlx-' + info.kind + '" onclick="finalizeDownload(\'' + ea(s.url) + '\',this)">' +
         '<span class="dlx-btn-ico">' + IC[info.kind] + '</span>' +
         '<span class="dlx-btn-mid"><b>' + e(what) + '</b><small>' + e(tag) + '</small></span>' +
         '<span class="dlx-btn-badge">' + e(info.badge) + '</span></button>';
@@ -174,8 +174,104 @@
       window.openDownloadGateway(url, quality, size, server, gid, isSub);
     };
   }
-  window.finalizeDownload = function (url) {
+  /* ---------- 2-click flow ----------
+     1st click  → opens the ad (new tab), button turns into "click again"
+     2nd click  → "Preparing…" screen for a few seconds, then
+                  Direct  → file download   |  WhatsApp → redirect  |  Telegram → redirect          */
+  var PREP_SECS = 3, ARM_RESET_MS = 30000, _stage = {}, _prepBusy = false;
+
+  function injectPrepCss() {
+    if (document.getElementById('dlxPrepCss')) return;
+    var st = document.createElement('style');
+    st.id = 'dlxPrepCss';
+    st.textContent =
+      '.dlx-btn.dlx-armed{animation:dlxPulse 1.2s ease-in-out infinite;filter:saturate(1.15)}' +
+      '@keyframes dlxPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.35)}50%{box-shadow:0 0 0 7px rgba(255,255,255,0)}}' +
+      '.dlx-prep{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:24px;' +
+        'background:rgba(5,5,5,.94);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;text-align:center;' +
+        'font-family:Manrope,"Noto Sans Sinhala",system-ui,sans-serif;animation:dlxFade .2s ease}' +
+      '@keyframes dlxFade{from{opacity:0}to{opacity:1}}' +
+      '.dlx-prep-box{width:100%;max-width:340px;padding:30px 22px;border-radius:28px;background:#0e0a0b;border:1px solid rgba(225,29,46,.35);' +
+        'box-shadow:0 0 60px -18px rgba(225,29,46,.55)}' +
+      '.dlx-prep-ring{position:relative;width:86px;height:86px;margin:0 auto 18px}' +
+      '.dlx-prep-ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}' +
+      '.dlx-prep-ring circle{fill:none;stroke-width:5}' +
+      '.dlx-prep-ring .bg{stroke:rgba(255,255,255,.09)}' +
+      '.dlx-prep-ring .fg{stroke:#e11d2e;stroke-linecap:round;stroke-dasharray:226;stroke-dashoffset:226;transition:stroke-dashoffset 1s linear}' +
+      '.dlx-prep-num{position:absolute;inset:0;display:grid;place-items:center;font-size:30px;font-weight:800}' +
+      '.dlx-prep h3{margin:0 0 6px;font-size:18px;font-weight:800;letter-spacing:.3px}' +
+      '.dlx-prep p{margin:0;font-size:13px;color:rgba(255,255,255,.6)}';
+    document.head.appendChild(st);
+  }
+
+  function kindOfClick(btn, url) {
+    if (btn && btn.classList) {
+      if (btn.classList.contains('dlx-wa')) return 'wa';
+      if (btn.classList.contains('dlx-tg')) return 'tg';
+      if (btn.classList.contains('dlx-dd')) return 'dd';
+    }
+    if (/wa\.me|whatsapp\.com/i.test(url)) return 'wa';
+    if (/t\.me|telegram\./i.test(url)) return 'tg';
+    return 'dd';
+  }
+
+  function armButton(btn, on) {
+    if (!btn || !btn.classList) return;
+    var sm = btn.querySelector('small');
+    btn.classList.toggle('dlx-armed', !!on);
+    if (!sm) return;
+    if (on) { if (sm.getAttribute('data-orig') == null) sm.setAttribute('data-orig', sm.textContent); sm.textContent = 'ටිකක් ඉවසන්න... දැන් ආයෙත් click කරන්න!'; }
+    else if (sm.getAttribute('data-orig') != null) { sm.textContent = sm.getAttribute('data-orig'); sm.removeAttribute('data-orig'); }
+  }
+
+  function showPreparing(kind, url, done) {
+    injectPrepCss();
+    var title = kind === 'wa' ? 'Redirecting to WhatsApp…' : kind === 'tg' ? 'Redirecting to Telegram…' : 'Preparing your download…';
+    var sub = kind === 'dd' ? 'Your file will start downloading in a moment.' : 'Please wait a moment.';
+    var ov = document.createElement('div');
+    ov.className = 'dlx-prep';
+    ov.innerHTML =
+      '<div class="dlx-prep-box"><div class="dlx-prep-ring">' +
+        '<svg viewBox="0 0 80 80"><circle class="bg" cx="40" cy="40" r="36"/><circle class="fg" cx="40" cy="40" r="36"/></svg>' +
+        '<div class="dlx-prep-num">' + PREP_SECS + '</div></div>' +
+        '<h3>' + title + '</h3><p>' + sub + '</p></div>';
+    document.body.appendChild(ov);
+    var fg = ov.querySelector('.fg'), num = ov.querySelector('.dlx-prep-num'), left = PREP_SECS;
+    requestAnimationFrame(function () { requestAnimationFrame(function () { fg.style.strokeDashoffset = String(226 - 226 / PREP_SECS); }); });
+    var iv = setInterval(function () {
+      left--;
+      if (left > 0) {
+        num.textContent = left;
+        fg.style.strokeDashoffset = String(226 - 226 * (PREP_SECS - left + 1) / PREP_SECS);
+        return;
+      }
+      clearInterval(iv);
+      num.textContent = '✓';
+      fg.style.strokeDashoffset = '0';
+      done();
+      setTimeout(function () { if (ov.parentNode) ov.parentNode.removeChild(ov); }, kind === 'dd' ? 2200 : 4000);
+    }, 1000);
+  }
+
+  window.finalizeDownload = function (url, btn) {
     var target = url || (typeof _gatewayUrl !== 'undefined' ? _gatewayUrl : '');
-    goDirect(target);
+    if (!target || _prepBusy) return;
+    var st = _stage[target];
+
+    if (!st) {                                   // 1st click → ad only
+      try { if (typeof fireAdNetwork === 'function') fireAdNetwork(); } catch (_) {}
+      armButton(btn, true);
+      try { if (typeof toast === 'function') toast('ටිකක් ඉවසන්න... දැන් ආයෙත් click කරන්න!'); } catch (_) {}
+      _stage[target] = setTimeout(function () { delete _stage[target]; armButton(btn, false); }, ARM_RESET_MS);
+      return;
+    }
+
+    clearTimeout(st); delete _stage[target];     // 2nd click → preparing → go
+    _prepBusy = true;
+    var kind = kindOfClick(btn, target);
+    showPreparing(kind, target, function () {
+      window.location.href = target;
+      setTimeout(function () { _prepBusy = false; armButton(btn, false); }, 1500);
+    });
   };
 })();
