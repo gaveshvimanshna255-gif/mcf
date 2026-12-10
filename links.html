@@ -9,25 +9,37 @@
 <link rel="icon" href="/favicon.ico">
 <style>
   *{box-sizing:border-box}
-  html,body{margin:0;min-height:100%;background:#0a0a0a;color:#fff;font-family:Roboto,Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center}
-  .brand{padding:calc(80px + env(safe-area-inset-top,0px)) 20px 46px;font-size:clamp(30px,9vw,44px);font-weight:800;letter-spacing:.3px;color:#fff;word-break:break-word}
-  .brand b{color:#e8262a;font-weight:800}
-  .box{background:#121212;padding:46px 20px 54px}
-  h1{font-size:24px;font-weight:500;margin:0 0 12px}
-  .sub{color:#777;font-size:16px;margin:0 0 26px}
-  .ring{position:relative;width:210px;height:210px;margin:0 auto;border-radius:50%;background:#1c1c1c;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  html,body{margin:0;min-height:100%;background:#070707;color:#fff;font-family:Manrope,Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center}
+  body{background:radial-gradient(ellipse at 50% 0%,rgba(190,20,30,.28),transparent 55%),#070707;min-height:100dvh}
+  .brand{padding:calc(54px + env(safe-area-inset-top,0px)) 20px 28px}
+  .brand img{width:min(220px,56vw);height:auto}
+  .brand span{display:none;font-size:clamp(30px,9vw,44px);font-weight:800;color:#fff}
+  .brand b{color:#e8262a}
+  .box{--ac:#f2663c;--ac2:#d92d3a;max-width:520px;margin:0 auto;padding:30px 20px 34px;border:1px solid #2a2a30;border-radius:30px;
+    background:linear-gradient(180deg,#151518,#0c0c0e);box-shadow:0 18px 50px rgba(0,0,0,.55);width:calc(100% - 32px)}
+  .box.tg{--ac:#4a7bf0;--ac2:#1d8fe6}
+  .box.wa{--ac:#25d366;--ac2:#128c7e}
+  .kind{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:99px;margin-bottom:20px;color:#fff;
+    font-size:13px;font-weight:800;letter-spacing:.14em;background:linear-gradient(100deg,var(--ac2),var(--ac));box-shadow:0 10px 26px -10px var(--ac)}
+  .kind svg{width:18px;height:18px}
+  h1{font-size:21px;font-weight:600;margin:0 0 10px;line-height:1.35}
+  h1 b{display:block;margin-top:4px;font-size:24px;font-weight:800;word-break:break-all}
+  .sub{color:#8e8e98;font-size:15px;margin:0 0 26px}
+  .ring{position:relative;width:190px;height:190px;margin:0 auto;border-radius:50%;background:#1a1a1e;display:flex;flex-direction:column;align-items:center;justify-content:center}
   .ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
-  .num{font-size:52px;font-weight:700;line-height:1}
-  .lbl{font-size:15px;font-weight:700;letter-spacing:.5px;margin-top:8px}
-  .go{display:none;width:calc(100% - 52px);max-width:520px;margin:0 auto;padding:16px;border:0;background:#a0040d;color:#fff;font-size:22px;font-weight:700;cursor:pointer;font-family:inherit}
-  .go:active{background:#7d0309}
-  .ttl{display:none;margin:26px 24px 0;font-size:19px;line-height:1.4}
-  .ttl a{color:#777;text-decoration:underline}
+  .num{font-size:52px;font-weight:800;line-height:1}
+  .lbl{font-size:14px;font-weight:800;letter-spacing:.2em;margin-top:8px;color:#bdbdc6}
+  .go{display:none;width:100%;margin:6px auto 0;padding:18px;border:0;border-radius:18px;color:#fff;font-size:20px;font-weight:800;cursor:pointer;font-family:inherit;
+    background:linear-gradient(100deg,var(--ac2),var(--ac));box-shadow:0 14px 30px -12px var(--ac)}
+  .go:active{transform:scale(.98)}
+  .ttl{display:none;margin:24px 8px 0;font-size:16px;line-height:1.5}
+  .ttl a{color:#8e8e98;text-decoration:underline}
 </style>
 </head>
 <body>
-<div class="brand">Moviemanialk<b>.com</b></div>
-<div class="box">
+<div class="brand"><img src="/logo.png" alt="Movie Mania LK" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span>Moviemanialk<b>.com</b></span></div>
+<div class="box" id="box">
+  <div class="kind" id="kind"></div>
   <h1>You are going to <b id="host">…</b></h1>
   <p class="sub" id="sub">Please wait until time runs out.</p>
   <div class="ring" id="ring">
@@ -52,6 +64,18 @@
     host = (u.hostname === location.hostname && /\/wp\/download\//.test(u.pathname)) ? 'wa.me' : u.hostname.replace(/^www\./, '');
   } catch(e){}
   document.getElementById('host').textContent = host;
+
+  // Direct / Telegram / WhatsApp badge (colours the whole card)
+  var kindKey = 'dd';
+  if (/(^|\.)(t\.me|telegram\.me|telegram\.org)$/i.test(host) || /tg:|telegram/i.test(url)) kindKey = 'tg';
+  else if (host === 'wa.me' || /whatsapp/i.test(host) || /\/wp\/download\//.test(url)) kindKey = 'wa';
+  var KIND = {
+    dd: { t: 'DIRECT DOWNLOAD', i: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>' },
+    tg: { t: 'TELEGRAM', i: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>' },
+    wa: { t: 'WHATSAPP', i: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.6 1 1.3 1.7 2.3 2.2.3.2.5.1.7-.1l.7-.9c.2-.2.4-.2.6-.1l1.9.9c.2.1.4.2.5.3.1.2.1.8-.1 1.3z"/></svg>' }
+  };
+  document.getElementById('kind').innerHTML = KIND[kindKey].i + '<span>' + KIND[kindKey].t + '</span>';
+  if (kindKey !== 'dd') document.getElementById('box').className = 'box ' + kindKey;
   document.title = 'Redirecting to ' + host + ' — Movie Mania LK';
 
   var ttlA = document.getElementById('ttlA');

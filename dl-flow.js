@@ -14,6 +14,25 @@
   }
   function ea(s) { return typeof escAttr === 'function' ? escAttr(s) : e(s); }
 
+
+  /* page state – bare identifiers, because some pages declare these with `let` (not on window) */
+  function curMovie() {
+    try { if (typeof _currentMovie !== 'undefined' && _currentMovie) return _currentMovie; } catch (_) {}
+    try { if (typeof currentDetailKey !== 'undefined' && currentDetailKey && typeof MOVIE_MAP !== 'undefined' && MOVIE_MAP[currentDetailKey]) return MOVIE_MAP[currentDetailKey]; } catch (_) {}
+    return {};
+  }
+  function gw() {
+    return {
+      servers: (typeof _gatewayServers !== 'undefined' && _gatewayServers) || [],
+      quality: (typeof _gatewayQuality !== 'undefined' && _gatewayQuality) || 'HD',
+      size: (typeof _gatewaySize !== 'undefined' && _gatewaySize) || '',
+      sub: typeof _gatewayIsSubtitle !== 'undefined' && !!_gatewayIsSubtitle
+    };
+  }
+  function stopTimer() {
+    try { if (typeof _gatewayTimer !== 'undefined' && _gatewayTimer) clearInterval(_gatewayTimer); } catch (_) {}
+  }
+
   var IC = {
     file: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><polygon points="10 12 15 15 10 18 10 12"/></svg>',
     dd: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>',
@@ -26,7 +45,7 @@
   /* ---------- 1 · LOADING (orbit + progress bar) ---------- */
   window.renderGatewayLoading = function () {
     var el = document.getElementById('dlGateway');
-    clearInterval(window._gatewayTimer);
+    stopTimer();
     el.innerHTML =
       '<div class="dlg-s1 dlx-s1"><section class="dl1-group">' +
         '<div class="dl1-orbit" aria-hidden="true"><span class="dl1-track"></span><span class="dl1-arc"></span><span class="dl1-arc2"></span><span class="dl1-glow"></span><span class="dl1-logo">M</span></div>' +
@@ -40,19 +59,20 @@
       '</section><div class="dl1-bottom">MOVIEMANIALK.COM</div></div>';
 
     var pct = 0, TOTAL = 3200, STEP = 80, t0 = Date.now();
-    window._gatewayTimer = setInterval(function () {
+    var tm = setInterval(function () {
       pct = Math.min(100, Math.round(((Date.now() - t0) / TOTAL) * 100));
       var f = document.getElementById('dlxFill'), p = document.getElementById('dlxPct');
       if (f) f.style.width = pct + '%';
       if (p) p.textContent = pct + '%';
       if (pct >= 100) {
-        clearInterval(window._gatewayTimer);
+        clearInterval(tm);
         setTimeout(function () {
           var g = document.getElementById('dlGateway');
           if (g && g.style.display !== 'none') window.renderGatewayDetailsPage();
         }, 350);
       }
     }, STEP);
+    _gatewayTimer = tm;   // same variable the page's closeDownloadGateway() clears
   };
 
   /* ---------- 2 · READY ---------- */
@@ -80,10 +100,10 @@
 
   window.renderGatewayDownloadPage = function () {
     var el = document.getElementById('dlGateway');
-    var m = (typeof _currentMovie !== 'undefined' && _currentMovie) || {};
-    var isSub = !!window._gatewayIsSubtitle;
-    var q = String(window._gatewayQuality || 'HD').replace(/\s+/g, '');
-    var size = String(window._gatewaySize || '').trim();
+    var m = curMovie(), G = gw();
+    var isSub = G.sub;
+    var q = String(G.quality).replace(/\s+/g, '');
+    var size = String(G.size).trim();
     var yr = m.year ? ' (' + m.year + ')' : '';
     var filename = isSub
       ? (m.title || 'Subtitle') + yr + ' Sinhala [MovieManiaLK].srt'
@@ -91,7 +111,7 @@
     var tag = isSub ? 'SRT' : (m.quality || 'WEB-DL');
     var what = isSub ? 'Download Sinhala Subtitle' : 'Download ' + q + (size ? ' (' + size + ')' : '');
 
-    var btns = (window._gatewayServers || []).map(function (s) {
+    var btns = G.servers.map(function (s) {
       var info = serverInfo(s);
       return '<button type="button" class="dlx-btn dlx-' + info.kind + '" onclick="finalizeDownload(\'' + ea(s.url) + '\')">' +
         '<span class="dlx-btn-ico">' + IC[info.kind] + '</span>' +
