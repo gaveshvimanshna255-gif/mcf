@@ -13,6 +13,7 @@ export const CACHE_PRESETS = {
   // Long CDN lifetimes: Fluid CPU is billed per invocation, so serving cached
   // bytes without running the function is the cheapest possible request.
   detail: 'public, s-maxage=3600, stale-while-revalidate=86400',
+  short: 'public, s-maxage=60, stale-while-revalidate=120',
   list: 'public, s-maxage=600, stale-while-revalidate=86400',
   none: 'no-store, no-cache, must-revalidate, proxy-revalidate',
 };

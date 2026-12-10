@@ -13,15 +13,19 @@ const TMDB_TTL = 24 * 60 * 60 * 1000;
 const tmdbCache = new Map();
 const tmdbInflight = new Map();
 
-function cached(key, producer) {
+// A failed / empty lookup (rate limit, timeout, missing token…) is only remembered for a few
+// minutes, so one bad TMDB response can no longer hide stills and cast photos for 24 hours.
+const TMDB_RETRY_TTL = 5 * 60 * 1000;
+
+function cached(key, producer, isGood = () => true) {
   const hit = tmdbCache.get(key);
-  if (hit && Date.now() - hit.ts < TMDB_TTL) return Promise.resolve(hit.data);
+  if (hit && Date.now() - hit.ts < hit.ttl) return Promise.resolve(hit.data);
   const pending = tmdbInflight.get(key);
   if (pending) return pending;
   const task = Promise.resolve()
     .then(producer)
     .then((data) => {
-      tmdbCache.set(key, { data, ts: Date.now() });
+      tmdbCache.set(key, { data, ts: Date.now(), ttl: isGood(data) ? TMDB_TTL : TMDB_RETRY_TTL });
       return data;
     })
     .finally(() => tmdbInflight.delete(key));
@@ -59,7 +63,7 @@ export async function getStills(tmdbId, type = 'movie') {
       console.warn(`Failed to fetch stills for TMDB ${tmdbId}:`, err.message);
       return [];
     }
-  });
+  }, (list) => list.length > 0);
 }
 
 /**
@@ -82,7 +86,7 @@ export async function searchStillsByTitle(title, type = 'movie') {
       console.warn(`Failed to search stills by title "${title}":`, err.message);
     }
     return [];
-  });
+  }, (list) => list.length > 0);
 }
 
 /**
@@ -107,7 +111,7 @@ export async function getCastPhotos(castNames, limit = 8) {
         } catch (_) {
           return { name, photo: null };
         }
-      })
+      }, (p) => !!p.photo)
     )
   );
 }
