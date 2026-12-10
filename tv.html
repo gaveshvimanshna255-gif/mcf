@@ -351,6 +351,7 @@
 <link href="/css/auth-ui.css?v=1" rel="stylesheet">
 <link href="/css/home-nav.css?v=1" rel="stylesheet">
 <link href="/css/tv-redesign.css?v=1" rel="stylesheet">
+<link href="/css/ep-redesign.css?v=1" rel="stylesheet">
 
 <script src="/auth-ui.js?v=1"></script>
 <style>.mmld-screen{display:none!important}</style>
@@ -1983,8 +1984,50 @@ function epxScroll(id){
   if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
+function epxToggleWatchlist(){
+  const id = _epdp && _epdp.movieId;
+  if (!id) return;
+  const i = watchlist.indexOf(id);
+  if (i > -1) watchlist.splice(i, 1); else watchlist.push(id);
+  try { localStorage.setItem('cf_watchlist', JSON.stringify(watchlist)); } catch(e){}
+  const b = document.getElementById('epxWatchBtn'), t = document.getElementById('epxWatchTxt');
+  if (b) b.classList.toggle('on', i === -1);
+  if (t) t.textContent = i === -1 ? 'Saved' : 'Watchlist';
+  toast(i === -1 ? 'Added to watchlist' : 'Removed from watchlist');
+}
+
+function epxShare(){
+  const data = { title: document.title, url: location.href };
+  if (navigator.share) { navigator.share(data).catch(()=>{}); return; }
+  try { navigator.clipboard.writeText(location.href).then(() => toast('Link copied')); } catch(e){ toast('Copy the link from the address bar'); }
+}
+
+// Fill missing episode info + stills from TMDB (non-blocking)
+async function epxLoadTmdb(m, sNum, eNum, ep){
+  if (!m || !m.tmdbId) return;
+  try {
+    const d = await tmdbFetch(`/tv/${encodeURIComponent(m.tmdbId)}/season/${sNum}/episode/${eNum}?append_to_response=images`);
+    if (!d || d.success === false) return;
+    const descEl = document.getElementById('epxDesc');
+    if (descEl && d.overview && descEl.querySelector('.epx-muted')) descEl.innerHTML = '<p>' + esc(d.overview) + '</p>';
+    const dEl = document.getElementById('epxChipDate');
+    if (dEl && dEl.hidden && d.air_date) { dEl.querySelector('span').textContent = tvxDate(d.air_date); dEl.hidden = false; }
+    const rEl = document.getElementById('epxChipRt');
+    if (rEl && rEl.hidden && d.runtime) { rEl.querySelector('span').textContent = d.runtime + 'm'; rEl.hidden = false; }
+    const stills = ((d.images && d.images.stills) || []).slice(0, 10).map(x => TMDB_IMG + 'w780' + x.file_path);
+    if (d.still_path) stills.unshift(TMDB_IMG + 'w780' + d.still_path);
+    const uniq = Array.from(new Set(stills));
+    const track = document.getElementById('epxStillsTrack'), sec = document.getElementById('epxStillsSec');
+    if (track && uniq.length) {
+      track.innerHTML = uniq.map(u => `<img src="${escAttr(u)}" alt="" loading="lazy" onerror="this.remove()">`).join('');
+      if (sec) sec.hidden = false;
+    }
+  } catch(e){}
+}
+
 function epxSeason(idx){
   document.querySelectorAll('.epx [id^="epx-panel-"]').forEach((p,i) => p.classList.toggle('active', i === idx));
+  document.querySelectorAll('.epx-stab').forEach((b,i) => b.classList.toggle('on', i === idx));
 }
 
 function epxTab(id){
@@ -2072,7 +2115,7 @@ function buildEpPage(c){
 
   // ---- servers ----
   const serversHTML = players.length ? `<div class="epx-srvs">${players.map((p, i) => `
-      <button class="epx-srv" type="button" onclick="epxPlay(${i})">${ico.play}<small>Server</small><b>${esc(p.name || 'Player')} (${esc(p.quality || 'HD')})</b></button>`).join('')}</div>` : '';
+      <button class="epx-srv${i === 0 ? '' : ''}" type="button" onclick="epxPlay(${i})">${ico.play}<small>Server ${i + 1}</small><b>${esc(p.name || 'Player')} (${esc(p.quality || 'HD')})</b></button>`).join('')}</div>` : '';
 
   // ---- links (tabs) ----
   const qMap = [['480', '480p', 'SD'], ['720', '720p', 'HD'], ['1080', '1080p', 'FHD'], ['2160', '2160p', '4K']];
@@ -2144,16 +2187,44 @@ function buildEpPage(c){
         ${t.rows.map(r => `<div class="epx-tr" role="button" tabindex="0" onclick="epxGo(${r.go})" onkeydown="if(event.key==='Enter')this.click()"><span class="o">${r.icon}${esc(r.name)}</span><span>${esc(r.q)}</span><span>${esc(r.size || '\u2014')}</span></div>`).join('')}
       </div>`).join('')}` : '<div class="tvx-eps-empty">Download links are not added yet.</div>';
 
-  // ---- rating ----
+  // ---- header data ----
   const rt = parseFloat(m.rating);
-  const rateBox = isFinite(rt) ? rt.toFixed(1) : 'N/A';
+  const rateBox = isFinite(rt) ? rt.toFixed(1) : '';
   const epStill = ep.img || ep.thumb || ep.image || m.backdrop || m.poster || '';
-  const plainTitle = `${m.title || 'Series'}: ${sNum}\u00D7${eNum}`;
-  const desc = ep.desc || ep.description || m.description || '';
+  const pad2 = v => String(v).padStart(2, '0');
+  const code = `S${pad2(sNum)}E${pad2(eNum)}`;
+  const plainTitle = `${m.title || 'Series'}: ${sNum}×${eNum}`;
+  const pageTitle = `${esc(m.title || 'Series')} : ${code}${epTitle ? ' - ' + esc(epTitle) : ''}`;
+  const desc = ep.desc || ep.description || ep.overview || '';
+  const rtRaw = ep.runtime || ep.duration || '';
+  const rtTxt = rtRaw ? (/^\d+$/.test(String(rtRaw)) ? rtRaw + 'm' : String(rtRaw)) : '';
+  const dateTxt = tvxDate(ep.airDate || ep.date);
+  const saved = (typeof watchlist !== 'undefined' && watchlist.indexOf(m.id) > -1);
+  const ci = {
+    cal:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+    clock:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>',
+    star:'<svg viewBox="0 0 24 24" class="epx-star"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>',
+    mark:'<svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>',
+    share:'<svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>',
+    eye:'<svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>',
+    sub:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><line x1="7" y1="10" x2="12" y2="10"/><line x1="14" y1="10" x2="17" y2="10"/><line x1="7" y1="14" x2="10" y2="14"/><line x1="12" y1="14" x2="17" y2="14"/></svg>',
+    img:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>',
+    list:'<svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg>',
+    back:'<svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>'
+  };
+  const nz = v => { const n = Number(v); return isFinite(n) && n > 0 ? n.toLocaleString() : ''; };
+  const stats = [
+    [ci.eye, nz(ep.views) || nz(m.views), 'Views'],
+    [ico.dl, nz(ep.downloads) || nz(m.downloads), 'Downloads'],
+    [ico.dl, nz(ep.subDownloads) || nz(m.subDownloads), 'Sub Downloads']
+  ].filter(x => x[1]);
+  const statsHTML = stats.length ? `<div class="epx-stats" id="epxStats">${stats.map(x => `<span>${x[0]}<b>${x[1]}</b> ${x[2]}</span>`).join('<i></i>')}</div>` : '';
 
   const player = players.length
     ? `<div class="player-notice"><div class="notice-title"><span class="notice-icon">ⓘ</span>PLAYER NOTICE</div><p>MovieManiaLK Player එක හරහා නැරඹීමේදී Sound හා රූප රාමු නිසි පරිදි ක්‍රියා නොකරන්නේ නම්, VLC Player හරහා නැරඹීමට උත්සාහ කරන්න.</p></div><div class="epx-player" id="epxPlayer"><div id="epStreamSection"></div></div>`
-    : `<div class="tvx-player" id="epxPlayer"><img src="${escAttr(epStill)}" alt="${escAttr(epTitle)}" onerror="this.style.display='none'"><span class="epx-badge">Stream not available yet</span></div>`;
+    : `<div class="epx-player epx-nostream" id="epxPlayer"><img src="${escAttr(epStill)}" alt="${escAttr(epTitle)}" onerror="this.style.display='none'"><span class="epx-badge">Stream not available yet</span></div>`;
+
+  const sNames = seasons.map((ss, si) => `<button type="button" class="epx-stab${si === seasonIdx ? ' on' : ''}" onclick="epxSeason(${si})">${esc(ss.name || 'Season ' + (si + 1))}</button>`).join('');
 
   return `
   <header class="epx-bar">
@@ -2161,21 +2232,31 @@ function buildEpPage(c){
     <div class="epx-brand" onclick="window.location.href='/'"><span class="logo-mark">M</span><span class="epx-brand-t">MOVIE MANIA <em>LK</em></span></div>
   </header>
   <div class="tvx epx">
-    <nav class="tvx-crumb" aria-label="Breadcrumb">
-      <a href="/">Home</a><i>/</i><a href="#" onclick="event.preventDefault();closeEpDetailsPage()">Episodes</a><i>/</i><b>${heading}</b>
-    </nav>
+   <div class="epx-flow">
+    <a class="epx-backpill" href="#" onclick="event.preventDefault();closeEpDetailsPage()">${ci.back}<span>Back to ${esc(m.title || 'series')}</span></a>
 
     ${player}
 
-    <div class="tvx-actions">
-      <button class="tvx-act" type="button" aria-label="Downloads" title="Downloads" onclick="epxScroll('epxLinks')">${ico.dl}</button>
-      <button class="tvx-act" type="button" aria-label="Fullscreen" title="Fullscreen" onclick="epxFullscreen()">${ico.expand}</button>
-      <button class="tvx-act" type="button" aria-label="Comments" title="Comments" onclick="epxScroll('epxComments')">${ico.chat}</button>
-      <span class="sp"></span>
-      <button class="tvx-act" type="button" aria-label="Report broken link" title="Report broken link" onclick="epxReport()">${ico.warn}</button>
+    ${serversHTML}
+
+    <h1 class="epx-h1">${pageTitle}</h1>
+
+    <div class="epx-chips">
+      <a class="epx-chip epx-chip-series" href="#" onclick="event.preventDefault();closeEpDetailsPage()">${esc(m.title || '')}</a>
+      ${rateBox ? `<span class="epx-chip">${ci.star}<b>${rateBox}</b></span>` : ''}
+      <span class="epx-chip" id="epxChipDate"${dateTxt ? '' : ' hidden'}>${ci.cal}<span>${esc(dateTxt)}</span></span>
+      <span class="epx-chip" id="epxChipRt"${rtTxt ? '' : ' hidden'}>${ci.clock}<span>${esc(rtTxt)}</span></span>
     </div>
 
-    ${serversHTML}
+    <div class="epx-actions">
+      <button class="epx-btn epx-btn-red" type="button" onclick="epxScroll('epxLinks')">${ico.dl}<span>Download</span></button>
+      <button class="epx-btn${saved ? ' on' : ''}" id="epxWatchBtn" type="button" onclick="epxToggleWatchlist()">${ci.mark}<span id="epxWatchTxt">${saved ? 'Saved' : 'Watchlist'}</span></button>
+      <button class="epx-btn epx-btn-ico" type="button" aria-label="Share" title="Share" onclick="epxShare()">${ci.share}</button>
+    </div>
+
+    ${statsHTML}
+
+    ${subUrl ? `<div class="epx-credit"><i>${ci.sub}</i><em>Subtitle by<b>${esc(m.subBy || 'Movie Mania LK')}</b></em></div>` : ''}
 
     <div class="epx-nav">
       <button type="button" ${prev ? `onclick="epxGoto(${prev[0]},${prev[1]})"` : 'disabled'}>${ico.prev}<span>PREV</span></button>
@@ -2183,33 +2264,29 @@ function buildEpPage(c){
       <button type="button" ${next ? `onclick="epxGoto(${next[0]},${next[1]})"` : 'disabled'}><span>NEXT</span>${ico.next}</button>
     </div>
 
-    <label class="tvx-season" id="epxSeasonSel">
-      <select aria-label="Select season" onchange="epxSeason(this.selectedIndex)">${options}</select>
-    </label>
-    ${panels}
-
-    <h1 class="tvx-h1">${heading}</h1>
-    <div class="tvx-rate">
-      <span class="tvx-rate-box">${rateBox}</span>
-      ${tvxStars(m.rating)}
-      ${isFinite(rt) ? '<small>TMDB</small>' : ''}
-    </div>
-    ${(Number(ep.views) > 0) ? `<p class="tvx-views">${Number(ep.views).toLocaleString()} views</p>` : ''}
-    <div class="tvx-desc">${desc ? '<p>' + esc(desc) + '</p>' : '<p>No description available.</p>'}</div>
-    <p class="epx-meta"><span>Episode Title:</span> ${esc(epTitle)}</p>
-    <p class="epx-meta"><span>Serie:</span> <a href="#" onclick="event.preventDefault();closeEpDetailsPage()">${esc(m.title || '')}</a></p>
-
-    <div class="tvx-share"><b>Share</b>${tvxShareHTML(plainTitle, m.poster)}</div>
-
-    ${epStill ? `<img class="epx-still" src="${escAttr(epStill)}" alt="" loading="lazy" onerror="this.style.display='none'">` : ''}
-
-    <section class="tvx-sec" id="epxLinks" aria-label="Links">
-      <h2 class="tvx-h2">Links</h2>
+    <section class="epx-sec" id="epxLinks" aria-label="Links">
+      <h2 class="epx-h2">${ico.dl}<span>Download Links</span></h2>
       ${linksHTML}
     </section>
 
-    <section class="tvx-sec" id="epxComments" aria-label="Comments">
-      <h2 class="tvx-h2">Comments <span id="epxCommentCount" class="epx-count"></span></h2>
+    <section class="epx-sec" aria-label="Overview">
+      <h2 class="epx-h2">${ci.list}<span>Overview</span></h2>
+      <div class="epx-desc" id="epxDesc">${desc ? '<p>' + esc(desc) + '</p>' : '<p class="epx-muted">No description available.</p>'}</div>
+    </section>
+
+    <section class="epx-sec epx-stills" id="epxStillsSec" aria-label="Episode stills"${epStill ? '' : ' hidden'}>
+      <h2 class="epx-h2">${ci.img}<span>Episode Stills</span></h2>
+      <div class="epx-stills-track" id="epxStillsTrack">${epStill ? `<img src="${escAttr(epStill)}" alt="" loading="lazy" onerror="this.remove()">` : ''}</div>
+    </section>
+
+    <section class="epx-sec" id="epxSeasonSel" aria-label="Episodes">
+      <h2 class="epx-h2">${ico.all}<span>Episodes</span></h2>
+      ${seasons.length > 1 ? `<div class="epx-stabs">${sNames}</div>` : ''}
+      ${panels}
+    </section>
+
+    <section class="epx-sec" id="epxComments" aria-label="Comments">
+      <h2 class="epx-h2"><span>Comments</span> <span id="epxCommentCount" class="epx-count"></span></h2>
       <div class="tvx-cform">
         <textarea id="epxCommentText" placeholder="Write a comment.." aria-label="Comment"></textarea>
         <div class="tvx-crow">
@@ -2221,6 +2298,9 @@ function buildEpPage(c){
       </div>
       <div id="epxCommentsList"></div>
     </section>
+
+    <div class="tvx-share epx-share"><b>Share</b>${tvxShareHTML(plainTitle, m.poster)}</div>
+   </div>
   </div>`;
 }
 
@@ -2335,6 +2415,7 @@ async function _openEpDetailsPageReal(movieId, seasonIdx, epIdx){
 
   page.innerHTML = buildEpPage({ m, s, ep, movieId, seasonIdx, epIdx, sNum, eNum, epTitle, players, dlRows: rows, subUrl, epGid });
   epxInit(epGid);
+  epxLoadTmdb(m, sNum, eNum, ep);
 
   if (players.length) {
     const epMediaData = {
