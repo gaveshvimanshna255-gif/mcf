@@ -65,25 +65,6 @@ body::before{content:"";position:fixed;top:0;left:0;width:100%;height:100%;z-ind
 .dp-fact{align-self:flex-start;padding:12px 20px;border-radius:24px;background:rgba(255,255,255,.03);border:1px solid var(--cv-line);font-size:15px;color:#fff}
 .dp-fact b{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--cv-mut);margin-bottom:2px}
 
-/* section headings */
-.dp-section-head{display:flex;align-items:center;gap:12px;margin:46px 0 18px;padding:0;font:700 26px 'Poppins',sans-serif;color:#fff;border:0}
-.dp-section-head svg{width:26px;height:26px;stroke:var(--cv-red);fill:none;stroke-width:1.8}
-.dp-head-plain{font-size:22px;letter-spacing:.1em;text-transform:uppercase;color:var(--cv-mut)}
-
-/* cast */
-.dp-cast-row{display:flex;gap:22px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:none}
-.dp-cast-row::-webkit-scrollbar{display:none}
-.dp-cast-item{flex:none;width:136px;text-align:center}
-.dp-cast-avatar-wrap{width:136px;height:136px;border-radius:50%;padding:3px;background:linear-gradient(145deg,#4a4a52,#1e1e22);margin:0 0 10px}
-.dp-cast-avatar{width:100%;height:100%;border-radius:50%;object-fit:cover}
-.dp-cast-name{font:700 16px 'Poppins',sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-
-/* stills */
-.dp-stills-row{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none}
-.dp-stills-row::-webkit-scrollbar{display:none}
-.dp-still-item{flex:none;width:min(72%,300px);border-radius:24px;overflow:hidden;border:1px solid var(--cv-line)}
-.dp-still-item img{width:100%;height:100%;object-fit:cover;display:block}
-
 /* download + subtitle cards (reddish glass, large radius) */
 .dp-wrap .dp-dl-wrap:not(.dp-links),.dp-sub-wrap{border-radius:36px;padding:22px 18px 12px;background:linear-gradient(180deg,#0d0d0f,#070708);border:1px solid rgba(209,42,42,.28);box-shadow:0 0 60px -20px rgba(209,42,42,.45)}
 .dp-wrap .dp-dl-header-label{font-size:19px;letter-spacing:.12em}
@@ -208,3 +189,72 @@ body::before{content:"";position:fixed;top:0;left:0;width:100%;height:100%;z-ind
 #dpSubWrap .dp-dl-btn{display:grid;place-items:center;width:100%;height:38px;padding:0;margin:0;border-radius:15px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:#b4b4bd;transition:background .2s,color .2s,border-color .2s}
 #dpSubWrap .dp-dl-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #dpSubWrap .dp-sub-card:hover .dp-dl-btn{background:linear-gradient(180deg,#a12525,#7d1a1a);border-color:rgba(var(--q-ac),.7);color:#fff}
+
+
+/* ═══ Removed on request: views strip · title banner · Year fact ═══ */
+.cv-stats,.dp-desc-banner,.cv-hide{display:none!important}
+
+/* ═══ Smaller text inside the download / subtitle boxes ═══ */
+#dpDlWrap[data-cvq],#dpSubWrap{padding:18px 12px 12px}
+#dpDlWrap[data-cvq] .dp-dl-header,#dpSubWrap .dp-dl-header{padding-bottom:14px;margin-bottom:12px;gap:11px}
+#dpDlWrap[data-cvq] .dp-dl-header-icon,#dpSubWrap .dp-dl-header-icon,
+#dpDlWrap[data-cvq] .dp-dl-header-icon svg,#dpSubWrap .dp-dl-header-icon svg{width:18px;height:18px}
+#dpDlWrap[data-cvq] .dp-dl-header-label,#dpSubWrap .dp-dl-header-label{font-size:12.5px;letter-spacing:.15em}
+.dp-dl-info-btn{width:18px;height:18px;font-size:10.5px}
+#dpDlWrap[data-cvq] .dp-dl-card,#dpSubWrap .dp-sub-card{padding:10px;gap:10px;border-radius:22px}
+#dpDlWrap[data-cvq] .dp-dl-inner,#dpSubWrap .dp-dl-inner{gap:11px}
+#dpDlWrap[data-cvq] .dp-dl-qbox,#dpSubWrap .dp-sub-qbox{width:46px;height:42px;border-radius:13px}
+#dpSubWrap .dp-sub-qbox svg{width:19px;height:19px}
+#dpDlWrap[data-cvq] .dp-dl-qtype{font-size:8.5px}
+#dpDlWrap[data-cvq] .dp-dl-qres{font-size:14.5px}
+#dpDlWrap[data-cvq] .dp-dl-title-row{gap:8px;margin-bottom:6px}
+#dpDlWrap[data-cvq] .dp-dl-label,#dpSubWrap .dp-sub-label{font-size:13.5px}
+#dpSubWrap .dp-sub-label{margin-bottom:5px}
+#dpDlWrap[data-cvq] .dp-dl-tag{padding:3px 8px;font-size:8.5px}
+#dpDlWrap[data-cvq] .dp-dl-meta-row{gap:8px}
+#dpDlWrap[data-cvq] .dp-dl-size{font-size:11.5px}
+.dp-dl-sep{height:14px}
+#dpDlWrap[data-cvq] .dp-dl-chip{padding:4px 9px 4px 7px;font-size:9.5px;gap:5px}
+#dpDlWrap[data-cvq] .dp-dl-chip svg{width:11px;height:11px}
+#dpSubWrap .dp-sub-by{font-size:9.5px}
+#dpDlWrap[data-cvq] .dp-dl-btn,#dpSubWrap .dp-dl-btn{height:32px;border-radius:13px}
+#dpDlWrap[data-cvq] .dp-dl-btn svg,#dpSubWrap .dp-dl-btn svg{width:16px;height:16px}
+
+
+/* ═══ TOP CAST + MOVIE STILLS — CineVibes style (selectors are prefixed so they beat the older sheets) ═══ */
+.dp-wrap .dp-container .dp-section-head{display:flex;align-items:center;gap:10px;margin:44px 0 16px;padding:0;border:0;
+  font:700 14px/1 'Roboto','Poppins',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8e8e98}
+.dp-wrap .dp-container .dp-section-head svg{width:20px;height:20px;padding:0;background:none;border:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:#8e8e98}
+/* "Top Cast" is the big red-icon heading */
+.dp-wrap .dp-container .dp-main>.dp-section-head:first-child{margin-top:34px;font:700 22px/1.1 'Roboto','Poppins',sans-serif;letter-spacing:0;text-transform:none;color:#e4e4ea}
+.dp-wrap .dp-container .dp-main>.dp-section-head:first-child svg{width:24px;height:24px;color:#e0373a;stroke:#e0373a}
+
+.dp-wrap .dp-container .dp-cast-row{display:flex;gap:18px;overflow-x:auto;overflow-y:hidden;padding:2px 2px 6px;margin:0;scroll-snap-type:x proximity}
+.dp-wrap .dp-container .dp-cast-item{flex:none;width:86px;gap:9px;align-items:center;scroll-snap-align:start}
+.dp-wrap .dp-container .dp-cast-avatar-wrap{position:relative;width:72px!important;height:72px!important;padding:0;background:none;border-radius:50%!important;overflow:hidden;flex:none;box-shadow:0 0 0 2.5px #34343a}
+.dp-wrap .dp-container .dp-cast-avatar{display:block;width:100%!important;height:100%!important;border:0;border-radius:50%;object-fit:cover}
+.dp-wrap .dp-container .dp-cast-fallback{position:absolute;inset:0;width:100%!important;height:100%!important;border:0!important;font-size:22px!important}
+.dp-wrap .dp-container .dp-cast-name{display:block;width:100%;font:700 13.5px/1.25 'Roboto','Poppins',sans-serif;color:#fff;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dp-wrap .dp-container .dp-cast-scrollbar{height:6px;margin:12px 0 0;background:#050506;border:1px solid rgba(255,255,255,.07);border-radius:6px;overflow:hidden}
+.dp-wrap .dp-container .dp-cast-scrollbar-fill{height:100%;background:#4d4d55;border-radius:6px}
+
+.dp-wrap .dp-container .dp-stills-row{margin:0;overflow-x:auto;overflow-y:hidden;padding:0 0 4px}
+.dp-wrap .dp-container .dp-stills-row .dp-stills-track{gap:14px}
+.dp-wrap .dp-container .dp-stills-row .dp-still-item{width:calc(100cqw*.4);height:auto;aspect-ratio:.9;object-fit:cover;border-radius:20px;border:1px solid rgba(255,255,255,.08);background:#0d0d10;flex:none}
+.dp-wrap .dp-container .dp-stills-empty{padding:18px 4px;text-align:left;font-size:13px;color:#6b6b75}
+.dp-stills-dots{display:none!important}
+@media(min-width:700px){.dp-wrap .dp-container .dp-stills-row .dp-still-item{width:calc(100cqw*.28)}}
+
+
+/* ═══ Smaller, rounded chips + yellow glass rating ═══ */
+.dp-wrap .dp-hero-info .dp-badges{gap:8px;margin:2px 0 14px}
+.dp-wrap .dp-hero-info .dp-badge{height:30px;padding:0 14px;gap:6px;border-radius:999px;font:700 11px/1 'Poppins',sans-serif;letter-spacing:.1em}
+.dp-wrap .dp-hero-info .dp-title{font-size:clamp(26px,7.4vw,38px);margin:0 0 14px}
+.dp-wrap .dp-hero-info .cv-meta{gap:8px;margin:0 0 18px}
+.dp-wrap .dp-hero-info .cv-chip{height:30px;padding:0 13px;gap:7px;border-radius:999px;font:600 12px/1 'Poppins',sans-serif;letter-spacing:.02em}
+.dp-wrap .dp-hero-info .cv-chip svg{width:14px;height:14px}
+.dp-wrap .dp-hero-info .cv-chip.plain{height:30px;font-weight:500}
+.dp-wrap .dp-hero-info .dp-badge.dp-badge-rate{gap:6px;padding:0 14px 0 11px;font-size:12.5px;letter-spacing:.03em;color:#ffc61f;
+  background:linear-gradient(180deg,rgba(255,198,31,.24) 0%,rgba(255,198,31,.08) 100%);border:1px solid rgba(255,198,31,.5);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 6px 18px -8px rgba(255,198,31,.6)}
+.dp-wrap .dp-hero-info .dp-badge-rate::before{width:13px;height:13px}
