@@ -33,6 +33,9 @@
     try { if (typeof _gatewayTimer !== 'undefined' && _gatewayTimer) clearInterval(_gatewayTimer); } catch (_) {}
   }
 
+  var WA_CHANNEL = 'https://whatsapp.com/channel/0029Vb6dIi242DccwGQfTr2R';
+  var TG_CHANNEL = 'https://t.me/m_mania_lk';
+
   var BRAND = '<span class="dlx-brand"><i>M</i><b>MOVIE MANIA <em>LK</em></b></span>';
 
   var IC = {
@@ -41,6 +44,7 @@
     tg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>',
     wa: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.6 1 1.3 1.7 2.3 2.2.3.2.5.1.7-.1l.7-.9c.2-.2.4-.2.6-.1l1.9.9c.2.1.4.2.5.3.1.2.1.8-.1 1.3z"/></svg>',
     warn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+    arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>',
     back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>'
   };
 
@@ -130,8 +134,21 @@
         '</div>' +
         '<div class="dlx-btns">' + (btns || '<p class="dlx-empty">No download servers available right now.</p>') + '</div>' +
         '<div class="dlx-note"><div class="dlx-note-ico">' + IC.warn + '</div>' +
-          '<h3>වැදගත් දැනුම්දීමයි!</h3>' +
-          '<p>Video එකේ Quality එක උපරිමයෙන් භුක්ති විඳීමට, <b>Sinhala Subtitles</b> වෙනම download කර video player එකට add කරගන්න.</p>' +
+          '<p>මෙම වීඩියෝ පිටපත් සඳහා සිංහල උපසිරැසි ඇතුළත් කර නොමැත.</p>' +
+          '<p>ඔබ බාගත කරගත් "<b>.SRT</b>" උපසිරැසි ගොනුව VLC Player හෝ MX Player වෙත ඇතුළත් කර, සිංහල උපසිරැසි සමඟ චිත්‍රපටය හෝ කතාංගය රසවිඳින්න.</p>' +
+        '</div>' +
+        '<div class="dlx-join">' +
+          '<span class="dlx-join-live"><i></i>LIVE UPDATES</span>' +
+          '<h3>UPDATES ලබා ගැනීමට එකතු වෙන්න</h3>' +
+          '<p>Moviemanialk WhatsApp Channel එක හා Telegram Channel එක සමග එකතුවෙන්න.</p>' +
+          '<a class="dlx-jbtn dlx-jwa" href="' + WA_CHANNEL + '" target="_blank" rel="noopener">' +
+            '<span class="dlx-jico">' + IC.wa + '</span>' +
+            '<span class="dlx-jtxt"><b>Join WhatsApp Channel</b><small>New movies &amp; TV series alerts</small></span>' +
+            '<span class="dlx-jgo">JOIN ' + IC.arrow + '</span></a>' +
+          '<a class="dlx-jbtn dlx-jtg" href="' + TG_CHANNEL + '" target="_blank" rel="noopener">' +
+            '<span class="dlx-jico">' + IC.tg + '</span>' +
+            '<span class="dlx-jtxt"><b>Join Telegram Channel</b><small>Fast updates &amp; direct links</small></span>' +
+            '<span class="dlx-jgo">JOIN ' + IC.arrow + '</span></a>' +
         '</div>' +
       '</div>';
     el.scrollTop = 0;
