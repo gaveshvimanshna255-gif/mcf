@@ -13,6 +13,31 @@
   };
   var busy = false;
 
+  function tidy() {
+    var facts = root.querySelectorAll('.dp-fact');
+    for (var i = 0; i < facts.length; i++) {
+      var b = facts[i].querySelector('b');
+      if (b && /^\s*year\b/i.test(b.textContent)) facts[i].classList.add('cv-hide');
+    }
+    var rate = root.querySelector('.dp-badge-rate');
+    if (rate) {
+      var rt = rate.textContent, num = rt.replace(/^\s*(TMDB|IMDb)\s*:?\s*/i, '');
+      if (num !== rt) rate.textContent = num;   // show just the number
+    }
+    var stills = root.querySelector('#dpStillsRow');
+    if (stills && !root.querySelector('.cv-head-stills')) {
+      var h = document.createElement('div');
+      h.className = 'dp-section-head cv-head-stills';
+      h.innerHTML = '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg> Movie Stills';
+      stills.parentNode.insertBefore(h, stills);
+    }
+    var box = root.querySelector('.dp-facts');
+    if (box) {
+      var vis = box.querySelectorAll('.dp-fact:not(.cv-hide)').length;
+      box.style.display = vis ? '' : 'none';
+    }
+  }
+
   function enhance() {
     var card = root.querySelector('.dp-hero-card');
     if (!card || card.getAttribute('data-cv')) return;
@@ -92,22 +117,14 @@
       };
       actions.appendChild(sh);
     }
-
-    /* 4 · stats strip */
-    var views = info.querySelector('.dp-vcount');
-    if (views) {
-      var st = document.createElement('div');
-      st.className = 'cv-stats';
-      st.innerHTML = '<span>' + I.eye + views.textContent.replace(/\s*views?/i, '') + ' Views</span>';
-      (actions || meta).insertAdjacentElement('afterend', st);
-    }
   }
 
   new MutationObserver(function () {
     if (busy) return;
     busy = true;
-    try { enhance(); } catch (e) { /* never break the page */ }
+    try { enhance(); tidy(); } catch (e) { /* never break the page */ }
     busy = false;
   }).observe(root, { childList: true, subtree: true });
   enhance();
+  tidy();
 })();
