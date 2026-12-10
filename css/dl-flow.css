@@ -10,7 +10,6 @@
 /* Ready */
 .dlx-ready{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;
   background:radial-gradient(ellipse at 50% 38%,#3a0d10 0%,#14080a 45%,#050505 80%)}
-.dlx-logo{width:min(230px,58vw);height:auto;margin-bottom:34px}
 .dlx-ready h2{margin:0;font:800 26px/1.2 'Manrope',system-ui,sans-serif;color:#fff;text-align:center}
 .dlx-go{width:100%;max-width:420px;padding:20px 16px;border:1px solid rgba(255,90,60,.55);border-radius:14px;cursor:pointer;
   font:800 18px 'Manrope',system-ui,sans-serif;color:#fff;background:linear-gradient(90deg,#dc2626,#a31b1b);
@@ -54,3 +53,13 @@
 .dlx-note h3{margin:0 0 10px;font:800 19px 'Manrope',system-ui,sans-serif;color:#fff}
 .dlx-note p{margin:0;font:600 14.5px/1.6 'Manrope',system-ui,sans-serif;color:#cfcfd6}
 .dlx-note b{color:#eab308}
+
+/* Brand lockup (crisp, no image) */
+.dlx-brand{display:inline-flex;align-items:center;gap:.45em;font-size:var(--bs,22px);line-height:1;white-space:nowrap}
+.dlx-brand i{font-style:normal;width:1.9em;height:1.9em;border-radius:.5em;display:grid;place-items:center;background:#e50914;color:#fff;
+  font:900 1.25em/1 'Manrope',system-ui,sans-serif;box-shadow:0 6px 20px -6px rgba(229,9,20,.8)}
+.dlx-brand b{font:800 1.05em/1 'Manrope',system-ui,sans-serif;color:#fff;letter-spacing:.01em}
+.dlx-brand em{font-style:normal;color:#ef4444}
+.dlx-logo{--bs:30px;margin-bottom:30px}
+.dlx-s1 .dl1-orbit{position:relative}
+.dlx-ring-brand{--bs:17px;position:absolute;inset:0;display:grid;place-items:center}
