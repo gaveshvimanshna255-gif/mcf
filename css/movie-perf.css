@@ -1,0 +1,32 @@
+/* Scroll-performance layer for the movie details page. Visual output is unchanged. */
+
+/* Phones / touch: backdrop-filter re-blurs everything under a fixed element on EVERY scroll frame.
+   The nav and pills sit on near-opaque dark gradients, so a solid tint looks the same and costs nothing. */
+@media (hover: none), (max-width: 900px) {
+  .topnav, .topnav.scrolled, .topnav.topnav-over-hero.scrolled,
+  .dp-header.scrolled, .dp-credit-pill, .notice-capsule, .player-notice, .cv-play {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .topnav { background: linear-gradient(180deg, rgba(10,9,8,.96) 0%, rgba(10,9,8,.86) 70%, transparent 100%); }
+  .cv-play { background: rgba(10,10,12,.72); }
+}
+
+/* Don't lay out / paint the long, far-off sections until they get close to the screen */
+.dp-comment-wrap, .site-footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 520px;
+}
+
+/* Horizontal rows: keep their swipe inside the row, tell the browser which gestures they use */
+.dp-cast-row, .dp-stills-row, .col-timeline-scroll {
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+}
+/* Scrollbar thumbs are moved with transform: give them their own layer so no repaint happens */
+#dpCastScrollbarFill, .col-timeline-scrollbar-fill { will-change: transform; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}

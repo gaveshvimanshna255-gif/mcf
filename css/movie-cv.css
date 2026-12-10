@@ -1,6 +1,11 @@
 /* ═══ MOVIE DETAILS — CineVibes-style redesign · load AFTER movie-redesign.css ═══ */
 :root{--cv-bg:#0a0a0c;--cv-card:#0b0b0d;--cv-line:rgba(255,255,255,.08);--cv-red:#d12a2a;--cv-red2:#8f1c1c;--cv-mut:#9a9aa5;--cv-ink:#f4f4f6}
-body,.dp-wrap{background:radial-gradient(120% 55% at 50% 0,#2a1214 0,transparent 60%),radial-gradient(90% 40% at 100% 38%,#101a26 0,transparent 70%),var(--cv-bg);background-attachment:fixed;color:var(--cv-ink)}
+body{background:var(--cv-bg);color:var(--cv-ink)}
+.dp-wrap{background:transparent;color:var(--cv-ink)}
+/* same gradients as before, but on a fixed GPU layer instead of background-attachment:fixed (which repaints every scroll frame on mobile) */
+body::before{content:"";position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none;
+  background:radial-gradient(120% 55% at 50% 0,#2a1214 0,transparent 60%),radial-gradient(90% 40% at 100% 38%,#101a26 0,transparent 70%);
+  transform:translateZ(0);backface-visibility:hidden}
 .dp-hero-bg,.dp-hero-scrim,.dp-hero-ember{display:none!important}
 .dp-hero-inner{max-width:720px;padding:96px 16px 0}
 
