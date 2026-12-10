@@ -138,7 +138,22 @@
     };
   }
 
-  /* ---------- 3 · FINAL PAGE: every quality, three ways each ---------- */
+  /* ---------- 3 · FINAL PAGE: same look as the movie download page (dl-flow.js) ---------- */
+  var WA_CHANNEL = 'https://whatsapp.com/channel/0029Vb6dIi242DccwGQfTr2R';
+  var TG_CHANNEL = 'https://t.me/m_mania_lk';
+  var XI = {
+    file: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><polygon points="10 12 15 15 10 18 10 12"/></svg>',
+    tg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>',
+    warn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+    arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>',
+    back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>'
+  };
+  function badgeOf(x) {
+    var n = /(\d+)/.exec(x.label || '');
+    if (/^server/i.test(x.label || '') && n) return 'DIRECT [SERVER ' + n[1] + ']';
+    return String(x.label || 'DIRECT').toUpperCase();
+  }
+
   var _origRender = window.renderGatewayDownloadPage;
   window.renderGatewayDownloadPage = function () {
     var gid = window._epDlGid, ep = gid && epOf(gid), el = document.getElementById('dlGateway');
@@ -147,31 +162,55 @@
     if (!el || !ep || isSub) return _origRender && _origRender.apply(this, arguments);
 
     var c = CTX[gid] || {};
+    var qs = qualitiesOf(ep).filter(function (q) { return q.direct.length || q.tg || q.wp; });
+    if (!qs.length) return _origRender && _origRender.apply(this, arguments);
     var picked = keyOf(window._epDlQ);
-    var secs = qualitiesOf(ep).filter(function (q) { return q.direct.length || q.tg || q.wp; });
-    if (!secs.length) return _origRender && _origRender.apply(this, arguments);
-    secs.sort(function (a, b) { return (b.k === picked ? 1 : 0) - (a.k === picked ? 1 : 0) || (+a.k || 0) - (+b.k || 0); });
+    var q = qs.filter(function (x) { return x.k === picked; })[0] || qs[0];
 
-    function row(kind, title, sub, url) {
-      return '<button class="cvq-row cvq-' + kind + '" type="button" onclick="finalizeDownload(\'' + ea(url) + '\')">' +
-        '<span class="cvq-ico">' + IC[kind] + '</span><span class="cvq-mid"><b>' + e(title) + '</b><small>' + e(sub) + '</small></span><span class="cvq-go">' + IC.go + '</span></button>';
-    }
-    var body = secs.map(function (q) {
-      var rows = '';
-      q.direct.forEach(function (x) { rows += row('dd', 'Direct Download', x.label, x.url); });
-      if (q.tg) rows += row('tg', 'Telegram', 'Get it inside Telegram', q.tg);
-      if (q.wp) rows += row('wa', 'WhatsApp', 'Get it on WhatsApp', q.wp);
-      return '<section class="cvq-sec' + (q.k === picked ? ' on' : '') + '"><header><span class="cvq-res">' + e(q.res) + '</span>' +
-        '<span class="cvq-sz">' + e([TIER[q.k], q.size].filter(Boolean).join(' · ')) + '</span></header>' + rows + '</section>';
+    var items = [];
+    q.direct.forEach(function (x) { items.push({ kind: 'dd', url: x.url, badge: badgeOf(x) }); });
+    if (q.tg) items.push({ kind: 'tg', url: q.tg, badge: 'TELEGRAM' });
+    if (q.wp) items.push({ kind: 'wa', url: q.wp, badge: 'WHATSAPP' });
+
+    var size = String(q.size || '').trim();
+    var what = 'Download ' + q.res + (size ? ' (' + size + ')' : '');
+    var tag = c.quality || 'WEB-DL';
+    var code = String(c.code || '').replace(/\s+/g, '');
+    var filename = [c.title, code].filter(Boolean).join(' ') + ' [' + q.res + '] [MovieManiaLK].mkv';
+
+    var btns = items.map(function (it) {
+      return '<button type="button" class="dlx-btn dlx-' + it.kind + '" onclick="finalizeDownload(\'' + ea(it.url) + '\')">' +
+        '<span class="dlx-btn-ico">' + (it.kind === 'tg' ? XI.tg : IC[it.kind]) + '</span>' +
+        '<span class="dlx-btn-mid"><b>' + e(what) + '</b><small>' + e(tag) + '</small></span>' +
+        '<span class="dlx-btn-badge">' + e(it.badge) + '</span></button>';
     }).join('');
 
-    el.innerHTML = '<div class="dlg-s3 cvq-page">' +
-      '<button class="dlg-s3-home" type="button" onclick="closeDownloadGateway()"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg> BACK TO SERIES</button>' +
-      '<div class="cvq-head epq-phead">' + (c.img ? '<img src="' + ea(c.img) + '" alt="">' : '') +
-        '<div><div class="cvq-title">' + e(c.title || '') + '</div>' +
-        '<div class="cvq-meta">' + e([c.code, c.epTitle].filter(Boolean).join(' · ')) + '</div></div></div>' +
-      body +
-      '<p class="cvq-note">Pick any quality, then any option: Direct, Telegram or WhatsApp.</p></div>';
+    el.innerHTML =
+      '<div class="dlx-page">' +
+        '<button class="dlx-back" type="button" onclick="closeDownloadGateway()">' + XI.back + '<span>BACK TO SERIES</span></button>' +
+        '<div class="dlx-file"><div class="dlx-file-ico">' + XI.file + '</div>' +
+          '<div class="dlx-file-name">' + e(filename) + '</div>' +
+          (size ? '<span class="dlx-file-size">' + e(size) + '</span>' : '') +
+        '</div>' +
+        '<div class="dlx-btns">' + (btns || '<p class="dlx-empty">No download servers available right now.</p>') + '</div>' +
+        '<div class="dlx-note"><div class="dlx-note-ico">' + XI.warn + '</div>' +
+          '<p>මෙම වීඩියෝ පිටපත් සඳහා සිංහල උපසිරැසි ඇතුළත් කර නොමැත.</p>' +
+          '<p>ඔබ බාගත කරගත් "<b>.SRT</b>" උපසිරැසි ගොනුව VLC Player හෝ MX Player වෙත ඇතුළත් කර, සිංහල උපසිරැසි සමඟ චිත්‍රපටය හෝ කතාංගය රසවිඳින්න.</p>' +
+        '</div>' +
+        '<div class="dlx-join">' +
+          '<span class="dlx-join-live"><i></i>LIVE UPDATES</span>' +
+          '<h3>UPDATES ලබා ගැනීමට එකතු වෙන්න</h3>' +
+          '<p>Moviemanialk WhatsApp Channel එක හා Telegram Channel එක සමග එකතුවෙන්න.</p>' +
+          '<a class="dlx-jbtn dlx-jwa" href="' + WA_CHANNEL + '" target="_blank" rel="noopener">' +
+            '<span class="dlx-jico">' + IC.wa + '</span>' +
+            '<span class="dlx-jtxt"><b>Join WhatsApp Channel</b><small>New movies &amp; TV series alerts</small></span>' +
+            '<span class="dlx-jgo">JOIN ' + XI.arrow + '</span></a>' +
+          '<a class="dlx-jbtn dlx-jtg" href="' + TG_CHANNEL + '" target="_blank" rel="noopener">' +
+            '<span class="dlx-jico">' + XI.tg + '</span>' +
+            '<span class="dlx-jtxt"><b>Join Telegram Channel</b><small>Fast updates &amp; direct links</small></span>' +
+            '<span class="dlx-jgo">JOIN ' + XI.arrow + '</span></a>' +
+        '</div>' +
+      '</div>';
     el.scrollTop = 0;
   };
 })();
