@@ -5866,7 +5866,7 @@ function renderAdminRequests(items){
         : `<div style="width:44px;height:66px;border-radius:7px;background:var(--bg4);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:18px">${r.mediaType==='tv'?'📺':'🎬'}</div>`
       }
       <div style="flex:1;min-width:0">
-        <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">🎬 ${r.movie}</div>
+        <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${r.mediaType==='feature'?'💡 Feature: ':'🎬 '}${r.movie}</div>
         <div style="font-size:11px;color:var(--text3);margin-bottom:2px">👤 ${r.user}${r.email?' · ✉️ '+r.email:''}</div>
         <div style="font-size:10px;color:var(--text3)">👍 ${r.votes||1} votes · ${new Date(r.time).toLocaleDateString('si-LK')}${r.year?' · '+r.year:''}</div>
         ${r.note?`<div style="font-size:10px;color:var(--text3);margin-top:3px;font-style:italic">📝 ${r.note}</div>`:''}
