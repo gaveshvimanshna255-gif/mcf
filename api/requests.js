@@ -22,7 +22,9 @@ export default async function handler(request) {
 
   if (request.method === 'GET') {
     try {
-      const requests = await getRequests(30);
+      const requests = (await getRequests(60))
+        .filter((r) => r.mediaType !== 'feature')
+        .slice(0, 30);
       return json(requests, 200, {}, 'none');
     } catch (err) {
       return error(err.message, 500);
@@ -40,11 +42,15 @@ export default async function handler(request) {
         return error('Missing required fields: movie, user, email', 400);
       }
 
+      const isFeature = body.type === 'feature';
+      const note = isFeature ? String(body.note || movie).trim().slice(0, 500) : '';
+
       const payload = {
         movie,
-        tmdbId: body.tmdbId || null,
-        mediaType: body.mediaType || 'movie',
-        posterPath: body.posterPath || '',
+        tmdbId: isFeature ? null : (body.tmdbId || null),
+        mediaType: isFeature ? 'feature' : (body.mediaType || 'movie'),
+        posterPath: isFeature ? '' : (body.posterPath || ''),
+        ...(isFeature ? { note } : {}),
         user,
         email,
         time: Date.now(),
