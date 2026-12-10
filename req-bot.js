@@ -8,7 +8,7 @@
          smart replies for free text.
    Self-contained (injects its own CSS + DOM). Add to any page with:
        <script src="/req-bot.js?v=2" defer></script>
-   Talks to: GET /api/tmdb?q=  GET /api/movies?q=  GET|POST /api/requests
+   Talks to: GET /api/tmdb (?q= / ?path=)  GET /api/movies?q=  GET /api/cast  GET|POST /api/requests
    ══════════════════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
@@ -320,6 +320,7 @@
       { label: '🎬 Movie / TV Request', run: startMovie },
       { label: '✨ Feature Request', run: startFeature },
       { label: '📋 My Requests', run: showMine },
+      { label: '🎭 Cast Details', run: function () { startCast(); } },
       { label: '🔔 Updates Channels', run: showChannels }
     ];
   }
@@ -590,6 +591,10 @@
         setChips([]);
         if (v.length < 2) return botSay('නම ටිකක් දිග කරලා type කරන්න 🙂');
         return searchTitle(v);
+      case 'cast_name':
+        setChips([]);
+        if (v.length < 2) return botSay('නම ටිකක් දිග කරලා type කරන්න 🙂');
+        return searchPerson(v);
       case 'feature_text':
         setChips([]);
         if (v.length < 8) return botSay('ටිකක් විස්තර කරලා කියන්න (අකුරු 8කට වැඩියෙන්) 🙂');
@@ -615,6 +620,151 @@
   }
 
 
+
+
+  /* ── 🎭 Cast Details (TMDB person + titles available on MovieMania) ───── */
+  function tmdbGet(path) { return getJSON('/api/tmdb?path=' + encodeURIComponent(path)); }
+  function slugOf(n) {
+    return String(n).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+      .replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-+|-+$/g, '');
+  }
+  function calcAge(b, dd) {
+    if (!b) return null;
+    var bd = new Date(b);
+    if (isNaN(bd)) return null;
+    var end = dd ? new Date(dd) : new Date();
+    var a = end.getFullYear() - bd.getFullYear();
+    var m = end.getMonth() - bd.getMonth();
+    if (m < 0 || (m === 0 && end.getDate() < bd.getDate())) a--;
+    return a;
+  }
+  function fmtDate(d) {
+    var x = new Date(d);
+    return isNaN(x) ? '' : x.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  }
+  function pickBtn(imgSrc, ph, title, sub, onClick) {
+    var b = el('button', 'rb-pick'); b.type = 'button';
+    var poster;
+    if (imgSrc) {
+      poster = new Image(); poster.src = imgSrc; poster.alt = ''; poster.loading = 'lazy';
+      poster.onerror = function () { if (poster.parentNode === b) b.replaceChild(el('div', 'rb-ph', ph), poster); };
+    } else poster = el('div', 'rb-ph', ph);
+    var info = el('div');
+    info.appendChild(el('div', 'rb-pt', title));
+    if (sub) info.appendChild(el('div', 'rb-ps', sub));
+    b.appendChild(poster); b.appendChild(info);
+    b.addEventListener('click', onClick);
+    return b;
+  }
+  function castChips(extra) {
+    var list = (extra || []).concat([
+      { label: '🔎 වෙන actor කෙනෙක්', run: function () { startCast(); } },
+      { label: '🏠 Menu', run: function () { showMenu(); } }
+    ]);
+    setChips(list);
+  }
+
+  function startCast(q) {
+    S.kind = 'cast'; S.step = 'cast_name'; setProg(30); S.fun = 0;
+    lockInput(false, 'Actor / actress name...');
+    if (q) return searchPerson(q);
+    return botSay('🎭 හරි! ඔයාට දැනගන්න ඕන නළුවාගේ / නිළියගේ නම type කරන්න (ex: Tom Cruise).').then(function () { $text.focus(); });
+  }
+
+  function searchPerson(q) {
+    S.busy = true; lockInput(true);
+    var stop = showTyping();
+    tmdbGet('/search/person?query=' + encodeURIComponent(q) + '&include_adult=false&language=en-US')
+      .then(function (d) { return (d && d.results) || []; })
+      .catch(function () { return []; })
+      .then(function (list) {
+        stop(); S.busy = false; lockInput(false, 'Actor / actress name...');
+        list = list.filter(function (x) { return !x.adult; }).slice(0, 4);
+        if (!list.length) {
+          return botSay('"' + q + '" නමින් කෙනෙක් හොයාගන්න බැරි උනා 🤔 Spelling එක check කරලා ආයෙ type කරන්න.').then(function () {
+            castChips([]);
+          });
+        }
+        S.step = 'cast_pick'; setProg(55);
+        return botSay('මේ අය හම්බුනා 👇 කවුද ඔයා හොයන්නේ?').then(function () {
+          var row = botRow(false), box = el('div', 'rb-picks');
+          list.forEach(function (pp) {
+            var known = (pp.known_for || []).map(function (x) { return x.title || x.name; }).filter(Boolean).slice(0, 2).join(' · ');
+            var sub = [pp.known_for_department, known].filter(Boolean).join(' · ');
+            box.appendChild(pickBtn('', '👤', pp.name, sub, function () {
+              row.remove(); setChips([]);
+              addMsg(pp.name, 'me');
+              showCast(pp);
+            }));
+          });
+          row.appendChild(box);
+          $msgs.appendChild(row); scrollDown();
+          setChips([
+            { label: '🔁 වෙන නමක්', run: function () { row.remove(); S.step = 'cast_name'; botSay('හරි, නම ආයෙ type කරන්න.'); } },
+            { label: '❌ Cancel', run: function () { row.remove(); cancelFlow(); } }
+          ]);
+        });
+      });
+  }
+
+  function showCast(pp) {
+    S.step = 'cast_show'; setProg(80);
+    var stop = showTyping();
+    var det = tmdbGet('/person/' + pp.id + '?language=en-US').catch(function () { return {}; });
+    var site = getJSON('/api/cast?actor=' + encodeURIComponent(pp.name))
+      .then(function (d) { return (d && d.titles) || []; }).catch(function () { return []; });
+    Promise.all([det, site]).then(function (a) {
+      stop();
+      var d = a[0] || {}, titles = a[1];
+      var age = calcAge(d.birthday, d.deathday);
+      var adult = d.deathday ? true : (age !== null && age >= 18);
+      var minor = age !== null && age < 18 && !d.deathday;
+      var known = (pp.known_for || []).map(function (x) { return x.title || x.name; }).filter(Boolean).slice(0, 4);
+
+      var subParts = [d.known_for_department || pp.known_for_department];
+      if (!minor && d.birthday) {
+        subParts.push('Born ' + fmtDate(d.birthday) + (d.deathday ? ' – died ' + fmtDate(d.deathday) : (age !== null ? ' (' + age + ')' : '')));
+      }
+      if (!minor && d.place_of_birth) subParts.push(d.place_of_birth);
+      addCard({
+        poster: adult ? pp.profile_path : '', icon: '👤', title: pp.name,
+        sub: subParts.filter(Boolean).join(' · '),
+        meta: known.length ? '🎬 Known for: ' + known.join(' · ') : ''
+      });
+
+      var step = Promise.resolve();
+      var bio = !minor && d.biography ? String(d.biography).replace(/\s+/g, ' ').trim() : '';
+      if (bio) {
+        if (bio.length > 300) {
+          var cut = bio.slice(0, 300), dot = cut.lastIndexOf('. ');
+          bio = (dot > 120 ? cut.slice(0, dot + 1) : cut.replace(/\s+\S*$/, '')) + (dot > 120 ? '' : '…');
+        }
+        step = step.then(function () { return botSay('ℹ️ ' + bio, 500); });
+      }
+      return step.then(function () {
+        if (titles.length) {
+          return botSay('🍿 MovieMania එකේ ' + pp.name + ' ගේ titles ' + titles.length + 'ක් තියෙනවා 👇').then(function () {
+            var row = botRow(false), box = el('div', 'rb-picks');
+            titles.slice(0, 4).forEach(function (t) {
+              var tv = isTVType(t.type);
+              box.appendChild(pickBtn(posterUrl(t.poster), tv ? '📺' : '🎬', t.title,
+                (tv ? 'TV Series' : 'Movie') + (t.year ? ' · ' + t.year : ''),
+                function () { window.location.href = (tv ? '/tv/' : '/movie/') + encodeURIComponent(t.id); }));
+            });
+            row.appendChild(box);
+            $msgs.appendChild(row); scrollDown();
+            castChips([
+              { label: '👤 Full cast page', run: function () { window.location.href = '/cast/' + encodeURIComponent(slugOf(pp.name)) + '/'; } },
+              { label: '🎬 Movie request කරන්න', run: startMovie }
+            ]);
+          });
+        }
+        return botSay('අපේ site එකේ තවම ' + pp.name + ' ගේ titles නැහැ 😕 ඔයාට ඕන එකක් request කරන්න පුළුවන්.').then(function () {
+          castChips([{ label: '🎬 Movie request කරන්න', run: startMovie }]);
+        });
+      });
+    });
+  }
 
   /* ── Update channels (WhatsApp + Telegram) ───────────────────────────── */
   var WA_URL = 'https://whatsapp.com/channel/0029Vb6dIi242DccwGQfTr2R';
@@ -707,6 +857,9 @@
     if (/my request|status|මගේ/i.test(v)) return showMine();
     var fr = funReply(v);
     if (fr) return fr;
+    var cm = v.match(/^(actor|actress|nadaya|nadiya)\s+(?!(eka|ekak|details|info)\b)([a-z][a-z .'\-]{1,})$/i);
+    if (cm) return startCast(cm[3].trim());
+    if (/^(cast|actors?|actress(es)?)$|\b(cast|actors?|actress(es)?)\b.*(details|info|search|hoyanna|balanna|ganna)|නළු|නිළි/i.test(v) && v.split(/\s+/).length <= 6) return startCast();
     if (/feature|suggest|idea|option|improve|add .*(button|page|section)|එකතු කරන්න/i.test(v) && v.length > 10) {
       S.kind = 'feature'; S.text = v.slice(0, 300);
       return botSay('ඒක Feature request එකක් වගේ 💡 ඒක ඒ විදිහටම යවමුද?').then(function () {
