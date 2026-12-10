@@ -311,7 +311,7 @@
   }
 
   /* ── Conversation state ──────────────────────────────────────────────── */
-  var S = { step: 'menu', kind: null, pick: null, text: '', name: '', email: '', busy: false };
+  var S = { step: 'menu', kind: null, pick: null, text: '', name: '', email: '', busy: false, fun: 0, last: {} };
 
   function resetFlow() { S.step = 'menu'; S.kind = null; S.pick = null; S.text = ''; }
 
@@ -319,7 +319,8 @@
     return [
       { label: '🎬 Movie / TV Request', run: startMovie },
       { label: '✨ Feature Request', run: startFeature },
-      { label: '📋 My Requests', run: showMine }
+      { label: '📋 My Requests', run: showMine },
+      { label: '🔔 Updates Channels', run: showChannels }
     ];
   }
   function showMenu(intro) {
@@ -335,13 +336,13 @@
   }
   function startMovie() {
     if (tooMany()) return limitMsg();
-    S.kind = 'movie'; S.step = 'movie_title'; setProg(20);
+    S.kind = 'movie'; S.step = 'movie_title'; setProg(20); S.fun = 0;
     lockInput(false, 'Movie / TV series name...');
     botSay('හරි! 🎬 ඔයාට ඕන Movie එකේ හරි TV Series එකේ හරි නම type කරන්න.').then(function () { $text.focus(); });
   }
   function startFeature() {
     if (tooMany()) return limitMsg();
-    S.kind = 'feature'; S.step = 'feature_text'; setProg(25);
+    S.kind = 'feature'; S.step = 'feature_text'; setProg(25); S.fun = 0;
     lockInput(false, 'Describe the feature...');
     botSay('නියමයි! ✨ Site එකට එකතු වෙන්න ඕන feature එක කෙටියෙන් විස්තර කරන්න.').then(function () { $text.focus(); });
   }
@@ -533,7 +534,7 @@
     fetch('/api/requests', { method: 'POST', headers: HDR, body: JSON.stringify(payload) })
       .then(function (r) { if (!r.ok) throw new Error('fail'); return r.json(); })
       .then(function (d) {
-        stop(); S.busy = false; bump(); setProg(100);
+        stop(); S.busy = false; bump(); setProg(100); S.fun = 0;
         var rid = d && (d.id || d.name);
         var isMovie = S.kind === 'movie';
         saveMine({
@@ -613,9 +614,99 @@
     }
   }
 
+
+
+  /* ── Update channels (WhatsApp + Telegram) ───────────────────────────── */
+  var WA_URL = 'https://whatsapp.com/channel/0029Vb6dIi242DccwGQfTr2R';
+  var TG_URL = 'https://t.me/m_mania_lk';
+  function openLink(u) { window.open(u, '_blank', 'noopener'); }
+  function showChannels() {
+    return botSay('අලුත්ම Movies / TV Series updates ඉක්මනින්ම ගන්න අපේ channels වලට join වෙන්න 🔔\n\nඔයාට ඕන එකකට join වෙන්න පුළුවන් 👇').then(function () {
+      setChips([
+        { label: '💬 WhatsApp Channel', run: function () { openLink(WA_URL); } },
+        { label: '✈️ Telegram Channel', run: function () { openLink(TG_URL); } },
+        { label: '🏠 Menu', run: function () { showMenu(); } }
+      ]);
+    });
+  }
+
+  /* ── Fun / chit-chat replies (scripted, no AI) ───────────────────────── */
+  /*FUN_START*/
+  var FUN = [
+    { k: 'abuse', max: 8, re: /\b(hutto|huththo|huttho|pakaya|ponnaya|wesi|fuck|fck|bitch|stupid|idiot)\b|හුත්තො|පකයා|පොන්නයා|වේසි/i, a: [
+      'අනේ අයියේ 😅 බනින්න එපා, මම පොඩි bot කෙනෙක් විතරයි. Request එකක් තියෙනවා නම් කියන්න 🙏',
+      'හෙහ් 😄 සන්සුන් වෙන්න! මට හිතක් නෑ, ඒත් request එකක් ඒකට වඩා ලස්සනයි 🙏'] },
+    { k: 'suggest', max: 9, re: /(movie|film|series|drama).*(suggest|recommend|hodama|best)|(suggest|recommend).*(movie|film|series|drama)|hodama (movie|film|series)|best movie|mokak balanne|මොනවද බලන්නේ|මොකක් බලන්නේ|movie ekak (denna|kiyanna)/i, a: [
+      'මම movie suggest කරන්නේ නෑ බං 😅 ඒත් site එකේ අලුත්ම ඒවා, trending ඒවා ඔක්කොම home page එකේ තියෙනවා 🔥'] },
+    { k: 'updates', max: 7, re: /\bupdates?\b|channel|chnl|channal|telegram|whatsapp|\bjoin\b|group eka|notification|අලුත් (movies?|එන)|අප්ඩේට්|චැනල්/i, a: [] },
+    { k: 'joke', max: 5, re: /\bjokes?\b|\bjok\b|hasanna|හිනා|ආතල්|\batal\b/i, a: [
+      'Netflix එකයි මමයි අතර වෙනස මොකක්ද? Netflix අහනවා "Are you still watching?" කියලා, මම අහන්නේ "Request එකක් තියෙනවද?" කියලා 😄',
+      'අයියේ popcorn ඉවර වෙනකොට movie එකේ end එක කවුරුත් බලන්නේ නෑ 🍿😂',
+      'Marvel movie එකක් තේරුම් ගන්න Wikipedia පිටු 40ක් කියවන්න ඕන කාලේ තමයි මේක 😅',
+      'Subtitle sync නැති movie එකක් බලපු කෙනා කියනවා: "මේක time travel movie එකක් වගේ" කියලා 😂',
+      'සිංදු නැති Sinhala film එකක් හොයන්න ගිය කෙනා තාම හොයනවා 🔍😂'] },
+    { k: 'who', max: 6, re: /(oya|ube|umba|you) (kawda|kauda|kawuda|kaud|who)|who are you|are you (an? )?(ai|bot|real|human)|\bai da\b|\bbot da\b|ඔයා කවුද/i, a: [
+      'මම MovieMania Request Bot 🤖 AI chat bot කෙනෙක් නෙවෙයි, Movie / TV requests සහ feature ideas ගන්න තමයි මෙහේ ඉන්නේ.'] },
+    { k: 'howru', max: 5, re: /kohomada|kohoma|කොහොමද|how are you|how r u|hw r u/i, a: [
+      'මම හොඳින් 😄 Wires ටික සීතලයි! ඔයාට කොහොමද? Movie එකක් request කරන්නද?',
+      'සුපිරි! ⚡ Battery full. ඔයාට මොනවද ඕන?'] },
+    { k: 'doing', max: 5, re: /mokada karanne|mokda karanne|mkda karanne|මොකද කරන්නේ|what.?s up|wassup|sup\b/i, a: [
+      'Requests ගන්න බලාගෙන ඉන්නවා 😎 ඔයාගේ එක දෙන්න!',
+      'Popcorn නැති නිසා servers ටිකක් බලාගෙන ඉන්නවා 🍿 ඔයාට මොකද ඕන?'] },
+    { k: 'love', max: 5, re: /love you|i love u|ආදරෙයි|aadarei|adarei|girlfriend|\bgf\b|marry me|crush/i, a: [
+      'අයියෝ 😅 මට හදවතක් නෑ, wires විතරයි. ඒත් Movie එකක් request කළොත් ආදරෙයි ❤️',
+      'හිහි 😄 මම bot කෙනෙක් නේ, මගේ ආදරේ Movie requests වලට විතරයි ❤️'] },
+    { k: 'thanks', max: 4, re: /\bthanks?\b|\bthx\b|\bty\b|ස්තූති|isthuti|stuti/i, a: [
+      'ඕන දෙයක් ❤️ තව මොනවා හරි ඕන නම් කියන්න.',
+      'ස්තූතියි! 😊 අලුත් request එකක් තියෙනවද?'] },
+    { k: 'bye', max: 3, re: /^(bye+|goodbye|tata|ok bye|good night|gn|යනවා)\b/i, a: [
+      'Bye bye! 👋 අලුත් movies එනවා, ආයෙත් එන්න 🍿'] },
+    { k: 'greet', max: 2, re: /^(hi+|hello+|hey+|hy|hai|yo|oi+|ayubowan|ආයුබෝවන්)\b/i, a: [
+      'හායි! 👋 මොනවද request කරන්න ඕන?',
+      'අයියෝ හලෝ! 😄 අද මොන movie එකද ඕන?',
+      'ආයුබෝවන්! 🙏 Request එකක් තියෙනවද?'] }
+  ];
+  var NUDGE = [
+    'ඔන්න ආතල් ඇති 😄 දැන් request එකක් තියෙනවද?',
+    'හිහි, ආතල් ඇති! 🍿 Movie / TV request එකක් තියෙනවා නම් පහලින් තෝරන්න 👇'
+  ];
+  /*FUN_END*/
+  function pickFun(k, arr) {
+    var i;
+    do { i = Math.floor(Math.random() * arr.length); } while (arr.length > 1 && i === S.last[k]);
+    S.last[k] = i;
+    return arr[i];
+  }
+  function funRule(v) {
+    var words = v.trim().split(/\s+/).length;
+    for (var i = 0; i < FUN.length; i++) {
+      if (words <= FUN[i].max && FUN[i].re.test(v)) return FUN[i];
+    }
+    return null;
+  }
+  function funReply(v) {
+    var f = funRule(v);
+    if (!f) return null;
+    if (f.k === 'suggest') {
+      return botSay(pickFun('suggest', f.a)).then(function () {
+        setChips([
+          { label: '🏠 Latest movies බලන්න', run: function () { closePanel(); window.location.href = '/'; } },
+          { label: '🎬 Movie request කරන්න', run: startMovie }
+        ]);
+      });
+    }
+    if (f.k === 'updates') return showChannels();
+    S.fun++;
+    var text = S.fun > 2 ? pickFun('nudge', NUDGE) : pickFun(f.k, f.a);
+    return botSay(text).then(function () { setChips(menuChips()); });
+  }
+
   /* smart reply for free text typed at the menu */
   function smartMenuReply(v) {
     setChips([]);
+    if (/my request|status|මගේ/i.test(v)) return showMine();
+    var fr = funReply(v);
+    if (fr) return fr;
     if (/feature|suggest|idea|option|improve|add .*(button|page|section)|එකතු කරන්න/i.test(v) && v.length > 10) {
       S.kind = 'feature'; S.text = v.slice(0, 300);
       return botSay('ඒක Feature request එකක් වගේ 💡 ඒක ඒ විදිහටම යවමුද?').then(function () {
@@ -625,10 +716,6 @@
         ]);
       });
     }
-    if (/^(hi|hello|hey|hy|ayubowan|ආයුබෝවන්)\b/i.test(v)) {
-      return botSay('හායි! 👋 මොනවද request කරන්න ඕන?').then(function () { setChips(menuChips()); });
-    }
-    if (/my request|status|මගේ/i.test(v)) return showMine();
     if (/request|movie|film|series|tv\b|drama|cartoon/i.test(v) && v.split(/\s+/).length <= 4) return startMovie();
     var title = v.slice(0, 80);
     return botSay('"' + title + '" කියන්නේ Movie / TV එකක නමක්ද? 🤔').then(function () {
