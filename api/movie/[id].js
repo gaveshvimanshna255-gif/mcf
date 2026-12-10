@@ -116,7 +116,11 @@ export default async function handler(request) {
 
     // No geo metadata is exposed — a blocked visitor receives a normal
     // metadata-only response with no hint that any gate exists.
-    return json({ item, collection, similar, stills, cast }, 200, {}, cachePreset);
+    // If TMDB gave us nothing this time (rate limit / hiccup), don't let the CDN freeze that
+    // empty answer for an hour – use a 60s cache so the next visitor gets the images.
+    const mediaMissing = !stills.length || !cast.some((c) => c && c.photo);
+    const finalPreset = cachePreset === 'detail' && mediaMissing ? 'short' : cachePreset;
+    return json({ item, collection, similar, stills, cast }, 200, {}, finalPreset);
   } catch (err) {
     console.error(`Edge Function /api/movie/${id} failed:`, err);
     return error(err.message || 'Internal Server Error', 500);
