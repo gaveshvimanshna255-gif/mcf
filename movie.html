@@ -88,7 +88,7 @@
     <link href="/css/style-v6.css?v=1" rel="stylesheet" />
     <link href="/css/details-redesign.css?v=7" rel="stylesheet" />
     <link href="/css/home-nav.css?v=1" rel="stylesheet" />
-    <link href="/css/movie-redesign.css?v=1" rel="stylesheet" />
+    <link href="/css/movie-redesign.css?v=2" rel="stylesheet" />
     <link href="/css/movie-cv.css?v=7" rel="stylesheet" />
     <link href="/css/movie-perf.css?v=1" rel="stylesheet" />
 
@@ -1620,7 +1620,7 @@ function escDesc(text, title){
         }
 
         const _pl = (m.players && m.players.length ? m.players : [m.streamUrl, m.streamUrl2, m.streamUrl3].filter(Boolean).map((u, i) => ({ name: "Fast Player " + (i + 1), quality: "HD" })));
-        const srvHTML = hasStream && !isTV && _pl.length ? `<div class="dp-servers">${_pl.map((p, i) => `<button class="dp-server" onclick="dpPlayServer(${i})"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span class="dp-server-k">Server</span><span class="dp-server-n">${esc(p.name || "Player " + (i + 1))}${p.quality ? " (" + esc(p.quality) + ")" : ""}</span></button>`).join("")}</div>` : "";
+        const srvHTML = hasStream && !isTV && _pl.length ? `<div class="dp-servers">${_pl.map((p, i) => `<button class="dp-server" onclick="dpPlayServer(${i})"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span class="dp-server-k">Server ${i + 1}</span><span class="dp-server-n">${esc(p.name || "Player " + (i + 1))}${p.quality ? " (" + esc(p.quality) + ")" : ""}</span></button>`).join("")}</div>` : "";
         const _ci = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
         const _lsGet = (k) => { try { return JSON.parse(localStorage.getItem(k) || "[]"); } catch (_) { return []; } };
         const _inWl = _lsGet("cf_watchlist").includes(m.id), _inWd = _lsGet("dp_watched").includes(m.id);
@@ -1758,9 +1758,6 @@ function escDesc(text, title){
           const yr = m.year || String(info.release_date || info.first_air_date || "").slice(0, 4);
           const row = (k, v) => (v ? `<div class="dp-fact"><b>${k}:</b> ${esc(v)}</div>` : "");
           el.innerHTML =
-            row("Director", directors.join(", ")) +
-            row("Stars", stars.join(", ")) +
-            row("Country", countries.join(", ")) +
             row("Year", yr);
         } catch (e) {
           console.warn("facts", e);
@@ -1972,6 +1969,7 @@ function escDesc(text, title){
         const pl = window.__dpPlayer;
         dpScrollTo("dpStreamSection");
         if (pl && pl.startPlayer) pl.startPlayer(i);
+        document.querySelectorAll(".dp-servers .dp-server").forEach((x, k) => x.classList.toggle("on", k === i));
       }
       function dpToggleList(key, btnId, onMsg, offMsg) {
         if (!_currentMovie) return;

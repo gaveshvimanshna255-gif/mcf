@@ -2225,7 +2225,6 @@ function buildEpPage(c){
   };
   const nz = v => { const n = Number(v); return isFinite(n) && n > 0 ? n.toLocaleString() : ''; };
   const stats = [
-    [ci.eye, nz(ep.views) || nz(m.views), 'Views'],
     [ico.dl, nz(ep.downloads) || nz(m.downloads), 'Downloads'],
     [ico.dl, nz(ep.subDownloads) || nz(m.subDownloads), 'Sub Downloads']
   ].filter(x => x[1]);
@@ -2261,7 +2260,6 @@ function buildEpPage(c){
 
     <div class="epx-actions">
       <button class="epx-btn epx-btn-red" type="button" onclick="epxScroll('epxLinks')">${ico.dl}<span>Download</span></button>
-      <button class="epx-btn${saved ? ' on' : ''}" id="epxWatchBtn" type="button" onclick="epxToggleWatchlist()">${ci.mark}<span id="epxWatchTxt">${saved ? 'Saved' : 'Watchlist'}</span></button>
       <button class="epx-btn epx-btn-ico" type="button" aria-label="Share" title="Share" onclick="epxShare()">${ci.share}</button>
     </div>
 
