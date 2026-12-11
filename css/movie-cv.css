@@ -276,3 +276,20 @@ body::before{content:"";position:fixed;top:0;left:0;width:100%;height:100%;z-ind
 .dp-wrap .dp-container .dp-stills-row .dp-still-item:hover{transform:none;opacity:1;box-shadow:0 18px 34px -20px rgba(0,0,0,.9),0 0 0 1px rgba(224,55,58,.35)}
 .dp-wrap .dp-container .cv-head-stills{margin:44px 0 20px}
 @media(min-width:700px){.dp-wrap .dp-container .dp-stills-row .dp-still-item{width:calc(100cqw*.27)}}
+
+/* ═══ CineVibes finish v2: description text, "Description by" pill, marquee stills ═══ */
+.dp-wrap .dp-hero-info .dp-desc{font:400 15.5px/1.7 'Noto Sans Sinhala','Roboto',system-ui,sans-serif;color:#e6e6ec;padding:0;margin:0 0 22px;background:none;max-width:none}
+.dp-wrap .dp-hero-info .dp-desc p{margin:0 0 20px}
+.dp-wrap .dp-hero-info .dp-desc p:last-child{margin-bottom:0}
+.dp-wrap .dp-hero-info .dp-credit-row.cv-credit{order:8;display:flex;margin:6px 0 18px;padding:0;max-width:none}
+.dp-wrap .dp-hero-info .dp-credit-row.cv-credit .dp-credit-pill{flex:0 1 auto;min-width:0;display:inline-flex;align-items:center;gap:16px;padding:14px 34px 14px 14px;border-radius:999px;background:rgba(255,255,255,.03);border:1px solid var(--cv-line);backdrop-filter:none;-webkit-backdrop-filter:none}
+.dp-wrap .cv-credit .dp-credit-icon{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid var(--cv-line);flex:none}
+.dp-wrap .cv-credit .dp-credit-icon svg{width:22px;height:22px;stroke:#c9c9d0;stroke-width:1.8}
+.dp-wrap .cv-credit .dp-credit-label{font:700 11.5px/1 'Roboto',sans-serif;letter-spacing:.16em;color:var(--cv-mut,#8e8e98);margin:0 0 7px}
+.dp-wrap .cv-credit .dp-credit-name{font:800 18px/1.15 'Roboto','Noto Sans Sinhala',sans-serif;color:#fff;white-space:normal}
+
+/* stills: fixed height, natural width (mixed portrait/landscape), continuous slow scroll */
+.dp-wrap .dp-container .dp-stills-row{scroll-snap-type:none;scroll-behavior:auto;margin:0 0 40px;padding:2px 0}
+.dp-wrap .dp-container .dp-stills-row .dp-stills-track{gap:14px;padding-right:0}
+.dp-wrap .dp-container .dp-stills-row .dp-still-item{width:auto;max-width:none;height:calc(100cqw*.42);aspect-ratio:auto;object-fit:cover;border-radius:14px;scroll-snap-align:none;box-shadow:none;border:1px solid rgba(255,255,255,.06)}
+@media(min-width:700px){.dp-wrap .dp-container .dp-stills-row .dp-still-item{width:auto;height:calc(100cqw*.2)}}
