@@ -354,7 +354,7 @@
 <link href="/css/ep-redesign.css?v=1" rel="stylesheet">
 
 <script src="/auth-ui.js?v=1"></script>
-<style>.mmld-screen{display:none!important}</style>
+<script>/* loading screen failsafe: never block the page more than 12s */setTimeout(function(){var l=document.getElementById('loadingView');if(l)l.classList.add('fade-out')},12000)</script>
 <link href="/css/dl-gateway.css?v=1" rel="stylesheet">
 <link href="/css/dl-flow.css?v=1" rel="stylesheet">
 <link href="/css/ep-dl.css?v=1" rel="stylesheet">

@@ -89,7 +89,7 @@
     <link href="/css/details-redesign.css?v=7" rel="stylesheet" />
     <link href="/css/home-nav.css?v=1" rel="stylesheet" />
     <link href="/css/movie-redesign.css?v=2" rel="stylesheet" />
-    <link href="/css/movie-cv.css?v=8" rel="stylesheet" />
+    <link href="/css/movie-cv.css?v=9" rel="stylesheet" />
     <link href="/css/movie-perf.css?v=1" rel="stylesheet" />
 
     <!-- Inline logo styles (Tailwind conversion) -->
@@ -609,7 +609,7 @@
     <script src="/player.js?v=11"></script>
   <link href="/css/auth-ui.css?v=1" rel="stylesheet">
 <script src="/auth-ui.js?v=1"></script>
-<style>.mmld-screen{display:none!important}</style>
+<script>/* loading screen failsafe: never block the page more than 12s */setTimeout(function(){var l=document.getElementById('loadingView');if(l)l.classList.add('fade-out')},12000)</script>
 <link href="/css/dl-gateway.css?v=1" rel="stylesheet">
 <link href="/css/dl-flow.css?v=1" rel="stylesheet">
 </head>
@@ -1666,7 +1666,7 @@ function escDesc(text, title){
     <div class="dp-badges">${_trailerUrl ? `<a class="dp-badge dp-badge-trailer" href="${escAttr(_trailerUrl)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M2 6a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zm14 4 6-4v12l-6-4z"/></svg>Trailer</a>` : ""}<span class="dp-badge dp-badge-ep">${esc(m.quality || "HD")}</span>${_lang ? `<span class="dp-badge dp-badge-ep">${esc(_lang)}</span>` : ""}<span class="dp-badge dp-badge-rate">${_imdb ? "IMDb: " + esc(_imdb) : "TMDB: " + ratingText(m)}</span></div>
     <div class="dp-runviews">${_runViews}</div>
     <div class="dp-genres">${genreList(m).map((g) => { const gs = ({'sci-fi & fantasy':'scifi','science fiction':'scifi','18+':'18+'})[g.toLowerCase()] || g.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''); return `<a href="/genre/${encodeURIComponent(gs)}" style="color:inherit;text-decoration:none">${esc(g)}</a>`; }).join(", ")}</div>
-    ${dpBannerHTML(m)}<div class="dp-desc">${escDesc(dpSplitDesc(m).rest, m.title) || "<p>No description.</p>"}</div>
+    ${dpBannerHTML(m)}<div class="dp-desc">${escDesc(dpSplitDesc(m).rest, m.title) || "<p>No description.</p>"}</div><div class="dp-credit-row cv-credit"><div class="dp-credit-pill"><div class="dp-credit-icon"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4 9.5-9.5z"/></svg></div><div><div class="dp-credit-label">DESCRIPTION BY</div><div class="dp-credit-name">${esc(m.describedBy || m.descBy || "Movie Mania LK")}</div></div></div></div>
     <div class="dp-facts" id="dpFacts">${m.year ? `<div class="dp-fact"><b>Year:</b> ${esc(m.year)}</div>` : ""}</div>
     <div class="dp-hero-ad" id="dpHeroAd" hidden></div>
     <div class="mv-actions">${hasStream ? `<button class="mv-watch" type="button" onclick="mvWatch()"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Watch now</button>` : ""}${hasDownloads ? `<button class="mv-dl${hasStream ? "" : " primary"}" type="button" onclick="dpScrollTo('dpDlWrap')"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download</button>` : ""}</div>
@@ -3522,35 +3522,44 @@ function openActorPage(name) {
       function initStillsAuto() {
         const row = document.getElementById("dpStillsRow");
         if (!row || row.dataset.auto) return;
+        const track = row.querySelector(".dp-stills-track");
         const items = row.querySelectorAll(".dp-still-item");
-        if (items.length < 2) return;
-        if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        if (!track || items.length < 3) return;
         row.dataset.auto = "1";
-        let paused = false, visible = true, resumeT = 0;
+        // clone once so the loop is seamless
+        [].slice.call(items).forEach((n) => {
+          const c = n.cloneNode(true);
+          c.setAttribute("aria-hidden", "true");
+          track.appendChild(c);
+        });
+        const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduce) return;
+        const SPEED = 26; // px per second
+        let pos = row.scrollLeft, paused = false, visible = true, resumeT = 0, last = 0;
         const hold = (ms) => {
           paused = true;
           clearTimeout(resumeT);
-          resumeT = setTimeout(() => (paused = false), ms);
+          resumeT = setTimeout(() => { pos = row.scrollLeft; paused = false; }, ms);
         };
         ["touchstart", "pointerdown", "wheel"].forEach((ev) =>
-          row.addEventListener(ev, () => hold(5000), { passive: true })
+          row.addEventListener(ev, () => hold(3500), { passive: true })
         );
-        row.addEventListener("mouseenter", () => (paused = true));
-        row.addEventListener("mouseleave", () => hold(1500));
+        row.addEventListener("scroll", () => { if (paused) pos = row.scrollLeft; }, { passive: true });
         if ("IntersectionObserver" in window)
-          new IntersectionObserver((e) => (visible = e[0].isIntersecting), { threshold: 0.3 }).observe(row);
-        const tick = () => {
+          new IntersectionObserver((e) => (visible = e[0].isIntersecting), { threshold: 0.2 }).observe(row);
+        const frame = (t) => {
           if (!document.body.contains(row)) return;
-          if (paused || !visible || document.hidden) return;
-          const step = items[0].offsetWidth + 10;
-          const per = Math.max(1, Math.round(row.clientWidth / step));
-          const atEnd = row.scrollLeft + row.clientWidth >= row.scrollWidth - 4;
-          row.scrollTo({ left: atEnd ? 0 : row.scrollLeft + step * per, behavior: "smooth" });
+          const dt = last ? Math.min(64, t - last) : 16;
+          last = t;
+          if (!paused && visible && !document.hidden) {
+            const half = track.scrollWidth / 2;
+            pos += (SPEED * dt) / 1000;
+            if (half > 0 && pos >= half) pos -= half;
+            row.scrollLeft = pos;
+          }
+          requestAnimationFrame(frame);
         };
-        const timer = setInterval(() => {
-          if (!document.body.contains(row)) return clearInterval(timer);
-          tick();
-        }, 3000);
+        requestAnimationFrame(frame);
       }
       function initCastScrollbar() {
         const row = document.getElementById("dpCastRow");
