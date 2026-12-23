@@ -3,32 +3,32 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<link href="/css/style-v6.css" rel="stylesheet" type="text/css">
-<link href="/css/home-rows.css" rel="stylesheet" type="text/css">
-<link href="/css/profile-ui.css?v=1" rel="stylesheet" type="text/css">
+<link href="/css/style-v6-red.css" rel="stylesheet" type="text/css">
+<link href="/css/home-rows-red.css" rel="stylesheet" type="text/css">
+<link href="/css/profile-ui-red.css?v=1" rel="stylesheet" type="text/css">
 
 <!-- MM main loader (up-desing/main-loder.html) — inline so it paints instantly on first visit -->
 <style>
-.mmld-screen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#050505;z-index:9500;color:#fff;font-family:'Manrope',Arial,Helvetica,sans-serif;padding:24px}
+.mmld-screen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#030303;z-index:9500;color:#fff;font-family:'Manrope',Arial,Helvetica,sans-serif;padding:24px}
 .mmld-stack{display:flex;align-items:center;flex-direction:column;text-align:center;transform:translateY(-2vh)}
 .mmld-logowrap{position:relative;width:96px;height:96px;display:grid;place-items:center;margin-bottom:24px}
-.mmld-ring{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(240,25,61,.13)}
-.mmld-ring.mmld-outer{inset:1px;border-color:rgba(240,25,61,.22);border-top-color:#ff2548;border-right-color:rgba(240,25,61,.72);animation:mmldSpin 1.8s linear infinite}
-.mmld-ring.mmld-inner{inset:8px;border:1px dashed rgba(240,25,61,.38);animation:mmldSpinBack 8s linear infinite}
-.mmld-ring.mmld-outer:after{content:"";position:absolute;top:5px;left:18px;width:4px;height:4px;border-radius:50%;background:#ff3151;box-shadow:0 0 9px 2px rgba(255,30,65,.65)}
-.mmld-glow{position:absolute;width:52px;height:52px;border-radius:16px;background:rgba(235,15,48,.25);filter:blur(24px);animation:mmldPulse 2.3s ease-in-out infinite}
-.mmld-logo{position:relative;width:48px;height:48px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#fa2948,#bd0827);color:#fff;font-size:32px;font-weight:900;letter-spacing:-4px;padding-right:4px;box-shadow:0 0 18px rgba(220,8,42,.18),inset 0 1px rgba(255,255,255,.25);user-select:none}
+.mmld-ring{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(240,25,43,.13)}
+.mmld-ring.mmld-outer{inset:1px;border-color:rgba(240,25,43,.22);border-top-color:#ff2537;border-right-color:rgba(240,25,43,.72);animation:mmldSpin 1.8s linear infinite}
+.mmld-ring.mmld-inner{inset:8px;border:1px dashed rgba(240,25,43,.38);animation:mmldSpinBack 8s linear infinite}
+.mmld-ring.mmld-outer:after{content:"";position:absolute;top:5px;left:18px;width:4px;height:4px;border-radius:50%;background:#ff3142;box-shadow:0 0 9px 2px rgba(255,30,49,.65)}
+.mmld-glow{position:absolute;width:52px;height:52px;border-radius:16px;background:rgba(235,15,33,.25);filter:blur(24px);animation:mmldPulse 2.3s ease-in-out infinite}
+.mmld-logo{position:relative;width:48px;height:48px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#fa293a,#bd0817);color:#fff;font-size:32px;font-weight:900;letter-spacing:-4px;padding-right:4px;box-shadow:0 0 18px rgba(220,8,26,.18),inset 0 1px rgba(255,255,255,.25);user-select:none}
 .mmld-brand{font-size:9px;letter-spacing:3px;font-weight:700;color:#b8b8bd;margin:0 0 20px}
 .mmld-preparing{font-size:9px;letter-spacing:2.1px;font-weight:600;color:#e6e6e9;margin:0;text-transform:uppercase;animation:mmldFlicker 3.8s infinite}
 .mmld-preparing:after{content:"";display:inline-block;width:14px;text-align:left;animation:mmldDots 1.25s steps(4,end) infinite}
 .mmld-sub{font-size:8px;letter-spacing:1.25px;color:#65656d;margin:10px 0 0;text-transform:uppercase}
-.mmld-line{height:1px;width:54px;margin-top:19px;background:linear-gradient(90deg,transparent,rgba(240,25,61,.8),transparent);animation:mmldLine 2s ease-in-out infinite}
+.mmld-line{height:1px;width:54px;margin-top:19px;background:linear-gradient(90deg,transparent,rgba(240,25,43,.8),transparent);animation:mmldLine 2s ease-in-out infinite}
 .mmld-footer{position:absolute;bottom:max(20px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:7px;letter-spacing:2.6px;color:#3d3d43}
 .mmld-done{opacity:0;pointer-events:none;transition:opacity .45s ease}
 @keyframes mmldSpin{to{transform:rotate(360deg)}}
 @keyframes mmldSpinBack{to{transform:rotate(-360deg)}}
 @keyframes mmldPulse{0%,100%{opacity:.45;transform:scale(.9)}50%{opacity:.95;transform:scale(1.13)}}
-@keyframes mmldFlicker{0%,94%,96%,98%,100%{opacity:1;text-shadow:none;transform:translateX(0)}95%{opacity:.65;text-shadow:1px 0 #f0193d,-1px 0 #fff;transform:translateX(1px)}97%{opacity:.85;text-shadow:-1px 0 #f0193d,1px 0 #fff;transform:translateX(-1px)}}
+@keyframes mmldFlicker{0%,94%,96%,98%,100%{opacity:1;text-shadow:none;transform:translateX(0)}95%{opacity:.65;text-shadow:1px 0 #f0192b,-1px 0 #fff;transform:translateX(1px)}97%{opacity:.85;text-shadow:-1px 0 #f0192b,1px 0 #fff;transform:translateX(-1px)}}
 @keyframes mmldDots{0%{content:""}25%{content:"."}50%{content:".."}75%,100%{content:"..."}}
 @keyframes mmldLine{0%,100%{opacity:.35;transform:scaleX(.8)}50%{opacity:1;transform:scaleX(1.12)}}
 @media(prefers-reduced-motion:reduce){.mmld-screen *{animation-duration:3s!important}}
@@ -62,7 +62,7 @@
 <!-- ═══ FAVICON (uses the site's own logo mark — no external file needed) ═══ -->
 <link rel="icon" type="image/png" href="/logo.png">
 <link rel="apple-touch-icon" type="image/png" href="/icons/icon-192.png">
-<meta name="theme-color" content="#0a0908">
+<meta name="theme-color" content="#050505">
 
 <!-- ═══ PWA (installable app manifest + native-app metadata) ═══ -->
 <link rel="manifest" href="/manifest.webmanifest">
@@ -125,10 +125,10 @@
 
  
 
-<link href="/css/auth-ui.css?v=1" rel="stylesheet">
+<link href="/css/auth-ui-red.css?v=1" rel="stylesheet">
 <script src="/auth-ui.js?v=1"></script>
-<link href="/css/home-redesign.css?v=6" rel="stylesheet">
-<link href="/css/dl-flow.css?v=1" rel="stylesheet">
+<link href="/css/home-redesign.css?v=8" rel="stylesheet">
+<link href="/css/dl-flow-red.css?v=1" rel="stylesheet">
 </head>
 <body>
 <!-- Static H1 for crawlers and no-JS visitors (the SPA hero adds its own title after loading) -->
@@ -333,11 +333,11 @@ setTimeout(hideBootLoader, 4000); // safety net — never trap the user on the l
       <div class="filter-pill" onclick="filterGrid('18+',this)">18+</div>
     </div>
 
-    <div class="grid-count" id="gridCount" style="font-size:12px;font-weight:700;letter-spacing:0.5px;color:rgba(242,236,226,0.45);padding:2px 4px 14px"></div>
+    <div class="grid-count" id="gridCount" style="font-size:12px;font-weight:700;letter-spacing:0.5px;color:rgba(242,226,227,0.45);padding:2px 4px 14px"></div>
 
     <div class="movie-grid" id="movieGrid">
     </div>
-    <div id="movieGridState" style="text-align:center;padding:60px 16px;color:rgba(242,236,226,0.45);font-family:Manrope,sans-serif;font-size:14px">
+    <div id="movieGridState" style="text-align:center;padding:60px 16px;color:rgba(242,226,227,0.45);font-family:Manrope,sans-serif;font-size:14px">
       Loading titles...
     </div>
     <div class="load-more-wrap" id="loadMoreWrap" style="display:none">
@@ -577,7 +577,7 @@ let currentUser = null; // {uid, email, name, idToken}
 // Site administrator(s) — shown with a gold crown over their avatar
 const ADMIN_EMAILS = ['gavesh1@gmail.com'];
 function isAdminUser(u){ return !!u && ADMIN_EMAILS.includes((u.email||'').trim().toLowerCase()); }
-function crownBadgeHTML(sizeClass){ return `<span class="crown-badge ${sizeClass||''}"><svg viewBox="0 0 24 24" fill="none"><path d="M3 18L1.5 7.5L6.5 11L12 4L17.5 11L22.5 7.5L21 18H3Z" fill="url(#crownGrad)" stroke="#8a5a00" stroke-width="0.6" stroke-linejoin="round"/><circle cx="12" cy="4" r="1.6" fill="url(#crownGrad)"/><circle cx="1.5" cy="7.5" r="1.4" fill="url(#crownGrad)"/><circle cx="22.5" cy="7.5" r="1.4" fill="url(#crownGrad)"/><defs><linearGradient id="crownGrad" x1="0" y1="0" x2="24" y2="20" gradientUnits="userSpaceOnUse"><stop stop-color="#ffe9a8"/><stop offset="0.5" stop-color="#f5c518"/><stop offset="1" stop-color="#d89a00"/></linearGradient></defs></svg></span>`; }
+function crownBadgeHTML(sizeClass){ return `<span class="crown-badge ${sizeClass||''}"><svg viewBox="0 0 24 24" fill="none"><path d="M3 18L1.5 7.5L6.5 11L12 4L17.5 11L22.5 7.5L21 18H3Z" fill="url(#crownGrad)" stroke="#8a000b" stroke-width="0.6" stroke-linejoin="round"/><circle cx="12" cy="4" r="1.6" fill="url(#crownGrad)"/><circle cx="1.5" cy="7.5" r="1.4" fill="url(#crownGrad)"/><circle cx="22.5" cy="7.5" r="1.4" fill="url(#crownGrad)"/><defs><linearGradient id="crownGrad" x1="0" y1="0" x2="24" y2="20" gradientUnits="userSpaceOnUse"><stop stop-color="#ff3344"/><stop offset="0.5" stop-color="#f5182a"/><stop offset="1" stop-color="#d80012"/></linearGradient></defs></svg></span>`; }
 
 function loadSession(){
   try{
@@ -611,7 +611,7 @@ function renderAccountSlot(){
   } else {
     slot.innerHTML = `
       <button class="nav-icon-btn account" aria-label="Account" onclick="openAuthModal()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="rgba(242,236,226,0.88)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="rgba(242,226,227,0.88)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
       </button>`;
   }
 }
@@ -1173,7 +1173,7 @@ function cardHTML(m, animIdx = -1){
   return `
   <a class="movie-card${animCls}" href="${escAttr(detailHrefFor(m.id, type))}" data-id="${escAttr(m.id)}" data-type="${type}" data-genre="${escAttr(g0.toLowerCase())}" onclick="event.preventDefault();openDetail(this)"${animStyle}>
     <div class="mcp">
-      <img src="${escAttr(poster)}" alt="${escAttr(m.title||'')}" loading="lazy" decoding="async" style="background:linear-gradient(135deg,#3a1410,#17130f)" onerror="this.removeAttribute('src')">
+      <img src="${escAttr(poster)}" alt="${escAttr(m.title||'')}" loading="lazy" decoding="async" style="background:linear-gradient(135deg,#161616,#0b0b0b)" onerror="this.removeAttribute('src')">
       <div class="mc-top">
         <span class="mc-quality">${esc(m.quality||'HD')}</span>
         <span class="mc-type">${type.toUpperCase()}</span>
@@ -1556,7 +1556,7 @@ function _openDetailReal(card){
         <img class="dp-cast-avatar" id="castImg_${ci}" src="" alt="${esc(name)}"
           style="display:none"
           onerror="this.style.display='none';document.getElementById('castFallback_${ci}').style.display='flex'">
-        <div class="dp-cast-fallback" id="castFallback_${ci}" style="display:flex;align-items:center;justify-content:center;width:92px;height:92px;border-radius:50%;background:linear-gradient(135deg,#3a1410,#17130f);color:#f2ece2;font-weight:800;font-size:24px;border:2.5px solid rgba(242,236,226,0.55)">${esc(name.charAt(0).toUpperCase())}</div>
+        <div class="dp-cast-fallback" id="castFallback_${ci}" style="display:flex;align-items:center;justify-content:center;width:92px;height:92px;border-radius:50%;background:linear-gradient(135deg,#161616,#0b0b0b);color:#f2e2e3;font-weight:800;font-size:24px;border:2.5px solid rgba(242,226,227,0.55)">${esc(name.charAt(0).toUpperCase())}</div>
       </div>
       <div class="dp-cast-name">${esc(name)}</div>
     </div>`).join('') : `<div class="dp-no-comment">Cast not added yet.</div>`;
@@ -1710,7 +1710,7 @@ function _openDetailReal(card){
     <div class="dp-wrap">
       <!-- ── Back row under topnav ── -->
       <div style="display:flex;align-items:center;gap:10px;padding:14px 16px 0">
-        <button onclick="closeDetail()" style="display:inline-flex;align-items:center;gap:7px;background:rgba(242,236,226,0.08);border:1px solid rgba(242,236,226,0.12);color:rgba(242,236,226,0.7);font-size:11px;font-weight:800;letter-spacing:1.2px;padding:9px 16px;border-radius:50px;cursor:pointer;font-family:'Manrope',sans-serif">
+        <button onclick="closeDetail()" style="display:inline-flex;align-items:center;gap:7px;background:rgba(242,226,227,0.08);border:1px solid rgba(242,226,227,0.12);color:rgba(242,226,227,0.7);font-size:11px;font-weight:800;letter-spacing:1.2px;padding:9px 16px;border-radius:50px;cursor:pointer;font-family:'Manrope',sans-serif">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
           BACK
         </button>
@@ -1758,7 +1758,7 @@ function _openDetailReal(card){
           .filter(x=>x.collection && x.collection.trim().toLowerCase()===m.collection.trim().toLowerCase())
           .sort((a,b)=>(a.collectionOrder||0)-(b.collectionOrder||0));
         if(colMovies.length<2) return '';
-        const star = `<svg viewBox="0 0 24 24" style="width:12px;height:12px;fill:#f5c518;flex-shrink:0"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>`;
+        const star = `<svg viewBox="0 0 24 24" style="width:12px;height:12px;fill:#f5182a;flex-shrink:0"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>`;
         const colCards = colMovies.map(cm=>{
           const isCurrent = cm.id===m.id || cm._fbId===m._fbId;
           const targetId = cm.id||cm._fbId;
@@ -1819,7 +1819,7 @@ function _openDetailReal(card){
 
       <div class="dp-section-head">
         <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        COMMENTS <span id="dpCommentCount" style="font-family:'Manrope',sans-serif;font-weight:600;font-size:12px;color:rgba(242,236,226,0.35);letter-spacing:0"></span>
+        COMMENTS <span id="dpCommentCount" style="font-family:'Manrope',sans-serif;font-weight:600;font-size:12px;color:rgba(242,226,227,0.35);letter-spacing:0"></span>
       </div>
       <div class="dp-comment-wrap">
         <div class="dp-comment-form">
@@ -2315,7 +2315,7 @@ function _openRequestPageReal(fromRoute){
 
       <div class="rp-section-title">🔥 Top Requested</div>
       <div class="rp-top-list" id="rpTopList">
-        <div style="color:rgba(242,236,226,0.4);font-size:12.5px;padding:20px 0;text-align:center">Loading...</div>
+        <div style="color:rgba(242,226,227,0.4);font-size:12.5px;padding:20px 0;text-align:center">Loading...</div>
       </div>
     </div>`;
   document.getElementById('rpSearchInput').focus();
@@ -2327,7 +2327,7 @@ function loadTopRequests(){
   fetch('/api/requests', { headers: { 'X-Frontend-Access': 'true', 'X-Verified': 'true' } }).then(r=>r.json()).then(items=>{
     if (!list) return;
     if (!Array.isArray(items) || !items.length){
-      list.innerHTML = `<div style="color:rgba(242,236,226,0.4);font-size:12.5px;padding:20px 0;text-align:center">No requests yet — be the first!</div>`;
+      list.innerHTML = `<div style="color:rgba(242,226,227,0.4);font-size:12.5px;padding:20px 0;text-align:center">No requests yet — be the first!</div>`;
       return;
     }
     list.innerHTML = items.slice(0,20).map(r=>{
@@ -2345,7 +2345,7 @@ function loadTopRequests(){
         </div>
       </div>`;
     }).join('');
-  }).catch(()=>{ if (list) list.innerHTML = `<div style="color:rgba(242,236,226,0.4);font-size:12.5px;padding:20px 0;text-align:center">Couldn't load requests.</div>`; });
+  }).catch(()=>{ if (list) list.innerHTML = `<div style="color:rgba(242,226,227,0.4);font-size:12.5px;padding:20px 0;text-align:center">Couldn't load requests.</div>`; });
 }
 
 function _rpCloseUi(){
@@ -2493,7 +2493,7 @@ async function openActorDetail(name){
       const poster = c.poster_path ? `${TMDB_IMG}w500${c.poster_path}` : '';
       const posterImg = poster
         ? `<img class="ap-card-poster" src="${poster}" alt="${escAttr(title)}">`
-        : `<div class="ap-card-poster" style="display:flex;align-items:center;justify-content:center;color:rgba(242,236,226,0.3);font-size:11px">No Image</div>`;
+        : `<div class="ap-card-poster" style="display:flex;align-items:center;justify-content:center;color:rgba(242,226,227,0.3);font-size:11px">No Image</div>`;
       if(isOnSite){
         return `<div class="ap-card" onclick="closeActorDetail();openDetailById('${escAttr(c.siteId)}')">
           ${posterImg}
@@ -2743,8 +2743,8 @@ function toggleDetailWatchlist(){
     toast('Removed from watchlist');
   } else {
     watchlist.push(currentDetailKey);
-    btn.style.background='rgba(232,38,42,0.16)'; btn.style.borderColor='rgba(232,38,42,0.5)'; btn.style.color='#ffb3ba';
-    btn.innerHTML = `<svg viewBox="0 0 24 24" fill="#ffb3ba"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg> IN WATCHLIST`;
+    btn.style.background='rgba(232,38,54,0.16)'; btn.style.borderColor='rgba(232,38,54,0.5)'; btn.style.color='#ff3344';
+    btn.innerHTML = `<svg viewBox="0 0 24 24" fill="#ff3344"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg> IN WATCHLIST`;
     toast('Added to watchlist');
   }
   saveWatchlist();
@@ -2754,7 +2754,7 @@ function toggleDetailWatchlist(){
     const isIn = watchlist.includes(currentDetailKey);
     hdrWl.classList.toggle('wl-on', isIn);
     hdrWl.innerHTML = isIn
-      ? '<svg viewBox="0 0 24 24" fill="#ffb3ba"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>'
+      ? '<svg viewBox="0 0 24 24" fill="#ff3344"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>'
       : '<svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>';
   }
 }
@@ -2782,7 +2782,7 @@ function fetchDetailComments(movieId){
           <div class="dp-comment-name">${esc(c.name||'Anonymous')}</div>
           <div class="dp-comment-text">${esc(c.text||'')}</div>
           <div class="dp-comment-time">${esc(c.date||'')}</div>
-          ${c.reply ? `<div style="display:flex;gap:9px;margin-top:10px;padding:10px 12px;background:rgba(232,38,42,0.08);border:1px solid rgba(232,38,42,0.25);border-radius:10px"><div style="width:26px;height:26px;border-radius:50%;background:#dc2626;color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0">M</div><div style="min-width:0"><div style="font-size:12.5px;font-weight:800;color:#fff;display:flex;align-items:center;gap:6px;flex-wrap:wrap">MovieManiaLK Admin<span style="font-size:9px;font-weight:800;letter-spacing:.5px;background:#dc2626;color:#fff;border-radius:3px;padding:2px 5px">ADMIN</span></div><div style="font-size:13px;line-height:1.45;color:rgba(255,255,255,.9);margin-top:3px;word-break:break-word">${esc(c.reply)}</div>${c.replyDate ? `<div style="font-size:11px;color:rgba(255,255,255,.45);margin-top:3px">${esc(c.replyDate)}</div>` : ""}</div></div>` : ""}
+          ${c.reply ? `<div style="display:flex;gap:9px;margin-top:10px;padding:10px 12px;background:rgba(232,38,54,0.08);border:1px solid rgba(232,38,54,0.25);border-radius:10px"><div style="width:26px;height:26px;border-radius:50%;background:#dc2635;color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0">M</div><div style="min-width:0"><div style="font-size:12.5px;font-weight:800;color:#fff;display:flex;align-items:center;gap:6px;flex-wrap:wrap">MovieManiaLK Admin<span style="font-size:9px;font-weight:800;letter-spacing:.5px;background:#dc2635;color:#fff;border-radius:3px;padding:2px 5px">ADMIN</span></div><div style="font-size:13px;line-height:1.45;color:rgba(255,255,255,.9);margin-top:3px;word-break:break-word">${esc(c.reply)}</div>${c.replyDate ? `<div style="font-size:11px;color:rgba(255,255,255,.45);margin-top:3px">${esc(c.replyDate)}</div>` : ""}</div></div>` : ""}
         </div>
       </div>`).join('');
   }).catch(()=>{ if (el) el.innerHTML = '<div class="dp-no-comment">Could not load comments.</div>'; });
@@ -2841,7 +2841,7 @@ function toast(msg){
   if (!box){
     box = document.createElement('div');
     box.id = 'mwToast';
-    box.style.cssText = 'position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(20px);background:rgba(23,19,15,0.96);border:1px solid rgba(232,38,42,0.4);color:#f2ece2;font-size:12.5px;font-weight:700;padding:11px 22px;border-radius:24px;z-index:500;opacity:0;pointer-events:none;transition:0.3s;box-shadow:0 10px 26px rgba(0,0,0,0.5);max-width:88vw;text-align:center;font-family:Manrope,sans-serif';
+    box.style.cssText = 'position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(20px);background:rgba(11,11,11,0.96);border:1px solid rgba(232,38,54,0.4);color:#f2e2e3;font-size:12.5px;font-weight:700;padding:11px 22px;border-radius:24px;z-index:500;opacity:0;pointer-events:none;transition:0.3s;box-shadow:0 10px 26px rgba(0,0,0,0.5);max-width:88vw;text-align:center;font-family:Manrope,sans-serif';
     document.body.appendChild(box);
   }
   box.textContent = msg;
@@ -3609,8 +3609,8 @@ function restartHeroTimer(){
       <div id="epdpSubSection" style="display:none;margin-bottom:12px">
         <div class="dp-dl-wrap" style="margin:0">
           <div class="dp-dl-header">
-            <div class="dp-dl-header-icon" style="color:#F5C518">
-              <svg viewBox="0 0 24 24" style="stroke:#F5C518"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <div class="dp-dl-header-icon" style="color:#f5182a">
+              <svg viewBox="0 0 24 24" style="stroke:#f5182a"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
             </div>
             <div class="dp-dl-header-label">SINHALA SUBTITLES</div>
           </div>
@@ -3620,7 +3620,7 @@ function restartHeroTimer(){
     </div>
 
     <!-- No downloads notice -->
-    <div id="epdpNoDl" style="display:none;text-align:center;padding:20px;color:rgba(242,236,226,0.3);font-size:13px">No download links added yet.</div>
+    <div id="epdpNoDl" style="display:none;text-align:center;padding:20px;color:rgba(242,226,227,0.3);font-size:13px">No download links added yet.</div>
 
     <!-- ── MORE EPISODES ── -->
     <div id="epdpMoreSection" style="display:none;margin-top:8px">
@@ -3830,7 +3830,7 @@ async function _openEpDetailsPageReal(movieId, seasonIdx, epIdx){
             <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
           </div>
           <div class="dp-dl-info">
-            <div class="dp-dl-title-row"><span class="dp-dl-label" style="color:#F5C518">Sinhala Subtitle</span></div>
+            <div class="dp-dl-title-row"><span class="dp-dl-label" style="color:#f5182a">Sinhala Subtitle</span></div>
             <div class="dp-dl-sub-row">BY <b>${esc((m.subBy||'Movie Mania LK').toUpperCase())}</b> · .SRT File</div>
           </div>
         </div>
@@ -3964,7 +3964,7 @@ function epdpRenderMoreEps(m, si, curEpIdx){
           ?`<img src="${escAttr(thumb)}" alt="" loading="lazy" onerror="this.style.display='none'">`
           :`<div class="dp-ep-thumb-ph"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/></svg></div>`}
         <div class="dp-ep-num">E${eNum}</div>
-        ${isCurrent?`<div style="position:absolute;inset:0;background:rgba(232,38,42,0.18);display:flex;align-items:center;justify-content:center"><div style="width:8px;height:8px;border-radius:50%;background:var(--crimson);box-shadow:0 0 8px rgba(232,38,42,0.8)"></div></div>`:''}
+        ${isCurrent?`<div style="position:absolute;inset:0;background:rgba(232,38,54,0.18);display:flex;align-items:center;justify-content:center"><div style="width:8px;height:8px;border-radius:50%;background:var(--crimson);box-shadow:0 0 8px rgba(232,38,54,0.8)"></div></div>`:''}
       </div>
       <div class="dp-ep-info">
         <div class="dp-ep-title">${esc(ep.title||'Episode '+eNum)}${isCurrent?` <span style="font-size:9px;color:var(--crimson);font-weight:800;letter-spacing:1px">PLAYING</span>`:''}</div>
@@ -4038,8 +4038,8 @@ function updateEpdpWatchlistBtn(movieId){
   if(!btn) return; // button removed from this page — nothing to update
   const inWl = watchlist.indexOf(movieId) !== -1;
   if(inWl){
-    btn.style.background='rgba(232,38,42,0.16)'; btn.style.borderColor='rgba(232,38,42,0.5)'; btn.style.color='#ffb3ba';
-    btn.innerHTML = `<svg viewBox="0 0 24 24" fill="#ffb3ba"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg> IN WATCHLIST`;
+    btn.style.background='rgba(232,38,54,0.16)'; btn.style.borderColor='rgba(232,38,54,0.5)'; btn.style.color='#ff3344';
+    btn.innerHTML = `<svg viewBox="0 0 24 24" fill="#ff3344"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg> IN WATCHLIST`;
   } else {
     btn.style.background=''; btn.style.borderColor=''; btn.style.color='';
     btn.innerHTML = `<svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg> ADD TO WATCHLIST`;
@@ -4105,7 +4105,7 @@ const INFO_PAGES = {
         <li>Fast and mobile-friendly experience</li>
       </ul>
       <div class="info-divider"></div>
-      <p style="font-size:12px;color:rgba(242,236,226,0.3);text-align:center;">© 2026 Movie Mania LK · Made with ❤ in Sri Lanka</p>
+      <p style="font-size:12px;color:rgba(242,226,227,0.3);text-align:center;">© 2026 Movie Mania LK · Made with ❤ in Sri Lanka</p>
     `
   },
   community: {
@@ -4116,11 +4116,11 @@ const INFO_PAGES = {
       <div class="info-divider"></div>
       <h3>Telegram Channel</h3>
       <p>Join our Telegram channel for instant notifications on new movies, series, and subtitle updates.</p>
-      <a href="https://t.me/moviemania_lk" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:10px;background:rgba(37,211,102,0.08);border:1px solid rgba(37,211,102,0.2);border-radius:12px;padding:12px 16px;margin:10px 0;text-decoration:none;">
-        <svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:#229ED9;flex-shrink:0"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.568 8.16c-.18 1.897-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.064-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.185 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.479.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.327-.437.898-.663 3.522-1.532 5.871-2.541 7.046-3.026 3.357-1.378 4.054-1.617 4.508-1.625.1-.002.323.023.467.14.122.099.156.231.171.326z"/></svg>
+      <a href="https://t.me/moviemania_lk" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:10px;background:rgba(211,37,51,0.08);border:1px solid rgba(211,37,51,0.2);border-radius:12px;padding:12px 16px;margin:10px 0;text-decoration:none;">
+        <svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:#d92231;flex-shrink:0"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.568 8.16c-.18 1.897-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.064-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.185 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.479.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.327-.437.898-.663 3.522-1.532 5.871-2.541 7.046-3.026 3.357-1.378 4.054-1.617 4.508-1.625.1-.002.323.023.467.14.122.099.156.231.171.326z"/></svg>
         <div>
           <div style="font-size:13px;font-weight:700;color:var(--parchment);">Movie Mania LK Telegram</div>
-          <div style="font-size:11px;color:rgba(242,236,226,0.4);">@moviemania_lk</div>
+          <div style="font-size:11px;color:rgba(242,226,227,0.4);">@moviemania_lk</div>
         </div>
       </a>
       <div class="info-divider"></div>
@@ -4182,13 +4182,13 @@ const INFO_PAGES = {
       <h3>Response Time</h3>
       <p>We will respond to valid DMCA notices within <strong style="color:var(--parchment)">48–72 hours</strong> and remove infringing content promptly.</p>
       <div class="info-divider"></div>
-      <p style="font-size:11px;color:rgba(242,236,226,0.3);">Note: Movie Mania LK does not host any video files directly. All content links to third-party sources.</p>
+      <p style="font-size:11px;color:rgba(242,226,227,0.3);">Note: Movie Mania LK does not host any video files directly. All content links to third-party sources.</p>
     `
   },
   privacy: {
     title: 'Privacy Policy',
     html: `
-      <p style="font-size:11px;color:rgba(242,236,226,0.35);">Last updated: January 2026</p>
+      <p style="font-size:11px;color:rgba(242,226,227,0.35);">Last updated: January 2026</p>
       <h3>Information We Collect</h3>
       <p>Movie Mania LK collects minimal data to provide our service:</p>
       <ul>
@@ -4224,7 +4224,7 @@ const INFO_PAGES = {
   contact: {
     title: 'Contact Us',
     html: `
-      <p style="font-size:13px;color:rgba(242,236,226,0.55);margin-bottom:18px;line-height:1.6;">Have a question, suggestion, or found a broken link? We'd love to hear from you!</p>
+      <p style="font-size:13px;color:rgba(242,226,227,0.55);margin-bottom:18px;line-height:1.6;">Have a question, suggestion, or found a broken link? We'd love to hear from you!</p>
       <div id="contactFormWrap">
         <div class="contact-field">
           <label>Your Name</label>
@@ -4250,9 +4250,9 @@ const INFO_PAGES = {
           <label>Message</label>
           <textarea id="cf_message" rows="5" placeholder="Write your message here..."></textarea>
         </div>
-        <div id="cf_error" style="font-size:12px;color:#ef4444;margin-bottom:10px;display:none;"></div>
+        <div id="cf_error" style="font-size:12px;color:#ef4351;margin-bottom:10px;display:none;"></div>
         <button class="contact-submit" id="cf_submit" onclick="submitContactForm()">SEND MESSAGE</button>
-        <p style="font-size:11px;color:rgba(242,236,226,0.25);text-align:center;margin-top:12px;">
+        <p style="font-size:11px;color:rgba(242,226,227,0.25);text-align:center;margin-top:12px;">
           Or email us directly: <a href="mailto:vineflix1@gmail.com" style="color:var(--crimson);">vineflix1@gmail.com</a>
         </p>
       </div>
@@ -4336,10 +4336,10 @@ window.addEventListener('popstate', () => {
 <!-- ═══════════════════════════════════════════
      EPISODE WATCH PAGE
 ═══════════════════════════════════════════ -->
-<div id="epWatchPage" style="display:none;position:fixed;inset:0;z-index:6000;background:#0a0909;overflow-y:auto;-webkit-overflow-scrolling:touch">
+<div id="epWatchPage" style="display:none;position:fixed;inset:0;z-index:6000;background:#060606;overflow-y:auto;-webkit-overflow-scrolling:touch">
 
   <!-- Top Nav -->
-  <div id="epWatchNav" style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,0.07);background:#0e0d0c;position:sticky;top:0;z-index:10">
+  <div id="epWatchNav" style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,0.07);background:#080808;position:sticky;top:0;z-index:10">
     <button onclick="closeEpWatchPage()" style="display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,0.08);border:none;border-radius:20px;padding:8px 14px;color:#fff;font-size:13px;font-weight:700;cursor:pointer;font-family:'Manrope',sans-serif">
       <svg viewBox="0 0 24 24" style="width:14px;height:14px;fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round"><polyline points="15 18 9 12 15 6"/></svg>
       <span id="epWatchBackLabel">Back</span>
@@ -4363,15 +4363,15 @@ window.addEventListener('popstate', () => {
     </div>
     <!-- Spinner -->
     <div id="epWatchSpinner" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:4;pointer-events:none">
-      <div style="width:44px;height:44px;border-radius:50%;border:3px solid rgba(255,255,255,0.15);border-top-color:#e8262a;animation:epSpin 0.9s linear infinite"></div>
+      <div style="width:44px;height:44px;border-radius:50%;border:3px solid rgba(255,255,255,0.15);border-top-color:#e82636;animation:epSpin 0.9s linear infinite"></div>
     </div>
     <video id="epWatchVideo" playsinline style="width:100%;display:block;background:#000;min-height:210px;max-height:240px" onwaiting="document.getElementById('epWatchSpinner').style.display='flex'" onplaying="document.getElementById('epWatchSpinner').style.display='none'" oncanplay="document.getElementById('epWatchSpinner').style.display='none'"></video>
     <!-- Progress bar -->
     <div id="epWatchProgressWrap" style="height:3px;background:rgba(255,255,255,0.15);position:relative;cursor:pointer" onclick="epWatchSeek(event)">
-      <div id="epWatchProgressFill" style="height:100%;background:#e8262a;width:0%;transition:width 0.1s linear;pointer-events:none"></div>
+      <div id="epWatchProgressFill" style="height:100%;background:#e82636;width:0%;transition:width 0.1s linear;pointer-events:none"></div>
     </div>
     <!-- Controls -->
-    <div style="background:#111;padding:10px 14px;display:flex;align-items:center;gap:10px;position:relative">
+    <div style="background:#0a0a0a;padding:10px 14px;display:flex;align-items:center;gap:10px;position:relative">
       <button id="epWatchPlayBtn" onclick="epWatchTogglePlay()" style="background:none;border:none;cursor:pointer;padding:0;display:flex;align-items:center">
         <svg id="epWatchPlayIcon" viewBox="0 0 24 24" style="width:26px;height:26px;fill:#fff;stroke:none"><polygon points="5 3 19 12 5 21 5 3"/></svg>
       </button>
@@ -4383,7 +4383,7 @@ window.addEventListener('popstate', () => {
       </button>
       <!-- Volume -->
       <svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;flex-shrink:0"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-      <input type="range" min="0" max="1" step="0.05" value="1" oninput="epWatchSetVol(this.value)" style="flex:1;accent-color:#e8262a;height:3px">
+      <input type="range" min="0" max="1" step="0.05" value="1" oninput="epWatchSetVol(this.value)" style="flex:1;accent-color:#e82636;height:3px">
       <!-- Time -->
       <span id="epWatchTime" style="font-size:11px;color:rgba(255,255,255,0.6);white-space:nowrap;font-family:'Manrope',sans-serif">0:00 / 0:00</span>
       <!-- Settings button -->
@@ -4397,7 +4397,7 @@ window.addEventListener('popstate', () => {
     </div>
 
     <!-- Settings popup -->
-    <div id="epWatchSettings" style="display:none;position:absolute;right:10px;bottom:58px;z-index:20;background:#1e1c1c;border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:16px 18px;min-width:260px;box-shadow:0 8px 32px rgba(0,0,0,0.7)">
+    <div id="epWatchSettings" style="display:none;position:absolute;right:10px;bottom:58px;z-index:20;background:#111111;border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:16px 18px;min-width:260px;box-shadow:0 8px 32px rgba(0,0,0,0.7)">
       <!-- Speed -->
       <div style="font-size:10px;font-weight:800;letter-spacing:2px;color:rgba(255,255,255,0.4);margin-bottom:10px">SPEED</div>
       <div style="display:flex;gap:8px;margin-bottom:16px">
@@ -4411,13 +4411,13 @@ window.addEventListener('popstate', () => {
       <!-- Upload SRT -->
       <label style="display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:10px;padding:11px 14px;cursor:pointer">
         <span style="font-size:14px;color:#fff;font-weight:600">Upload .SRT File</span>
-        <svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:none;stroke:#e8262a;stroke-width:2;stroke-linecap:round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:none;stroke:#e82636;stroke-width:2;stroke-linecap:round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
         <input type="file" accept=".srt,.vtt" style="display:none" onchange="epWatchLoadSrt(this)">
       </label>
     </div>
 
     <!-- Server tabs -->
-    <div style="display:flex;justify-content:center;gap:8px;padding:10px 0;background:#0e0d0c">
+    <div style="display:flex;justify-content:center;gap:8px;padding:10px 0;background:#080808">
       <button id="epWatchSrv1Btn" onclick="epWatchSwitchSrv(1)" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:20px;padding:6px 18px;color:rgba(255,255,255,0.6);font-size:12px;font-weight:700;cursor:pointer;font-family:'Manrope',sans-serif;display:none">Server 1</button>
       <button id="epWatchSrv2Btn" onclick="epWatchSwitchSrv(2)" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:20px;padding:6px 18px;color:rgba(255,255,255,0.6);font-size:12px;font-weight:700;cursor:pointer;font-family:'Manrope',sans-serif;display:none">Server 2</button>
     </div>
@@ -4425,14 +4425,14 @@ window.addEventListener('popstate', () => {
 
   <!-- Episode info card -->
   <div style="margin:14px 14px 0;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:14px 16px">
-    <div id="epWatchSeasonLabel" style="display:inline-block;background:linear-gradient(135deg,#c41d21,#e8262a);color:#fff;font-size:11px;font-weight:800;letter-spacing:0.5px;padding:4px 12px;border-radius:20px;margin-bottom:10px">Season 1 • Episode 1</div>
+    <div id="epWatchSeasonLabel" style="display:inline-block;background:linear-gradient(135deg,#c41d2b,#e82636);color:#fff;font-size:11px;font-weight:800;letter-spacing:0.5px;padding:4px 12px;border-radius:20px;margin-bottom:10px">Season 1 • Episode 1</div>
     <div id="epWatchTitle" style="font-size:22px;font-weight:900;color:#fff;font-family:'Anton',sans-serif;letter-spacing:0.5px"></div>
   </div>
 
   <!-- Episode Downloads -->
   <div id="epWatchDlSection" style="margin:12px 14px 0;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:14px 16px;display:none">
     <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
-      <svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:none;stroke:#e8262a;stroke-width:2.2;stroke-linecap:round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      <svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:none;stroke:#e82636;stroke-width:2.2;stroke-linecap:round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
       <span style="font-size:13px;font-weight:900;letter-spacing:1px;color:#fff">EPISODE DOWNLOADS</span>
     </div>
     <div id="epWatchDlLinks"></div>
@@ -4449,7 +4449,7 @@ window.addEventListener('popstate', () => {
 
 <style>
 @keyframes epSpin{to{transform:rotate(360deg)}}
-.epSpeedBtn.active,.epSubSizeBtn.active{background:#e8262a!important;border-color:#e8262a!important;color:#fff!important}
+.epSpeedBtn.active,.epSubSizeBtn.active{background:#e82636!important;border-color:#e82636!important;color:#fff!important}
 #epWatchVideo::cue{font-size:var(--ep-sub-size,16px);background:transparent;text-shadow:0 0 4px #000,0 0 4px #000}
 </style>
 
@@ -4521,8 +4521,8 @@ function _loadEpWatch() {
 
   // Highlight active server
   [srv1Btn, srv2Btn].forEach(b => b.style.borderColor = 'rgba(255,255,255,0.15)');
-  if (_epWatch.srv2 && src === _epWatch.srv2) srv2Btn.style.borderColor = '#e8262a';
-  else if (_epWatch.srv1) srv1Btn.style.borderColor = '#e8262a';
+  if (_epWatch.srv2 && src === _epWatch.srv2) srv2Btn.style.borderColor = '#e82636';
+  else if (_epWatch.srv1) srv1Btn.style.borderColor = '#e82636';
 
   // Download links — same "Select Quality" cards + multi-server gateway
   // used on the movie/episode details pages.
@@ -4567,7 +4567,7 @@ function _loadEpWatch() {
   if (stills.length) {
     stillsSection.style.display = 'block';
     stillsGrid.innerHTML = stills.map(src =>
-      `<img src="${src}" style="width:100%;border-radius:10px;object-fit:cover;aspect-ratio:16/9;background:#1a1a1a" loading="lazy" onerror="this.style.display='none'">`
+      `<img src="${src}" style="width:100%;border-radius:10px;object-fit:cover;aspect-ratio:16/9;background:#101010" loading="lazy" onerror="this.style.display='none'">`
     ).join('');
   } else {
     stillsSection.style.display = 'none';
@@ -4636,7 +4636,7 @@ function epWatchSwitchSrv(n) {
   if (!src) return;
   vid.src = src; vid.load(); vid.currentTime = t; vid.play();
   ['epWatchSrv1Btn','epWatchSrv2Btn'].forEach((id,i) => {
-    document.getElementById(id).style.borderColor = (i+1 === n) ? '#e8262a' : 'rgba(255,255,255,0.15)';
+    document.getElementById(id).style.borderColor = (i+1 === n) ? '#e82636' : 'rgba(255,255,255,0.15)';
   });
 }
 
@@ -4691,10 +4691,10 @@ function epWatchLoadSrt(input) {
 <!-- ═══════════════════════════════════════════
      MOVIE WATCH PAGE
 ═══════════════════════════════════════════ -->
-<div id="movieWatchPage" style="display:none;position:fixed;inset:0;z-index:6001;background:#0a0909;overflow-y:auto;-webkit-overflow-scrolling:touch">
+<div id="movieWatchPage" style="display:none;position:fixed;inset:0;z-index:6001;background:#060606;overflow-y:auto;-webkit-overflow-scrolling:touch">
 
   <!-- Top Nav -->
-  <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,0.07);background:#0e0d0c;position:sticky;top:0;z-index:10">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,0.07);background:#080808;position:sticky;top:0;z-index:10">
     <button onclick="closeMovieWatchPage()" style="display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,0.08);border:none;border-radius:20px;padding:8px 14px;color:#fff;font-size:13px;font-weight:700;cursor:pointer;font-family:'Manrope',sans-serif">
       <svg viewBox="0 0 24 24" style="width:14px;height:14px;fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round"><polyline points="15 18 9 12 15 6"/></svg>
       <span id="mwBackLabel">Back</span>
@@ -4711,7 +4711,7 @@ function epWatchLoadSrt(input) {
     </div>
     <!-- Spinner -->
     <div id="mwSpinner" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:4;pointer-events:none">
-      <div style="width:44px;height:44px;border-radius:50%;border:3px solid rgba(255,255,255,0.15);border-top-color:#e8262a;animation:epSpin 0.9s linear infinite"></div>
+      <div style="width:44px;height:44px;border-radius:50%;border:3px solid rgba(255,255,255,0.15);border-top-color:#e82636;animation:epSpin 0.9s linear infinite"></div>
     </div>
     <video id="mwVideo" playsinline style="width:100%;display:block;background:#000;min-height:210px;max-height:240px"
       onwaiting="document.getElementById('mwSpinner').style.display='flex'"
@@ -4720,10 +4720,10 @@ function epWatchLoadSrt(input) {
     </video>
     <!-- Progress bar -->
     <div id="mwProgressWrap" style="height:3px;background:rgba(255,255,255,0.15);position:relative;cursor:pointer" onclick="mwSeek(event)">
-      <div id="mwProgressFill" style="height:100%;background:#e8262a;width:0%;transition:width 0.1s linear;pointer-events:none"></div>
+      <div id="mwProgressFill" style="height:100%;background:#e82636;width:0%;transition:width 0.1s linear;pointer-events:none"></div>
     </div>
     <!-- Controls -->
-    <div style="background:#111;padding:10px 14px;display:flex;align-items:center;gap:10px;position:relative">
+    <div style="background:#0a0a0a;padding:10px 14px;display:flex;align-items:center;gap:10px;position:relative">
       <button id="mwPlayBtn" onclick="mwTogglePlay()" style="background:none;border:none;cursor:pointer;padding:0;display:flex;align-items:center">
         <svg id="mwPlayIcon" viewBox="0 0 24 24" style="width:26px;height:26px;fill:#fff;stroke:none"><polygon points="5 3 19 12 5 21 5 3"/></svg>
       </button>
@@ -4734,7 +4734,7 @@ function epWatchLoadSrt(input) {
         <svg viewBox="0 0 24 24" style="width:15px;height:15px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-.49-4.5"/></svg>+10s
       </button>
       <svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;flex-shrink:0"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-      <input type="range" min="0" max="1" step="0.05" value="1" oninput="mwSetVol(this.value)" style="flex:1;accent-color:#e8262a;height:3px">
+      <input type="range" min="0" max="1" step="0.05" value="1" oninput="mwSetVol(this.value)" style="flex:1;accent-color:#e82636;height:3px">
       <span id="mwTime" style="font-size:11px;color:rgba(255,255,255,0.6);white-space:nowrap;font-family:'Manrope',sans-serif">0:00 / 0:00</span>
       <button onclick="mwToggleSettings(event)" style="background:none;border:none;cursor:pointer;padding:0;position:relative">
         <svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9"/></svg>
@@ -4745,29 +4745,29 @@ function epWatchLoadSrt(input) {
     </div>
 
     <!-- Settings popup -->
-    <div id="mwSettings" style="display:none;position:absolute;right:10px;bottom:58px;z-index:20;background:#1e1c1c;border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:16px 18px;min-width:260px;box-shadow:0 8px 32px rgba(0,0,0,0.7)">
+    <div id="mwSettings" style="display:none;position:absolute;right:10px;bottom:58px;z-index:20;background:#111111;border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:16px 18px;min-width:260px;box-shadow:0 8px 32px rgba(0,0,0,0.7)">
       <div style="font-size:10px;font-weight:800;letter-spacing:2px;color:rgba(255,255,255,0.4);margin-bottom:10px">SPEED</div>
       <div style="display:flex;gap:8px;margin-bottom:16px">
         <button onclick="mwSetSpeed(0.5,this)" class="mwSpeedBtn" style="flex:1;padding:7px 0;border-radius:8px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.06);color:#fff;font-size:13px;font-weight:700;cursor:pointer;font-family:'Manrope',sans-serif">0.5x</button>
-        <button onclick="mwSetSpeed(1,this)" class="mwSpeedBtn active" style="flex:1;padding:7px 0;border-radius:8px;border:1px solid #e8262a;background:#e8262a;color:#fff;font-size:13px;font-weight:700;cursor:pointer;font-family:'Manrope',sans-serif">1x</button>
+        <button onclick="mwSetSpeed(1,this)" class="mwSpeedBtn active" style="flex:1;padding:7px 0;border-radius:8px;border:1px solid #e82636;background:#e82636;color:#fff;font-size:13px;font-weight:700;cursor:pointer;font-family:'Manrope',sans-serif">1x</button>
         <button onclick="mwSetSpeed(1.25,this)" class="mwSpeedBtn" style="flex:1;padding:7px 0;border-radius:8px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.06);color:#fff;font-size:13px;font-weight:700;cursor:pointer;font-family:'Manrope',sans-serif">1.25x</button>
         <button onclick="mwSetSpeed(1.5,this)" class="mwSpeedBtn" style="flex:1;padding:7px 0;border-radius:8px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.06);color:#fff;font-size:13px;font-weight:700;cursor:pointer;font-family:'Manrope',sans-serif">1.5x</button>
       </div>
       <div style="font-size:10px;font-weight:800;letter-spacing:2px;color:rgba(255,255,255,0.4);margin-bottom:10px">SUBTITLE SIZE</div>
       <div style="display:flex;gap:8px;margin-bottom:16px">
         <button onclick="mwSetSubSize('Small',this)" class="mwSubBtn" style="flex:1;padding:7px 0;border-radius:8px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.06);color:#fff;font-size:13px;font-weight:700;cursor:pointer;font-family:'Manrope',sans-serif">Small</button>
-        <button onclick="mwSetSubSize('Normal',this)" class="mwSubBtn active" style="flex:1;padding:7px 0;border-radius:8px;border:1px solid #e8262a;background:#e8262a;color:#fff;font-size:13px;font-weight:700;cursor:pointer;font-family:'Manrope',sans-serif">Normal</button>
+        <button onclick="mwSetSubSize('Normal',this)" class="mwSubBtn active" style="flex:1;padding:7px 0;border-radius:8px;border:1px solid #e82636;background:#e82636;color:#fff;font-size:13px;font-weight:700;cursor:pointer;font-family:'Manrope',sans-serif">Normal</button>
         <button onclick="mwSetSubSize('Large',this)" class="mwSubBtn" style="flex:1;padding:7px 0;border-radius:8px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.06);color:#fff;font-size:13px;font-weight:700;cursor:pointer;font-family:'Manrope',sans-serif">Large</button>
       </div>
       <label style="display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:10px;padding:11px 14px;cursor:pointer">
         <span style="font-size:14px;color:#fff;font-weight:600">Upload .SRT File</span>
-        <svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:none;stroke:#e8262a;stroke-width:2;stroke-linecap:round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        <svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:none;stroke:#e82636;stroke-width:2;stroke-linecap:round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
         <input type="file" accept=".srt,.vtt" style="display:none" onchange="mwLoadSrt(this)">
       </label>
     </div>
 
     <!-- Server tabs -->
-    <div style="display:flex;justify-content:center;gap:8px;padding:10px 0;background:#0e0d0c">
+    <div style="display:flex;justify-content:center;gap:8px;padding:10px 0;background:#080808">
       <button id="mwSrv1Btn" onclick="mwSwitchSrv(1)" style="display:none;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:20px;padding:6px 18px;color:rgba(255,255,255,0.6);font-size:12px;font-weight:700;cursor:pointer;font-family:'Manrope',sans-serif">Server 1</button>
       <button id="mwSrv2Btn" onclick="mwSwitchSrv(2)" style="display:none;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:20px;padding:6px 18px;color:rgba(255,255,255,0.6);font-size:12px;font-weight:700;cursor:pointer;font-family:'Manrope',sans-serif">Server 2</button>
       <button id="mwSrv3Btn" onclick="mwSwitchSrv(3)" style="display:none;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:20px;padding:6px 18px;color:rgba(255,255,255,0.6);font-size:12px;font-weight:700;cursor:pointer;font-family:'Manrope',sans-serif">Server 3</button>
@@ -4776,7 +4776,7 @@ function epWatchLoadSrt(input) {
 
   <!-- Movie info card -->
   <div style="margin:14px 14px 0;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:14px 16px">
-    <div id="mwBadge" style="display:inline-block;background:linear-gradient(135deg,#c41d21,#e8262a);color:#fff;font-size:11px;font-weight:800;letter-spacing:0.5px;padding:4px 12px;border-radius:20px;margin-bottom:10px">MOVIE</div>
+    <div id="mwBadge" style="display:inline-block;background:linear-gradient(135deg,#c41d2b,#e82636);color:#fff;font-size:11px;font-weight:800;letter-spacing:0.5px;padding:4px 12px;border-radius:20px;margin-bottom:10px">MOVIE</div>
     <div id="mwTitle" style="font-size:22px;font-weight:900;color:#fff;font-family:'Anton',sans-serif;letter-spacing:0.5px"></div>
     <div id="mwMeta" style="font-size:12px;color:rgba(255,255,255,0.45);margin-top:6px"></div>
   </div>
@@ -4791,7 +4791,7 @@ function epWatchLoadSrt(input) {
 </div>
 
 <style>
-.mwSpeedBtn.active,.mwSubBtn.active{background:#e8262a!important;border-color:#e8262a!important;color:#fff!important}
+.mwSpeedBtn.active,.mwSubBtn.active{background:#e82636!important;border-color:#e82636!important;color:#fff!important}
 </style>
 
 <script>
@@ -4831,7 +4831,7 @@ function openMovieWatchPage(m) {
   // Highlight active
   [b1,b2,b3].forEach(b => b.style.borderColor = 'rgba(255,255,255,0.15)');
   const activeBtn = _mw.srv === 3 ? b3 : _mw.srv === 2 ? b2 : b1;
-  if (activeBtn.style.display !== 'none') activeBtn.style.borderColor = '#e8262a';
+  if (activeBtn.style.display !== 'none') activeBtn.style.borderColor = '#e82636';
 
   // Load video
   const vid = document.getElementById('mwVideo');
@@ -4847,7 +4847,7 @@ function openMovieWatchPage(m) {
   if (shots.length) {
     ssSection.style.display = 'block';
     ssGrid.innerHTML = shots.map(src =>
-      `<img src="${src}" style="width:100%;border-radius:10px;object-fit:cover;aspect-ratio:16/9;background:#1a1a1a" loading="lazy" onerror="this.style.display='none'">`
+      `<img src="${src}" style="width:100%;border-radius:10px;object-fit:cover;aspect-ratio:16/9;background:#101010" loading="lazy" onerror="this.style.display='none'">`
     ).join('');
   } else {
     ssSection.style.display = 'none';
@@ -4905,7 +4905,7 @@ function mwSwitchSrv(n) {
   vid.src = src; vid.load(); vid.currentTime = t; vid.play();
   _mw.srv = n;
   ['mwSrv1Btn','mwSrv2Btn','mwSrv3Btn'].forEach((id,i) => {
-    document.getElementById(id).style.borderColor = (i+1 === n) ? '#e8262a' : 'rgba(255,255,255,0.15)';
+    document.getElementById(id).style.borderColor = (i+1 === n) ? '#e82636' : 'rgba(255,255,255,0.15)';
   });
 }
 
@@ -4971,7 +4971,7 @@ function dpInlinePlay() {
   if (srvBtns) {
     srvBtns.innerHTML = servers.map((u, i) => `
       <button onclick="dpInlineSwitchSrv(${i},'${u.replace(/'/g,"\\'")}',this)"
-        style="background:${i===0?'#00b4d8':'rgba(255,255,255,0.15)'};border:none;border-radius:14px;padding:4px 12px;color:#fff;font-size:10px;font-weight:800;cursor:pointer;font-family:'Manrope',sans-serif;transition:0.2s">
+        style="background:${i===0?'#d80012':'rgba(255,255,255,0.15)'};border:none;border-radius:14px;padding:4px 12px;color:#fff;font-size:10px;font-weight:800;cursor:pointer;font-family:'Manrope',sans-serif;transition:0.2s">
         Srv ${i+1}
       </button>`).join('');
   }
@@ -5050,7 +5050,7 @@ function dpToggleLock(e) {
   const ctrl = document.getElementById('dpControls');
   if (_dpLocked) {
     // Locked — show only lock button, hide rest of controls
-    if (btn)  btn.style.background = '#00b4d8';
+    if (btn)  btn.style.background = '#d80012';
     if (ctrl) ctrl.style.opacity = '1';
     // Hide everything except lock button itself
     const topBar = ctrl?.querySelector('div[style*="justify-content:space-between"]');
@@ -5119,7 +5119,7 @@ function dpInlineSwitchSrv(idx, url, btn) {
   vid.currentTime = t; vid.play().catch(()=>{});
   const srvBtns = document.getElementById('dpInlineServerBtns');
   if (srvBtns) srvBtns.querySelectorAll('button').forEach((b,i) => {
-    b.style.background = (i===idx) ? '#00b4d8' : 'rgba(255,255,255,0.15)';
+    b.style.background = (i===idx) ? '#d80012' : 'rgba(255,255,255,0.15)';
   });
   dpResetControlsTimer();
 }
@@ -5200,7 +5200,7 @@ function dpToggleSub() {
   if (!tracks.length) { if(typeof toast==='function') toast('No subtitle tracks'); return; }
   const on = tracks.some(t=>t.mode==='showing');
   tracks.forEach(t => t.mode = on ? 'disabled' : 'showing');
-  if (btn) btn.style.background = on ? 'rgba(255,255,255,0.12)' : '#00b4d8';
+  if (btn) btn.style.background = on ? 'rgba(255,255,255,0.12)' : '#d80012';
 }
 
 function dpToggleQuality() {
@@ -5236,7 +5236,7 @@ function dpOpenSettings() {
     
   </script>
 <script src="/home-redesign.js?v=5"></script>
-<script src="/dl-flow.js?v=1"></script>
-<script src="/req-bot.js?v=7" defer></script>
+<script src="/dl-flow-red.js?v=1"></script>
+<script src="/req-bot-red.js?v=7" defer></script>
 </body>
 </html>
