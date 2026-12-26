@@ -6,6 +6,7 @@
 import { json, error, handleOptions } from './_lib/respond.js';
 import { getAllMovies, getRecentMovies, getCatalogCount } from './_lib/firebase.js';
 import { normalizeSeasons, genreList } from './_lib/normalize.js';
+import { getStudioKeys } from './_lib/studios.js';
 
 export const config = {
   runtime: 'edge',
@@ -128,7 +129,10 @@ export default async function handler(request) {
       const g = genre.toLowerCase().trim();
       const slug = (s) => (s || '').toLowerCase().replace(/[^a-z0-9+]+/g, '');
       const normG = slug(g);
+      // studio pages also match by TMDB ID, no manual tag needed
+      const studio = await getStudioKeys(g);
       list = list.filter((m) =>
+        (m.tmdbId && studio.has(`${isTVType(normType(m.type)) ? 'tv' : 'movie'}:${m.tmdbId}`)) ||
         genreList(m).some((item) => {
           const li = item.toLowerCase();
           const normLi = slug(item);
