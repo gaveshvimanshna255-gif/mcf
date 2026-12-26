@@ -127,7 +127,7 @@
 
 <link href="/css/auth-ui-red.css?v=1" rel="stylesheet">
 <script src="/auth-ui.js?v=1"></script>
-<link href="/css/home-redesign.css?v=8" rel="stylesheet">
+<link href="/css/home-redesign.css?v=13" rel="stylesheet">
 <link href="/css/dl-flow-red.css?v=1" rel="stylesheet">
 </head>
 <body>
@@ -227,6 +227,7 @@ setTimeout(hideBootLoader, 4000); // safety net — never trap the user on the l
     <a class="mdd-row" href="/movie" onclick="closeMenuDrawer()"><svg viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm2 2v2h2V7H6zm0 4v2h2v-2H6zm0 4v2h2v-2H6zm10-8v2h2V7h-2zm0 4v2h2v-2h-2zm0 4v2h2v-2h-2zM10 7v10h4V7h-4z"/></svg> Movies</a>
     <a class="mdd-row" href="/tv" onclick="closeMenuDrawer()"><svg viewBox="0 0 24 24"><path d="M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zm4-3 4 3 4-3 1 1.4-3 1.6H10L7 4.4 8 3zM5 8v8h14V8H5z"/></svg> TV Shows</a>
     <a class="mdd-row" href="/cast/" onclick="closeMenuDrawer()"><svg viewBox="0 0 24 24"><path d="M16 11c1.7 0 3-1.3 3-3s-1.3-3-3-3-3 1.3-3 3 1.3 3 3 3zm-8 0c1.7 0 3-1.3 3-3S9.7 5 8 5 5 6.3 5 8s1.3 3 3 3zm0 2c-2.3 0-7 1.2-7 3.5V19h14v-2.5C15 14.2 10.3 13 8 13zm8 0c-.3 0-.6 0-1 .1 1.2.9 2 2 2 3.4V19h6v-2.5c0-2.3-4.7-3.5-7-3.5z"/></svg> Actors</a>
+    <a class="mdd-row" href="/universe" onclick="closeMenuDrawer()"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 16.9 6.1 20l1.2-6.5L2.5 8.9 9.1 8z"/></svg> Universes <span style="background:#dc2626;color:#fff;font-size:10px;border-radius:6px;padding:2px 6px">NEW</span></a>
     <div class="mdd-group">
       <div class="mdd-row" onclick="this.parentElement.classList.toggle('open')"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-3.5 7.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm7 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM12 18c-2.3 0-4.2-1.4-5-3.4h10c-.8 2-2.7 3.4-5 3.4z"/></svg> Genres <span class="mdd-plus"></span></div>
       <div class="mdd-sub" id="menuGenres"></div>
@@ -776,7 +777,7 @@ if (IS_LISTING_PAGE) document.body.classList.add('is-listing');
 (function initFilterFromUrl(){
   try{
     const path = (window.location.pathname || '').replace(/\/+$/,'').toLowerCase();
-    const knownGenres = ['action','drama','scifi','sci-fi','thriller','comedy','romance','horror','crime','war','18+','action-adventure','adventure','animation','documentary','family','fantasy','history','music','mystery','western'];
+    const knownGenres = ['action','drama','scifi','sci-fi','thriller','comedy','romance','horror','crime','war','18+','action-adventure','adventure','animation','documentary','family','fantasy','history','music','mystery','western','marvel','dc','disney','pixar','harry-potter','vivamax','warner-bros','columbia','universal','paramount','a24','sony','hbo'];
     if (path === '/asian') { currentFilter = 'asian'; return; }
     if (path === '/indian') { currentFilter = 'indian'; return; }
     if (path === '/movies' || path === '/movie') { currentFilter = 'movie'; return; }
@@ -5235,7 +5236,7 @@ function dpOpenSettings() {
 
     
   </script>
-<script src="/home-redesign.js?v=5"></script>
+<script src="/home-redesign.js?v=10"></script>
 <script src="/dl-flow-red.js?v=1"></script>
 <script src="/req-bot-red.js?v=7" defer></script>
 </body>

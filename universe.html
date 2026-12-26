@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Universes - MovieMania LK</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0807;color:#fff;font-family:Roboto,system-ui,sans-serif}
+main{max-width:900px;margin:auto;padding:18px 14px 40px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+header a{color:#f87171;text-decoration:none;border:1px solid #4c1210;background:#1f0807;border-radius:99px;padding:9px 15px;font-size:13px}
+h1{font-size:22px}
+.intro{color:#a8a29e;font-size:13px;line-height:1.6;margin-bottom:14px}
+.grid{display:flex;flex-direction:column;gap:14px}
+@media(min-width:700px){.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+.u{display:block;position:relative;border-radius:18px;padding:20px 18px 16px;color:#fff;text-decoration:none;border:1px solid #ffffff14;background:linear-gradient(150deg,var(--c),#120c0c 70%)}
+.u h2{font-size:17px;padding-right:44px}
+.u p{color:#a8a29e;font-size:12px;margin:5px 0 14px}
+.go{position:absolute;right:16px;top:22px;width:30px;height:30px;border-radius:50%;background:#ffffff14;display:grid;place-items:center}
+.logo{display:inline-grid;place-items:center;min-width:56px;height:48px;border-radius:10px;background:#ffffff12;font-weight:900;font-size:18px;overflow:hidden}
+.logo img{height:48px;max-width:180px;object-fit:contain;background:#eee;padding:6px 10px}
+.foot{border-top:1px solid #ffffff14;margin-top:16px;padding-top:12px}
+.count{display:inline-block;background:#064e3b;color:#6ee7b7;border-radius:7px;padding:5px 9px;font-size:12px;font-weight:700}
+.bar{height:3px;border-radius:3px;background:#ffffff14;margin-top:12px}
+.bar b{display:block;height:100%;width:0;border-radius:3px;background:#ef4444}
+.top{position:absolute;top:0;right:18px;background:#dc2626;border-radius:0 0 7px 7px;padding:4px 8px;font-size:11px;font-weight:700}
+</style></head><body><main>
+<header><a href="/">← Home</a><h1>Studios &amp; Universes</h1></header>
+<p class="intro">Browse movies and series by studio and universe.</p>
+<div class="grid" id="grid"></div>
+</main><script>
+// [picture key, card name, word typed in the admin Genre field, subtitle, colour, adult]
+const LIST=[['marvel','Marvel Studios','Marvel','The Marvel Cinematic Universe','#3b0d10'],['dc','DC Entertainment','DC','DC Extended Universe & more','#0e1b36'],['warnerbros','Warner Bros.','Warner Bros','Blockbusters & epics','#3a2608'],['columbia','Columbia Pictures','Columbia','Spider-Verse & classics','#331017'],['universal','Universal Pictures','Universal','Jurassic, Fast & Furious','#0b2a24'],['paramount','Paramount Pictures','Paramount','Mission Impossible, Transformers','#0d2233'],['disney','Walt Disney Pictures','Disney','Magic, classics & live action','#161a40'],['pixar','Pixar','Pixar','Animated adventures','#0e2a33'],['a24','A24','A24','Modern masterpieces','#222222'],['sony','Sony Pictures','Sony','Venom, Spider-Man & more','#1b1b33'],['hbo','HBO','HBO','Premium TV series','#2a1030'],['vivamax','VivaMax','VivaMax','18+ titles','#3a0c22',1]];
+const grid=document.getElementById('grid');
+const cards=LIST.map(([key,name,genre,sub,color,adult])=>{
+  const slug=genre.toLowerCase().replace(/ /g,'-');
+  const a=document.createElement('a');a.className='u';a.href='/genre/'+slug;a.style.setProperty('--c',color);
+  a.innerHTML=`<span class="go">›</span><h2>${name}</h2><p>${sub}</p><span class="logo">${name.slice(0,2).toUpperCase()}</span><div class="foot"><span class="count">…</span><div class="bar"><b></b></div></div>`;
+  // your own logo file replaces the letters when it exists
+  const img=new Image();img.alt=name;img.onload=()=>{const l=a.querySelector('.logo');l.textContent='';l.appendChild(img)};img.src=`/universe-img/${key}.png`;
+  if(adult)a.onclick=e=>{if(!confirm('This section is for adults (18+). Continue?'))e.preventDefault()};
+  grid.appendChild(a);
+  return {a,slug,n:0};
+});
+Promise.all(cards.map(c=>fetch(`/api/movies?genre=${c.slug}&limit=1`,{headers:{'X-Frontend-Access':'true','X-Verified':'true'}})
+  .then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{c.n=d.total||0;c.a.querySelector('.count').textContent=c.n+' Available'})
+  .catch(()=>{c.n=-1;c.a.querySelector('.count').hidden=true}))).then(()=>{
+  const max=Math.max(1,...cards.map(c=>c.n));
+  [...cards].sort((x,y)=>y.n-x.n).forEach((c,i)=>{
+    c.a.querySelector('.bar b').style.width=Math.max(0,c.n)/max*100+'%';
+    if(i<3&&c.n>0)c.a.insertAdjacentHTML('afterbegin',`<span class="top">TOP ${i+1}</span>`);
+    grid.appendChild(c.a);
+  });
+});
+</script></body></html>
