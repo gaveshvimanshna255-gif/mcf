@@ -45,9 +45,57 @@ h1{font-size:22px}
 .top{right:10px;font-size:10px}
 @keyframes up{from{opacity:0;transform:translateY(24px)}}
 @media(prefers-reduced-motion:reduce){.u{animation:none;transition:none}}
-</style></head><body><main>
-<header><a href="/">← Home</a><h1>Studios &amp; Universes</h1></header>
+/* single column, cinematic cards */
+body{background:radial-gradient(ellipse 120% 340px at 50% 0,#4a0b10,#0b0807 80%) no-repeat #0b0807}
+main{max-width:560px}
+.head{text-align:center;margin:6px 0 18px}
+.head h2{font:italic 900 34px/1.1 Roboto,system-ui,sans-serif;text-shadow:0 0 24px #dc262688}
+.head h2 span{color:#ef4444}
+.head .intro{margin:8px 0 12px}
+.stat{display:inline-flex;gap:8px;align-items:center;border:1px solid #7f1d1d;background:#1f0807cc;border-radius:99px;padding:8px 16px;font-size:12px;color:#d6d2d1}
+.stat b{font-size:16px;color:#fff}
+.find{position:sticky;top:8px;z-index:5;box-shadow:0 8px 20px #000a}
+.grid,.grid{display:flex;flex-direction:column;gap:16px}
+.u{min-height:230px;padding:18px;border-radius:22px;justify-content:flex-end;border-color:#ffffff1f}
+.u::before{content:"";position:absolute;left:0;top:22px;bottom:22px;width:4px;border-radius:0 4px 4px 0;background:var(--g)}
+.u .bg::after{background:linear-gradient(#0b080722 0,#0b0807aa 45%,#0b0807f7)}
+.u h2{font-size:23px;font-weight:900;margin-top:12px;text-shadow:0 2px 10px #000}
+.u p{flex:none;font-size:13px;margin-top:4px}
+.logo{order:-1;margin-bottom:auto;background:#00000080;border:1px solid #ffffff26}
+.go{display:grid;top:auto;bottom:60px;right:16px;width:40px;height:40px;font-size:22px;background:#dc2626;box-shadow:0 6px 16px #dc262666}
+.u p,.u h2{padding-right:52px}
+.foot{display:flex;align-items:center;gap:12px;border:0;margin-top:14px;padding:0}
+.count{white-space:nowrap;font-size:12px;padding:5px 10px}
+.bar{flex:1;margin:0;height:4px}
+.top{left:auto;right:18px;font-size:11px;padding:5px 10px}
+/* animated backdrop + glass */
+.fx{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(160deg,#1a0508,#0b0807 45%,#12060f)}
+.fx i{position:absolute;width:75vmax;height:75vmax;border-radius:50%;opacity:.55;will-change:transform;animation:float 14s ease-in-out infinite alternate}
+.fx i:nth-child(1){background:radial-gradient(closest-side,#e50914,transparent);top:-30vmax;left:-30vmax}
+.fx i:nth-child(2){background:radial-gradient(closest-side,#7c1d6f,transparent);top:30%;right:-42vmax;animation-delay:-5s}
+.fx i:nth-child(3){background:radial-gradient(closest-side,#9f1239,transparent);bottom:-35vmax;left:-20vmax;animation-delay:-9s}
+@keyframes float{to{transform:translate(12vmax,9vmax) scale(1.2)}}
+body{background:#0b0807}
+header a,.stat,.find{background:#ffffff0f;border-color:#ffffff26;-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5)}
+.u{background:linear-gradient(150deg,#ffffff1c,#ffffff08);border:1px solid #ffffff2e;box-shadow:inset 0 1px #ffffff30,0 14px 30px #0007}
+.u .bg{opacity:0}.u .bg.on{opacity:.8}
+.u .bg::after{background:linear-gradient(#0000 25%,#0b080799)}
+/* glass panel holding the text */
+.info{position:relative;margin-top:14px;padding:14px;border-radius:16px;background:#14090a73;border:1px solid #ffffff24;-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6)}
+.info h2{margin-top:0}
+.info .foot{margin-top:12px}
+.info .go{top:14px;bottom:auto;right:14px}
+.logo{background:#ffffff1a;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+/* light sweep */
+.u::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(105deg,transparent,#ffffff1f,transparent);animation:sweep 6s ease-in-out infinite;pointer-events:none}
+@keyframes sweep{0%,60%{left:-60%}100%{left:140%}}
+@media(prefers-reduced-motion:reduce){.fx i,.u::after{animation:none}}
+</style></head><body><div class="fx" aria-hidden="true"><i></i><i></i><i></i></div>
+<main>
+<header><a href="/">← Home</a></header>
+<div class="head"><h2>STUDIOS <span>&amp;</span> UNIVERSES</h2>
 <p class="intro">Browse movies and series by studio and universe.</p>
+<span class="stat"><b id="num">0</b> studios</span></div>
 <input class="find" id="find" type="search" placeholder="Search studios..." aria-label="Search studios">
 <div class="grid" id="grid"></div>
 <p class="none" id="none">No studio found.</p>
@@ -66,6 +114,8 @@ const cards=LIST.map(([key,name,genre,sub,color,adult])=>{
   const img=new Image();img.alt=name;img.onload=()=>{const l=a.querySelector('.logo');l.textContent='';l.appendChild(img)};img.src=`/universe-img/${key}.png`;
   if(adult)a.onclick=e=>{if(!confirm('This section is for adults (18+). Continue?'))e.preventDefault()};
   a.insertAdjacentHTML('afterbegin','<div class="bg"></div>');
+  const info=document.createElement('div');info.className='info';
+  info.append(...a.querySelectorAll('.go,h2,p,.foot'));a.appendChild(info);
   a.style.animationDelay=grid.children.length*60+'ms';
   grid.appendChild(a);
   return {a,slug,n:0,text:(name+' '+genre+' '+sub).toLowerCase()};
@@ -83,6 +133,7 @@ Promise.all(cards.map(c=>fetch(`/api/movies?genre=${c.slug}&limit=1`,{headers:{'
     c.a.style.order=i;
   });
 });
+document.getElementById('num').textContent=cards.length;
 const find=document.getElementById('find');
 find.oninput=()=>{const q=find.value.trim().toLowerCase();let n=0;
   cards.forEach(c=>{c.a.hidden=!c.text.includes(q);if(!c.a.hidden)n++});
