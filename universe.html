@@ -23,10 +23,34 @@ h1{font-size:22px}
 .bar{height:3px;border-radius:3px;background:#ffffff14;margin-top:12px}
 .bar b{display:block;height:100%;width:0;border-radius:3px;background:#ef4444}
 .top{position:absolute;top:0;right:18px;background:#dc2626;border-radius:0 0 7px 7px;padding:4px 8px;font-size:11px;font-weight:700}
+/* compact two-column cards with backdrop, glow and entry animation */
+.find{width:100%;padding:13px 18px;margin-bottom:14px;border-radius:99px;border:1px solid #7f1d1d;background:#140c0c;color:#fff;font:400 15px Roboto,system-ui,sans-serif;outline:none}
+.find:focus{border-color:#ef4444}
+.none{display:none;color:#a8a29e;text-align:center;padding:30px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.u{display:flex;flex-direction:column;padding:14px 12px 12px;border-radius:16px;overflow:hidden;isolation:isolate;transition:transform .2s,box-shadow .2s;animation:up .45s ease backwards}
+.u[hidden]{display:none}
+.u .bg{position:absolute;inset:0;z-index:-1;background:center/cover;opacity:0;transition:opacity .5s}
+.u .bg.on{opacity:1}
+.u .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(#0b080788,#0b0807f2 80%)}
+.u:hover,.u:active,.u:focus-visible{transform:scale(1.03);border-color:var(--g);box-shadow:0 0 22px var(--g)}
+.u h2{font-size:14px;line-height:1.3;padding:0;margin-top:12px}
+.u p{font-size:11px;line-height:1.4;margin:4px 0 0;color:#c9c3c1;flex:1}
+.go{display:none}
+.logo{align-self:flex-start;min-width:44px;height:38px;font-size:15px}
+.logo img{height:38px;max-width:110px;padding:5px 8px}
+.foot{margin-top:12px;padding-top:10px}
+.count{font-size:11px;padding:4px 7px}
+.top{right:10px;font-size:10px}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+@media(prefers-reduced-motion:reduce){.u{animation:none;transition:none}}
 </style></head><body><main>
 <header><a href="/">← Home</a><h1>Studios &amp; Universes</h1></header>
 <p class="intro">Browse movies and series by studio and universe.</p>
+<input class="find" id="find" type="search" placeholder="Search studios..." aria-label="Search studios">
 <div class="grid" id="grid"></div>
+<p class="none" id="none">No studio found.</p>
 </main><script>
 // [picture key, card name, word typed in the admin Genre field, subtitle, colour, adult]
 const LIST=[['marvel','Marvel Studios','Marvel','The Marvel Cinematic Universe','#3b0d10'],['dc','DC Entertainment','DC','DC Extended Universe & more','#0e1b36'],['warnerbros','Warner Bros.','Warner Bros','Blockbusters & epics','#3a2608'],['columbia','Columbia Pictures','Columbia','Spider-Verse & classics','#331017'],['universal','Universal Pictures','Universal','Jurassic, Fast & Furious','#0b2a24'],['paramount','Paramount Pictures','Paramount','Mission Impossible, Transformers','#0d2233'],['disney','Walt Disney Pictures','Disney','Magic, classics & live action','#161a40'],['pixar','Pixar','Pixar','Animated adventures','#0e2a33'],['a24','A24','A24','Modern masterpieces','#222222'],['sony','Sony Pictures','Sony','Venom, Spider-Man & more','#1b1b33'],['hbo','HBO','HBO','Premium TV series','#2a1030'],['vivamax','VivaMax','VivaMax','18+ titles','#3a0c22',1]];
@@ -34,21 +58,33 @@ const grid=document.getElementById('grid');
 const cards=LIST.map(([key,name,genre,sub,color,adult])=>{
   const slug=genre.toLowerCase().replace(/ /g,'-');
   const a=document.createElement('a');a.className='u';a.href='/genre/'+slug;a.style.setProperty('--c',color);
+  // glow: the card colour, brightened
+  const rgb=[1,3,5].map(i=>parseInt(color.slice(i,i+2),16)), k=220/Math.max(...rgb);
+  a.style.setProperty('--g',`rgb(${rgb.map(v=>Math.round(v*k)).join(',')})`);
   a.innerHTML=`<span class="go">›</span><h2>${name}</h2><p>${sub}</p><span class="logo">${name.slice(0,2).toUpperCase()}</span><div class="foot"><span class="count">…</span><div class="bar"><b></b></div></div>`;
   // your own logo file replaces the letters when it exists
   const img=new Image();img.alt=name;img.onload=()=>{const l=a.querySelector('.logo');l.textContent='';l.appendChild(img)};img.src=`/universe-img/${key}.png`;
   if(adult)a.onclick=e=>{if(!confirm('This section is for adults (18+). Continue?'))e.preventDefault()};
+  a.insertAdjacentHTML('afterbegin','<div class="bg"></div>');
+  a.style.animationDelay=grid.children.length*60+'ms';
   grid.appendChild(a);
-  return {a,slug,n:0};
+  return {a,slug,n:0,text:(name+' '+genre+' '+sub).toLowerCase()};
 });
 Promise.all(cards.map(c=>fetch(`/api/movies?genre=${c.slug}&limit=1`,{headers:{'X-Frontend-Access':'true','X-Verified':'true'}})
-  .then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{c.n=d.total||0;c.a.querySelector('.count').textContent=c.n+' Available'})
+  .then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{c.n=d.total||0;c.a.querySelector('.count').textContent=c.n+' Available';
+    // newest title of this studio becomes the card picture (never for 18+)
+    const m=(d.movies||[])[0], pic=m&&(m.backdrop||m.poster);
+    if(pic&&c.slug!=='vivamax'){const i=new Image();i.onload=()=>{const bg=c.a.querySelector('.bg');bg.style.backgroundImage=`url("${i.src}")`;bg.classList.add('on')};i.src=pic}})
   .catch(()=>{c.n=-1;c.a.querySelector('.count').hidden=true}))).then(()=>{
   const max=Math.max(1,...cards.map(c=>c.n));
   [...cards].sort((x,y)=>y.n-x.n).forEach((c,i)=>{
     c.a.querySelector('.bar b').style.width=Math.max(0,c.n)/max*100+'%';
     if(i<3&&c.n>0)c.a.insertAdjacentHTML('afterbegin',`<span class="top">TOP ${i+1}</span>`);
-    grid.appendChild(c.a);
+    c.a.style.order=i;
   });
 });
+const find=document.getElementById('find');
+find.oninput=()=>{const q=find.value.trim().toLowerCase();let n=0;
+  cards.forEach(c=>{c.a.hidden=!c.text.includes(q);if(!c.a.hidden)n++});
+  document.getElementById('none').style.display=n?'none':'block'};
 </script></body></html>
