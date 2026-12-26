@@ -224,6 +224,8 @@
     { "source": "/account", "destination": "/account.html" },
     { "source": "/universe", "destination": "/universe.html" },
     { "source": "/universe/", "destination": "/universe.html" },
+    { "source": "/universe/:slug", "destination": "/universe.html" },
+    { "source": "/universe/:slug/", "destination": "/universe.html" },
     { "source": "/account/", "destination": "/account.html" },
     { "source": "/keywords/:slug", "destination": "/keywords.html" },
     { "source": "/keywords/:slug/", "destination": "/keywords.html" },
