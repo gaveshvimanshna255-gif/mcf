@@ -90,6 +90,24 @@ header a,.stat,.find{background:#ffffff0f;border-color:#ffffff26;-webkit-backdro
 .u::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(105deg,transparent,#ffffff1f,transparent);animation:sweep 6s ease-in-out infinite;pointer-events:none}
 @keyframes sweep{0%,60%{left:-60%}100%{left:140%}}
 @media(prefers-reduced-motion:reduce){.fx i,.u::after{animation:none}}
+/* one studio: header + two-column movie grid */
+.hero{position:relative;text-align:center;border-radius:22px;padding:30px 16px 20px;margin-bottom:18px;background:linear-gradient(150deg,var(--c),#ffffff08);border:1px solid #ffffff2e;box-shadow:inset 0 1px #ffffff30,0 14px 30px #0007;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.hero h2{font:italic 900 30px/1.15 Roboto,system-ui,sans-serif;text-shadow:0 0 22px var(--g)}
+.hero p{color:#d6d2d1;font-size:13px;margin:8px 0 14px}
+.movies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}
+@media(min-width:700px){.movies{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.m{color:#fff;text-decoration:none;animation:up .4s ease backwards}
+.m div{position:relative;aspect-ratio:2/3;border-radius:14px;overflow:hidden;background:#ffffff12;border:1px solid #ffffff24}
+.m img{width:100%;height:100%;object-fit:cover}
+.m b,.m i{position:absolute;top:7px;border-radius:7px;padding:3px 7px;font:800 10px Roboto,sans-serif}
+.m b{left:7px;background:#c92a2a}.m i{right:7px;background:#c99700;color:#111}
+.m span{display:block;font-size:13px;font-weight:700;margin-top:8px;line-height:1.35}
+.m small{color:#a8a29e;font-size:11px}
+.more{display:block;margin:22px auto 0;background:linear-gradient(135deg,#dc2626,#991b1b);color:#fff;border:0;border-radius:99px;padding:13px 28px;font:700 14px Roboto,sans-serif}
+.more[hidden]{display:none}
+/* plain black background */
+body{background:#000}
+.fx{display:none}
 </style></head><body><div class="fx" aria-hidden="true"><i></i><i></i><i></i></div>
 <main>
 <header><a href="/">← Home</a></header>
@@ -103,9 +121,55 @@ header a,.stat,.find{background:#ffffff0f;border-color:#ffffff26;-webkit-backdro
 // [picture key, card name, word typed in the admin Genre field, subtitle, colour, adult]
 const LIST=[['marvel','Marvel Studios','Marvel','The Marvel Cinematic Universe','#3b0d10'],['dc','DC Entertainment','DC','DC Extended Universe & more','#0e1b36'],['warnerbros','Warner Bros.','Warner Bros','Blockbusters & epics','#3a2608'],['columbia','Columbia Pictures','Columbia','Spider-Verse & classics','#331017'],['universal','Universal Pictures','Universal','Jurassic, Fast & Furious','#0b2a24'],['paramount','Paramount Pictures','Paramount','Mission Impossible, Transformers','#0d2233'],['disney','Walt Disney Pictures','Disney','Magic, classics & live action','#161a40'],['pixar','Pixar','Pixar','Animated adventures','#0e2a33'],['a24','A24','A24','Modern masterpieces','#222222'],['sony','Sony Pictures','Sony','Venom, Spider-Man & more','#1b1b33'],['hbo','HBO','HBO','Premium TV series','#2a1030'],['vivamax','VivaMax','VivaMax','18+ titles','#3a0c22',1]];
 const grid=document.getElementById('grid');
-const cards=LIST.map(([key,name,genre,sub,color,adult])=>{
+const part=(location.pathname.match(/^\/universe\/([^/]+)/)||[])[1];
+let want=part?decodeURIComponent(part).toLowerCase():'';
+if(want==='marval')want='marvel';
+const studio=LIST.find(x=>x[2].toLowerCase().replace(/ /g,'-')===want||x[0]===want);
+const HDR={headers:{'X-Frontend-Access':'true','X-Verified':'true'}};
+function showStudio([key,name,genre,sub,color,adult]){
+  if(adult&&!confirm('This section is for adults (18+). Continue?')){location.replace('/universe');return}
   const slug=genre.toLowerCase().replace(/ /g,'-');
-  const a=document.createElement('a');a.className='u';a.href='/genre/'+slug;a.style.setProperty('--c',color);
+  const rgb=[1,3,5].map(i=>parseInt(color.slice(i,i+2),16)),k=220/Math.max(...rgb);
+  document.title=name+' - MovieMania LK';
+  const back=document.querySelector('header a');back.href='/universe';back.textContent='← Studios';
+  const main=document.querySelector('main');
+  [...main.children].forEach(e=>{if(e.tagName!=='HEADER')e.remove()});
+  main.insertAdjacentHTML('beforeend',`<div class="hero"><h2></h2><p></p><span class="stat"><b id="num">…</b> Available</span></div><div class="movies" id="movies"></div><p class="none" id="none"></p><button class="more" id="more" hidden>Load more</button>`);
+  const hero=main.querySelector('.hero');
+  hero.style.setProperty('--c',color);
+  hero.style.setProperty('--g',`rgb(${rgb.map(v=>Math.round(v*k)).join(',')})`);
+  hero.querySelector('h2').textContent=name;hero.querySelector('p').textContent=sub;
+  const list=document.getElementById('movies'),more=document.getElementById('more'),none=document.getElementById('none');
+  const el=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;return e};
+  let offset=0;
+  async function load(){
+    more.disabled=true;
+    try{
+      const r=await fetch(`/api/movies?genre=${slug}&limit=24&offset=${offset}`,HDR);
+      if(!r.ok)throw 0;
+      const d=await r.json(),ms=d.movies||[];
+      ms.forEach((m,n)=>{
+        const tv=['tv','series','tv-series','tvshows','tvshow','show'].includes(String(m.type||'').toLowerCase());
+        const a=el('a','');a.className='m';a.style.animationDelay=n*40+'ms';
+        a.href=(tv?'/tv/':'/movie/')+encodeURIComponent(String(m.id).replace(/-sinhala-subtitles?-?$/i,''))+'-sinhala-subtitles';
+        const box=el('div',''),img=el('img','');img.src=m.poster||'';img.alt='';img.loading='lazy';box.append(img);
+        if(m.quality)box.append(el('b',m.quality));
+        if(parseFloat(m.rating))box.append(el('i','★ '+parseFloat(m.rating).toFixed(1)));
+        a.append(box,el('span',m.title||'Untitled'),el('small',[m.year,tv?'TV':'Movie'].filter(Boolean).join(' · ')));
+        list.append(a);
+      });
+      offset+=ms.length;
+      document.getElementById('num').textContent=d.total||0;
+      more.hidden=!ms.length||offset>=(d.total||0);
+      none.textContent=offset?'':'No movies here yet.';none.style.display=offset?'none':'block';
+    }catch(_){none.textContent="Couldn't load movies. Tap Load more to retry.";none.style.display='block';more.hidden=false}
+    more.disabled=false;
+  }
+  more.onclick=load;load();
+}
+const cards=studio?[]:LIST.map(([key,name,genre,sub,color,adult])=>{
+  const slug=genre.toLowerCase().replace(/ /g,'-');
+  const a=document.createElement('a');a.className='u';a.href='/universe/'+slug;a.style.setProperty('--c',color);
   // glow: the card colour, brightened
   const rgb=[1,3,5].map(i=>parseInt(color.slice(i,i+2),16)), k=220/Math.max(...rgb);
   a.style.setProperty('--g',`rgb(${rgb.map(v=>Math.round(v*k)).join(',')})`);
@@ -120,7 +184,8 @@ const cards=LIST.map(([key,name,genre,sub,color,adult])=>{
   grid.appendChild(a);
   return {a,slug,n:0,text:(name+' '+genre+' '+sub).toLowerCase()};
 });
-Promise.all(cards.map(c=>fetch(`/api/movies?genre=${c.slug}&limit=1`,{headers:{'X-Frontend-Access':'true','X-Verified':'true'}})
+if(studio)showStudio(studio);
+else Promise.all(cards.map(c=>fetch(`/api/movies?genre=${c.slug}&limit=1`,{headers:{'X-Frontend-Access':'true','X-Verified':'true'}})
   .then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{c.n=d.total||0;c.a.querySelector('.count').textContent=c.n+' Available';
     // newest title of this studio becomes the card picture (never for 18+)
     const m=(d.movies||[])[0], pic=m&&(m.backdrop||m.poster);
@@ -133,8 +198,8 @@ Promise.all(cards.map(c=>fetch(`/api/movies?genre=${c.slug}&limit=1`,{headers:{'
     c.a.style.order=i;
   });
 });
-document.getElementById('num').textContent=cards.length;
-const find=document.getElementById('find');
+if(!studio)document.getElementById('num').textContent=cards.length;
+const find=studio?{}:document.getElementById('find');
 find.oninput=()=>{const q=find.value.trim().toLowerCase();let n=0;
   cards.forEach(c=>{c.a.hidden=!c.text.includes(q);if(!c.a.hidden)n++});
   document.getElementById('none').style.display=n?'none':'block'};
