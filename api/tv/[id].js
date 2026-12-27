@@ -4,7 +4,7 @@
 // ============================================================================
 
 import { json, error, handleOptions } from '../_lib/respond.js';
-import { getMovie, getAllMovies } from '../_lib/firebase.js';
+import { getMovie, getAllMovies, prepareCatalog } from '../_lib/firebase.js';
 import { getStills, searchStillsByTitle, getCastPhotos } from '../_lib/tmdb.js';
 import {
   normalizeSeasons,
@@ -95,12 +95,7 @@ export default async function handler(request) {
     const cachePreset = gateActive ? 'none' : 'detail';
 
     const now = Date.now();
-    const allList = allData && typeof allData === 'object'
-      ? Object.entries(allData)
-          .map(([k, v]) => ({ id: k, ...v }))
-          .filter((m) => !m.scheduledAt || m.scheduledAt <= now)
-          .sort((a, b) => (b.addedAt || 0) - (a.addedAt || 0))
-      : [];
+    const allList = prepareCatalog(allData, 'addedAt');
 
     const collection = computeCollection(allList, item);
     const similar = computeSimilar(allList, item, 12);
