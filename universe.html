@@ -185,12 +185,15 @@ const cards=studio?[]:LIST.map(([key,name,genre,sub,color,adult])=>{
   return {a,slug,n:0,text:(name+' '+genre+' '+sub).toLowerCase()};
 });
 if(studio)showStudio(studio);
-else Promise.all(cards.map(c=>fetch(`/api/movies?genre=${c.slug}&limit=1`,{headers:{'X-Frontend-Access':'true','X-Verified':'true'}})
-  .then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{c.n=d.total||0;c.a.querySelector('.count').textContent=c.n+' Available';
-    // newest title of this studio becomes the card picture (never for 18+)
-    const m=(d.movies||[])[0], pic=m&&(m.backdrop||m.poster);
-    if(pic&&c.slug!=='vivamax'){const i=new Image();i.onload=()=>{const bg=c.a.querySelector('.bg');bg.style.backgroundImage=`url("${i.src}")`;bg.classList.add('on')};i.src=pic}})
-  .catch(()=>{c.n=-1;c.a.querySelector('.count').hidden=true}))).then(()=>{
+else fetch('/api/movies?studios=1',HDR)
+  .then(r=>{if(!r.ok)throw 0;return r.json()})
+  .then(d=>cards.forEach(c=>{
+    const info=d.studios[c.slug]||{total:0};
+    c.n=info.total;c.a.querySelector('.count').textContent=c.n+' Available';
+    if(info.backdrop){const i=new Image();i.onload=()=>{const bg=c.a.querySelector('.bg');bg.style.backgroundImage=`url("${i.src}")`;bg.classList.add('on')};i.src=info.backdrop}
+  }))
+  .catch(()=>cards.forEach(c=>{c.n=-1;c.a.querySelector('.count').hidden=true}))
+  .then(()=>{
   const max=Math.max(1,...cards.map(c=>c.n));
   [...cards].sort((x,y)=>y.n-x.n).forEach((c,i)=>{
     c.a.querySelector('.bar b').style.width=Math.max(0,c.n)/max*100+'%';

@@ -2777,6 +2777,13 @@ function toast(m){
 
 function bumpCount(id, f, downloadLog){
   if(!id) return;
+  // a reload in the same visit is not a new view (saves a server call)
+  if (!downloadLog && (f || 'views') === 'views') {
+    try {
+      if (sessionStorage.getItem('mmv:' + id)) return;
+      sessionStorage.setItem('mmv:' + id, '1');
+    } catch (_) {}
+  }
   fetch('/api/views', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'X-Frontend-Access': 'true', 'X-Verified': 'true' },

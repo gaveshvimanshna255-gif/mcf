@@ -8,6 +8,7 @@
     "deploy": "vercel --prod"
   },
   "dependencies": {
+    "@vercel/functions": "^3.13.0",
     "pg": "^8.23.1"
   },
   "devDependencies": {

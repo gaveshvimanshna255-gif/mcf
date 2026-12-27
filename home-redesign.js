@@ -41,7 +41,8 @@ const rdAccount = renderAccountSlot;
 renderAccountSlot = function(){
   rdAccount();
   const slot = document.getElementById('accountSlot');
-  if (slot && !currentUser) slot.innerHTML = '<button class="rd-login" onclick="openAuthModal()">Login</button>';
+  if (slot && !currentUser) slot.innerHTML = '<button class="mm-tab" onclick="openAuthModal()"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Login</button>';
+  else if (slot) slot.insertAdjacentHTML('beforeend', '<span class="mm-me">Profile</span>');
 };
 (function(){
   const t = document.querySelector('.logo-title'); if (t) t.innerHTML = 'MOVIE<span>MANIA .lk</span>';
@@ -146,4 +147,26 @@ openDetail = function(el){
     document.getElementById('rdHi').textContent = tab === 'login' ? 'Welcome Back' : 'Create Account';
     document.getElementById('rdSub').textContent = tab === 'login' ? 'Sign in to continue your movie experience.' : 'Join MovieManiaLK in a few seconds.';
   };
+})();
+
+// Search, menu and login live in a bottom bar; "Studios" takes their old place on top.
+(function(){
+  const icons = document.querySelector('#mainTopnav .nav-icons');
+  const search = document.querySelector('#mainTopnav .nav-icon-btn.search');
+  const menu = document.querySelector('#mainTopnav .nav-icon-btn.menu');
+  const account = document.getElementById('accountSlot');
+  if (!icons || !search || !menu || !account) return;
+  const bar = document.createElement('nav');
+  bar.className = 'mm-bar'; bar.setAttribute('aria-label', 'Quick menu');
+  bar.innerHTML = '<a class="mm-tab" href="/"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/></svg>Home</a>';
+  [[search, 'Search']].forEach(([btn, label]) => {
+    btn.className = 'mm-tab ' + label.toLowerCase();
+    btn.append(label);
+    bar.append(btn);
+  });
+  bar.insertAdjacentHTML('beforeend', '<a class="mm-tab studios" href="/universe"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M3 8l2-4 14 0 2 4M9 4l2 4M14 4l2 4"/></svg>Studios</a>');
+  bar.append(account);
+  document.body.append(bar);
+  icons.insertAdjacentHTML('beforeend', '<a class="mm-studio" href="/universe">Studios</a>');
+  icons.append(menu); // menu stays on top, right of Studios
 })();
