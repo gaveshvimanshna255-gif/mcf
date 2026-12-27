@@ -8,6 +8,7 @@
 
 import { dbJsonUrl } from './db.js';
 import { getServerAuthToken } from './serverAuth.js';
+import { catalogChanged } from './refresh.js';
 
 function adminPath(path) {
   const clean = String(path || '').replace(/^\/+|\/+$/g, '');
@@ -98,7 +99,10 @@ async function contentRequest(path, method = 'GET', body) {
     body: body === undefined ? undefined : JSON.stringify(body),
   });
   if (!res.ok) throw new Error(`RTDB ${method} failed (${res.status})`);
-  return method === 'DELETE' ? null : res.json().catch(() => null);
+  const data = method === 'DELETE' ? null : await res.json().catch(() => null);
+  // public content changed: show it right away
+  if (method !== 'GET' && /^movies(\/|$)/.test(clean)) await catalogChanged(contentDb);
+  return data;
 }
 
 export const contentDb = {

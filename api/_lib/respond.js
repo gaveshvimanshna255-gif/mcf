@@ -12,9 +12,13 @@ export const CORS_HEADERS = {
 export const CACHE_PRESETS = {
   // Long CDN lifetimes: Fluid CPU is billed per invocation, so serving cached
   // bytes without running the function is the cheapest possible request.
-  detail: 'public, s-maxage=3600, stale-while-revalidate=86400',
+  detail: 'public, s-maxage=7200, stale-while-revalidate=86400',
+  // comments / requests: fresh enough, but a burst of visitors shares one run
+  feed: 'public, s-maxage=30, stale-while-revalidate=60',
+  // TMDB metadata and studio counts hardly ever change
+  long: 'public, s-maxage=21600, stale-while-revalidate=86400',
   short: 'public, s-maxage=60, stale-while-revalidate=120',
-  list: 'public, s-maxage=600, stale-while-revalidate=86400',
+  list: 'public, s-maxage=900, stale-while-revalidate=86400',
   none: 'no-store, no-cache, must-revalidate, proxy-revalidate',
 };
 
@@ -29,6 +33,8 @@ export function json(data, status = 200, extraHeaders = {}, cachePreset = null) 
   };
   if (cachePreset && CACHE_PRESETS[cachePreset]) {
     headers['Cache-Control'] = CACHE_PRESETS[cachePreset];
+    // tagged responses are deleted from the CDN as soon as an admin saves
+    if (!['none', 'feed'].includes(cachePreset)) headers['Vercel-Cache-Tag'] = 'catalog';
   }
   return new Response(JSON.stringify(data), {
     status,

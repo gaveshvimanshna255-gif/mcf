@@ -1,7 +1,7 @@
 // Auto studio matching: asks TMDB which titles each studio made, so catalog
 // posts with a TMDB ID show up on /universe/<studio> without a manual genre tag.
 const TMDB_API = 'https://api.themoviedb.org/3';
-const MAX_PAGES = 10; // 20 titles a page, most popular first
+const MAX_PAGES = 5; // 20 titles a page, most popular first
 const GOOD_TTL = 24 * 60 * 60 * 1000;
 const RETRY_TTL = 5 * 60 * 1000;
 
@@ -33,6 +33,8 @@ async function discover(kind, query, token) {
   const keys = [first, ...rest].flatMap((p) => (p.results || []).map((r) => `${kind}:${r.id}`));
   return { keys, ok };
 }
+
+export const STUDIO_SLUGS = Object.keys(STUDIOS);
 
 /** Set of "movie:<id>" / "tv:<id>" for a studio slug. Empty for unknown studios. */
 export async function getStudioKeys(slug) {

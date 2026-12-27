@@ -30,6 +30,24 @@ function setCache(key, data) {
   memoryCache.set(key, { data, timestamp: Date.now() });
 }
 
+// The admin API bumps settings/catalogVersion on every change. Reading that one
+// number is tiny; the big movie list is downloaded again only when it moved.
+let seenVersion;
+async function syncVersion() {
+  try {
+    const res = await fetch(dbJsonUrl('settings/catalogVersion'));
+    if (!res.ok) return;
+    const version = await res.json();
+    if (version !== seenVersion) {
+      memoryCache.clear();
+      inFlight.clear();
+      seenVersion = version;
+    }
+  } catch (_) {
+    // keep serving the cached list; it still expires after CACHE_TTL
+  }
+}
+
 function buildUrl(path, queryParams = {}) {
   return dbJsonUrl(path, queryParams);
 }
@@ -51,6 +69,7 @@ export async function getMovie(id) {
  * Fetch all movies/shows dictionary from Firebase.
  */
 export async function getAllMovies() {
+  await syncVersion();
   const cacheKey = 'allMovies';
   const cached = getCache(cacheKey);
   if (cached) return cached;
@@ -84,6 +103,7 @@ export async function getAllMovies() {
  */
 export async function getRecentMovies(limit = 60) {
   if (recentQueryDisabled) return null;
+  await syncVersion();
   const n = Math.max(1, Math.min(200, parseInt(limit, 10) || 60));
   const cacheKey = 'recent:' + n;
   const cached = getCache(cacheKey);
@@ -121,6 +141,7 @@ export async function getRecentMovies(limit = 60) {
  * Number of catalog records without downloading any of their fields.
  */
 export async function getCatalogCount() {
+  await syncVersion();
   const cacheKey = 'catalogCount';
   const cached = getCache(cacheKey);
   if (cached !== null && cached !== undefined) return cached;
@@ -349,3 +370,24 @@ export async function saveUserProfile(uid, profile) {
   return res.json();
 }
 
+
+// Parsed + sorted catalog, built once per download instead of on every request.
+const prepared = new WeakMap();
+
+/** Live catalog as an array, newest "added or updated" first. Do not mutate the array. */
+export function prepareCatalog(data, key = 'heroAt') {
+  if (!data || typeof data !== 'object') return [];
+  let byKey = prepared.get(data);
+  if (!byKey) prepared.set(data, (byKey = {}));
+  const hit = byKey[key];
+  // rebuilt once a minute so scheduled titles still appear on time
+  if (hit && Date.now() - hit.at < 60000) return hit.list;
+  const now = Date.now();
+  const time = (m) => (key === 'heroAt' ? m.heroAt || m.addedAt : m.addedAt) || 0;
+  const list = Object.entries(data)
+    .map(([id, val]) => ({ id, ...(val || {}) }))
+    .filter((m) => !m.scheduledAt || m.scheduledAt <= now)
+    .sort((a, b) => time(b) - time(a));
+  byKey[key] = { at: now, list };
+  return list;
+}
