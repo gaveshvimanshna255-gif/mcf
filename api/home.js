@@ -12,7 +12,7 @@
 // CPU time stays negligible.
 // ============================================================================
 
-import { dbJsonUrl } from './_lib/db.js';
+import { getAllMovies } from './_lib/firebase.js';
 
 export const config = { runtime: 'edge' };
 
@@ -57,15 +57,6 @@ function cap(s, max) {
 function detailHref(m) {
   return SITE + '/' + (isTV(m) ? 'tv/' : 'movie/') +
     encodeURIComponent(m.id) + '-sinhala-subtitles';
-}
-
-async function fetchCatalog() {
-  const res = await fetch(dbJsonUrl('movies'), {
-    headers: { Accept: 'application/json' },
-  });
-  if (!res.ok) throw new Error('catalog ' + res.status);
-  const data = await res.json();
-  return data && typeof data === 'object' ? data : {};
 }
 
 function renderHome(catalog) {
@@ -227,6 +218,7 @@ function html(body, status, cache, robots) {
       'Cache-Control': cache || 'public, s-maxage=21600, stale-while-revalidate=86400',
       'X-Robots-Tag': robots || 'index, follow, max-image-preview:large',
       'Vary': 'User-Agent',
+      'Vercel-Cache-Tag': 'catalog',
     },
   });
 }
@@ -255,7 +247,7 @@ export default async function handler(request) {
   }
 
   try {
-    const catalog = await fetchCatalog();
+    const catalog = (await getAllMovies()) || {};
     return html(renderHome(catalog), 200);
   } catch (_) {
     // Never 5xx the homepage: return a minimal indexable page while the DB

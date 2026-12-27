@@ -46,7 +46,7 @@ export default async function handler(request) {
         },
       });
       const data = await res.json();
-      return json(data, res.status, {}, 'list');
+      return json(data, res.status, {}, 'long');
     } catch (err) {
       return error(err.message || 'TMDB proxy request failed', 500);
     }
@@ -56,7 +56,7 @@ export default async function handler(request) {
   if (query) {
     try {
       const results = await searchMulti(query);
-      return json({ results }, 200, {}, 'list');
+      return json({ results }, 200, {}, 'long');
     } catch (err) {
       return error(err.message || 'TMDB search failed', 500);
     }

@@ -32,7 +32,7 @@ export default async function handler(request) {
       tgBotUsername: tgUsername || '',
       whatsappConfigured: !!wpNumber,
       telegramConfigured: !!tgUsername,
-    });
+    }, 200, {}, 'list');
   } catch (err) {
     return error(err.message || 'Failed to load settings', 500);
   }

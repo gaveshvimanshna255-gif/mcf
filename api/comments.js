@@ -29,7 +29,7 @@ export default async function handler(request) {
     }
     try {
       const comments = await getComments(movieId);
-      return json(comments, 200, {}, 'none');
+      return json(comments, 200, {}, 'feed');
     } catch (err) {
       return error(err.message, 500);
     }

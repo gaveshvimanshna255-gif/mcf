@@ -4,9 +4,9 @@
 // ============================================================================
 
 import { json, error, handleOptions } from './_lib/respond.js';
-import { getAllMovies, getRecentMovies, getCatalogCount } from './_lib/firebase.js';
+import { getAllMovies, getRecentMovies, getCatalogCount, prepareCatalog } from './_lib/firebase.js';
 import { normalizeSeasons, genreList } from './_lib/normalize.js';
-import { getStudioKeys } from './_lib/studios.js';
+import { getStudioKeys, STUDIO_SLUGS } from './_lib/studios.js';
 
 export const config = {
   runtime: 'edge',
@@ -23,6 +23,41 @@ function lastEpOf(m) {
     }
   }
   return undefined;
+}
+
+const TV_TYPES = new Set(['tv', 'series', 'tv-series', 'tvseries', 'tvshows', 'tv_shows', 'tv-shows', 'tv show', 'tvshow', 'show', 'tv shows']);
+const slugify = (s) => (s || '').toLowerCase().replace(/[^a-z0-9+]+/g, '');
+
+function genreMatcher(g, studio) {
+  const normG = slugify(g);
+  return (m) => {
+    const kind = TV_TYPES.has(String(m.type || '').trim().toLowerCase()) ? 'tv' : 'movie';
+    if (m.tmdbId && studio.has(`${kind}:${m.tmdbId}`)) return true;
+    return genreList(m).some((item) => {
+      const li = item.toLowerCase();
+      const normLi = slugify(item);
+      // exact match (back-compat)
+      if (li === g) return true;
+      // alias: scifi matches "sci-fi", "science fiction", "sci-fi & fantasy"
+      if (normG === 'scifi' && (normLi.includes('sci') && normLi.includes('fi'))) return true;
+      if (normG === '18+' || normG === '18') return li === '18+';
+      // slug match (handles "action & adventure" slug forms) + partial contains
+      if (normLi === normG) return true;
+      return normLi.includes(normG) || normG.includes(normLi);
+    });
+  };
+}
+
+async function studioSummary() {
+  const list = prepareCatalog(await getAllMovies());
+  const out = {};
+  // one studio at a time, to stay under TMDB's rate limit
+  for (const slug of [...STUDIO_SLUGS, 'vivamax']) {
+    const found = list.filter(genreMatcher(slug, await getStudioKeys(slug)));
+    const newest = slug === 'vivamax' ? null : found[0];
+    out[slug] = { total: found.length, backdrop: (newest && (newest.backdrop || newest.poster)) || '' };
+  }
+  return out;
 }
 
 export default async function handler(request) {
@@ -48,6 +83,11 @@ export default async function handler(request) {
     const q = (url.searchParams.get('q') || url.searchParams.get('search') || '').trim().toLowerCase();
     const limit = parseInt(url.searchParams.get('limit') || '0', 10);
     const offset = parseInt(url.searchParams.get('offset') || '0', 10);
+
+    // Universes page: every studio count in one request instead of one each
+    if (url.searchParams.get('studios') === '1') {
+      return json({ studios: await studioSummary() }, 200, {}, 'long');
+    }
 
     const year = url.searchParams.get('year');
     const sort = url.searchParams.get('sort');
@@ -81,12 +121,7 @@ export default async function handler(request) {
         return json({ movies: [], total: 0 }, 200, {}, 'list');
       }
 
-      list = Object.entries(allData)
-        .map(([id, val]) => ({ id, ...(val || {}) }))
-        .filter((m) => !m.scheduledAt || m.scheduledAt <= now)
-        // Newest first by "last added OR updated" (heroAt, set by the admin panel on every Add/Update).
-        // Titles saved before heroAt existed fall back to addedAt, so their order is unchanged.
-        .sort((a, b) => (b.heroAt || b.addedAt || 0) - (a.heroAt || a.addedAt || 0));
+      list = prepareCatalog(allData);
     }
 
     if (year) list = list.filter((m) => String(m.year) === year);
@@ -127,26 +162,9 @@ export default async function handler(request) {
 
     if (genre) {
       const g = genre.toLowerCase().trim();
-      const slug = (s) => (s || '').toLowerCase().replace(/[^a-z0-9+]+/g, '');
-      const normG = slug(g);
       // studio pages also match by TMDB ID, no manual tag needed
-      const studio = await getStudioKeys(g);
-      list = list.filter((m) =>
-        (m.tmdbId && studio.has(`${isTVType(normType(m.type)) ? 'tv' : 'movie'}:${m.tmdbId}`)) ||
-        genreList(m).some((item) => {
-          const li = item.toLowerCase();
-          const normLi = slug(item);
-          // exact match (back-compat)
-          if (li === g) return true;
-          // alias: scifi matches "sci-fi", "science fiction", "sci-fi & fantasy"
-          if (normG === 'scifi' && (normLi.includes('sci') && normLi.includes('fi'))) return true;
-          if (normG === '18+' || normG === '18') return li === '18+';
-          // slug match (handles "action & adventure" slug forms) + partial contains
-          if (normLi === normG) return true;
-          if (normLi.includes(normG) || normG.includes(normLi)) return true;
-          return false;
-        })
-      );
+      const matches = genreMatcher(g, await getStudioKeys(g));
+      list = list.filter(matches);
     }
 
     // region=india → Indian titles only (admin Country / Language fields)
@@ -196,7 +214,8 @@ export default async function handler(request) {
       };
     });
 
-    return json({ movies: optimizedList, total }, 200, {}, 'list');
+    const isStudio = genre && STUDIO_SLUGS.includes(genre.toLowerCase().trim());
+    return json({ movies: optimizedList, total }, 200, {}, isStudio ? 'long' : 'list');
   } catch (err) {
     console.error('Edge Function /api/movies failed:', err);
     return error(err.message || 'Internal Server Error', 500);

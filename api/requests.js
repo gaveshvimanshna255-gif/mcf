@@ -25,7 +25,7 @@ export default async function handler(request) {
       const requests = (await getRequests(60))
         .filter((r) => r.mediaType !== 'feature')
         .slice(0, 30);
-      return json(requests, 200, {}, 'none');
+      return json(requests, 200, {}, 'feed');
     } catch (err) {
       return error(err.message, 500);
     }
