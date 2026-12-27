@@ -116,3 +116,44 @@ body{background:var(--rd-bg)!important}
 .rd-selects select{background:#141010;border-color:#2a1c1b!important}
 .rd-tag,.rd-tag.new,.rd-tag.bluray,.rd-tag.web-rip{background:#c92a2a!important;color:#fff!important;border-radius:6px;border:1px solid #ffffff55}
 .rd-rate{background:#c99700!important;color:#111!important;border-radius:6px}
+
+/* bottom bar + Studios button */
+.mm-studio{display:inline-flex;align-items:center;height:38px;padding:0 18px;border-radius:99px;background:linear-gradient(135deg,#dc2626,#991b1b);color:#fff;text-decoration:none;font:700 13px Roboto,system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase;border:1px solid #ffffff26}
+.mm-bar{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:440px;margin:auto;z-index:790;display:flex;padding:7px 6px;border-radius:24px;background:#140a0acc;border:1px solid #7f1d1d80;box-shadow:0 10px 30px #000a;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.mm-bar>*{flex:1;min-width:0;display:flex;justify-content:center;align-items:center}
+.mm-bar .mm-tab{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:auto!important;height:46px!important;margin:0;padding:0;background:none!important;border:0!important;box-shadow:none!important;color:#d6d2d1;text-decoration:none;font:600 11px Roboto,system-ui,sans-serif;cursor:pointer}
+.mm-bar .mm-tab svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mm-bar .mm-tab:active,.mm-bar a.mm-tab{color:#f87171}
+.mm-bar #accountSlot{flex-direction:column;gap:2px}
+.mm-bar .account-pill-av-wrap,.mm-bar .account-pill-av{width:28px;height:28px}
+.mm-me{font:600 11px Roboto,system-ui,sans-serif;color:#d6d2d1}
+body{padding-bottom:84px}
+
+/* rounder corners */
+.mm-bar{border-radius:999px;left:18px;right:18px;padding:7px 10px}
+.mm-bar .mm-tab{border-radius:999px!important}
+.mm-bar a.mm-tab{background:#dc262626!important}
+.rd-card .rd-p,.rd-p,.movie-card,.mcp{border-radius:22px!important}
+.rd-tag,.rd-rate{border-radius:999px!important;padding-left:9px;padding-right:9px}
+.rd-hero img,.rd-wide{border-radius:24px!important}
+#mainTopnav .logo-mark{border-radius:16px!important}
+.rd-selects select,.rd-hero button{border-radius:999px!important}
+#mainTopnav .nav-icon-btn.menu{width:38px!important;height:38px!important;border-radius:999px!important}
+/* only Home is highlighted in the bar */
+.mm-bar a.mm-tab.studios{background:none!important;color:#d6d2d1}
+
+/* ── Menu: side drawer ── */
+.menu-backdrop{top:0!important;z-index:800;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.menu-drawer.menu-dd{top:0;bottom:0;left:auto;right:0;width:80%;max-width:340px;height:100%;max-height:100vh;max-height:100dvh;padding:0 12px 32px;background:#0a0a0a;border-left:1px solid rgba(255,255,255,.08);border-radius:24px 0 0 24px;box-shadow:-16px 0 48px rgba(0,0,0,.6);opacity:1;transform:translateX(105%);visibility:hidden;transition:transform .3s cubic-bezier(.4,0,.2,1),visibility .3s}
+.menu-drawer.menu-dd.open{transform:none;visibility:visible}
+.mm-side-head{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;padding:18px 6px 14px;margin-bottom:8px;background:#0a0a0a;border-bottom:1px solid rgba(255,255,255,.08);font-family:'Manrope','Nunito',sans-serif;font-size:17px;font-weight:800;color:#fff}
+.mm-side-head b{color:#ef3340}
+.mm-side-head button{width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.08);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.menu-dd .mdd-row{gap:14px;min-height:50px;padding:0 14px;margin-bottom:2px;border:0;border-radius:14px;font-size:15.5px;font-weight:600}
+.menu-dd .mdd-row>svg{width:21px;height:21px;flex:0 0 21px;fill:#9a9a9a}
+.menu-dd>a.mdd-row[href="/"]{background:rgba(220,38,38,.16);color:#ff5a5f}
+.menu-dd>a.mdd-row[href="/"]>svg{fill:#ff5a5f}
+.menu-dd .mdd-row:active{background:rgba(255,255,255,.07)}
+.menu-dd .mdd-plus{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.08);font-size:18px}
+.menu-dd .mdd-sub{padding:2px 6px 10px 49px;border:0;background:none}
+.menu-dd .mdd-sub a{padding:8px 0;font-size:14px;color:#bbb}
