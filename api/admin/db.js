@@ -7,6 +7,8 @@
 import { json, error, handleOptions } from '../_lib/respond.js';
 import { guard } from '../_lib/adminSession.js';
 import { resolveDbUrl, resolveApiKey } from '../_lib/db.js';
+import { contentDb } from '../_lib/rtdb.js';
+import { catalogChanged } from '../_lib/refresh.js';
 
 const FIREBASE_DB_URL = resolveDbUrl();
 const FIREBASE_API_KEY = resolveApiKey();
@@ -158,6 +160,11 @@ export default async function handler(request) {
 
     const res = await fetch(targetUrl.toString(), fetchOptions);
     const data = await res.json().catch(() => null);
+
+    // movie or site setting saved: drop cached pages so visitors see it now
+    if (res.ok && method !== 'GET' && method !== 'HEAD' && ['movies', 'settings'].includes(root)) {
+      await catalogChanged(contentDb);
+    }
 
     return json(data, res.status, { 'Cache-Control': 'no-store' });
   } catch (err) {
