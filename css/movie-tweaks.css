@@ -1,0 +1,54 @@
+/* "Description by": small and centred */
+.dp-wrap .dp-hero-info .dp-credit-row.cv-credit{justify-content:center;width:100%;margin:2px 0 14px}
+.dp-wrap .dp-hero-info .dp-credit-row.cv-credit .dp-credit-pill{gap:10px;padding:6px 18px 6px 6px}
+.dp-wrap .cv-credit .dp-credit-icon{width:32px;height:32px}
+.dp-wrap .cv-credit .dp-credit-icon svg{width:15px;height:15px}
+.dp-wrap .cv-credit .dp-credit-label{font-size:8.5px;margin:0 0 3px}
+.dp-wrap .cv-credit .dp-credit-name{font-size:13px}
+
+/* Download box: wider and taller */
+@media(max-width:767px){
+  .dp-wrap #dpDlWrap:not(.dp-links),.dp-wrap .dp-sub-wrap{margin-left:-10px;margin-right:-10px;padding:24px 12px 14px}
+}
+.dp-wrap #dpDlWrap[data-cvq] .dp-dl-card,.dp-wrap #dpSubWrap .dp-sub-card{padding:18px 14px;gap:16px;margin-bottom:16px;border-radius:26px}
+.dp-wrap #dpDlWrap[data-cvq] .dp-dl-qbox,.dp-wrap #dpSubWrap .dp-sub-qbox{width:64px;height:60px;border-radius:18px}
+.dp-wrap #dpDlWrap[data-cvq] .dp-dl-btn,.dp-wrap #dpSubWrap .dp-dl-btn{height:50px;border-radius:999px;background:linear-gradient(135deg,#ef3340,#991b1b);border:0;color:#fff}
+.dp-wrap #dpDlWrap[data-cvq] .dp-dl-btn svg,.dp-wrap #dpSubWrap .dp-dl-btn svg{width:22px;height:22px}
+
+/* Comments */
+.dp-wrap .dp-comment-wrap{padding:0;background:none;border:0;border-radius:0}
+.dp-wrap .dp-cf{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:24px;border:1px solid rgba(255,255,255,.09);background:linear-gradient(160deg,rgba(220,38,38,.12),rgba(255,255,255,.025) 45%)}
+.dp-wrap .dp-cf::before{content:"💬 ඔයාගේ අදහස කියන්න";font-size:15px;font-weight:800;color:#fff}
+.dp-wrap .dp-cf .dp-comment-textarea,.dp-wrap .dp-cf .dp-comment-input{width:100%;margin:0;box-sizing:border-box;border-radius:14px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.09)}
+.dp-wrap .dp-cf .dp-comment-textarea{min-height:92px;resize:none}
+.dp-wrap .dp-cf .dp-comment-input{height:44px}
+.dp-wrap .dp-cf .dp-comment-textarea:focus,.dp-wrap .dp-cf .dp-comment-input:focus{border-color:#ef3340;outline:none}
+.dp-wrap .dp-cf-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0}
+.dp-wrap .dp-cf-save{display:flex;align-items:center;gap:8px;margin:0;font-size:11.5px;line-height:1.35}
+.dp-wrap .dp-cf-save input{width:16px;height:16px;flex:none;accent-color:#ef3340}
+.dp-wrap .dp-cf .dp-comment-submit{width:100%;margin:0;height:46px;padding:0;border-radius:999px;background:linear-gradient(135deg,#ef3340,#991b1b)}
+.dp-wrap #dpCommentsList .dp-comment-item{margin-top:10px;padding:12px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)}
+
+/* Movie stills: keep scrolling, touch cannot stop or drag them */
+.dp-wrap .dp-container #dpStillsRow{overflow:hidden;pointer-events:none;user-select:none}
+
+/* Collection timeline: posters in a row with a numbered line */
+.dp-wrap .col-sec{padding:16px 14px!important;border:1px solid rgba(220,38,38,.28)!important;border-radius:24px!important;background:linear-gradient(160deg,rgba(220,38,38,.13),#0a0a0a 45%)!important}
+.dp-wrap .col-sec .col-timeline-track{display:flex!important;align-items:flex-start!important;gap:12px!important;padding:2px!important;counter-reset:part}
+.dp-wrap .col-sec .col-timeline-track::before,.dp-wrap .col-sec .col-timeline-track::after{display:none!important}
+.dp-wrap .col-sec .col-timeline-card{counter-increment:part;position:relative;flex:0 0 122px!important;width:122px!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;transform:none!important;opacity:1!important;text-align:center;text-decoration:none}
+.dp-wrap .col-sec .col-timeline-card::before{content:""!important;display:block!important;position:absolute;left:-6px;right:-6px;top:202px;height:2px;width:auto;background:rgba(220,38,38,.4)}
+.dp-wrap .col-sec .col-timeline-card::after{display:none!important}
+.dp-wrap .col-sec .col-timeline-card:first-child::before{left:50%}
+.dp-wrap .col-sec .col-timeline-card:last-child::before{right:50%}
+.dp-wrap .col-sec .col-timeline-poster-wrap{position:relative;width:122px!important;height:183px!important;margin:0 0 40px!important;overflow:visible!important;border:0!important;box-shadow:none!important;background:none!important}
+.dp-wrap .col-sec .col-timeline-poster-wrap::before{display:none!important}
+.dp-wrap .col-sec .col-timeline-poster-wrap img{display:block;width:100%;height:100%;object-fit:cover;border-radius:18px;border:2px solid rgba(255,255,255,.12);box-sizing:border-box}
+.dp-wrap .col-sec .col-timeline-poster-wrap::after{content:counter(part)!important;display:grid!important;place-items:center;position:absolute;inset:auto auto -33px 47px;width:28px;height:28px;box-sizing:border-box;border-radius:50%;background:#1d1d20;border:2px solid #444;color:#fff;font:800 12px Roboto,sans-serif}
+.dp-wrap .col-sec .col-timeline-part,.dp-wrap .col-sec .col-timeline-now{display:none!important}
+.dp-wrap .col-sec .col-current .col-timeline-poster-wrap img{border-color:#ef3340;box-shadow:0 8px 24px rgba(220,38,38,.45)}
+.dp-wrap .col-sec .col-current .col-timeline-poster-wrap::after{background:#ef3340;border-color:#fff;box-shadow:0 0 14px #ef3340}
+.dp-wrap .col-sec .col-timeline-title{display:block;margin:0 0 3px!important;padding:0!important;font-size:13px!important;line-height:1.35;white-space:normal!important;text-align:center;color:#fff}
+.dp-wrap .col-sec .col-current .col-timeline-title{color:#ff6b70!important}
+.dp-wrap .col-sec .col-timeline-meta{justify-content:center!important;margin:0!important;padding:0!important}
+.dp-wrap .col-sec .col-timeline-scrollbar{display:none!important}
