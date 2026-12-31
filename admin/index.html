@@ -5901,7 +5901,7 @@ function loadAdminRequests(force){
 }
 
 function markRequestDone(key){
-  db.ref(`requests/${key}/status`).set('done').then(function(){
+  db.ref(`requests/${key}/doneAt`).set(Date.now()).then(function(){ return db.ref(`requests/${key}/status`).set('done'); }).then(function(){
     showToast('✓ Request marked as added!');
     invalidateCache('requests');
     loadAdminRequests(true);
@@ -7801,6 +7801,26 @@ function exportAuditCSV(){
   document.body.removeChild(a);
   showToast('Audit log exported to CSV!');
 }
+</script>
+<script>
+/* 2027 wish popup ON/OFF (settings/nyWish) */
+(function(){
+  const list = document.getElementById('noticeList'); if (!list) return;
+  const b = document.createElement('button'); b.type = 'button';
+  b.style.cssText = 'width:100%;margin-bottom:12px;padding:12px;border:0;border-radius:10px;color:#fff;font-weight:700;cursor:pointer';
+  list.before(b);
+  let on = null;
+  const paint = () => { b.textContent = on === null ? '2027 Popup: load වුණේ නෑ (tap කරන්න)' : '2027 Popup: ' + (on ? 'ON' : 'OFF'); b.style.background = on ? '#16a34a' : '#444'; };
+  const load = () => db.ref('settings/nyWish').once('value').then(s => { on = s.val() === true; paint(); }).catch(() => { on = null; paint(); });
+  b.onclick = () => {
+    if (on === null) return load();
+    b.disabled = true;
+    db.ref('settings/nyWish').set(!on).then(load).catch(() => showToast('Save failed!', 'error')).finally(() => { b.disabled = false; });
+  };
+  const reload = window.reloadNoticeList;
+  window.reloadNoticeList = function(){ reload.apply(this, arguments); load(); };
+  paint();
+})();
 </script>
 </body>
 </html>
