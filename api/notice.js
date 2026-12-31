@@ -5,7 +5,7 @@
 // ============================================================================
 
 import { json, error, handleOptions } from './_lib/respond.js';
-import { getNoticeBar } from './_lib/firebase.js';
+import { getNoticeBar, getSetting } from './_lib/firebase.js';
 
 export const config = {
   runtime: 'edge',
@@ -26,8 +26,8 @@ export default async function handler(request) {
   }
 
   try {
-    const data = await getNoticeBar();
-    return json({ active: !!data.active, notices: data.notices || [] }, 200, {}, 'list');
+    const [data, nyWish] = await Promise.all([getNoticeBar(), getSetting('settings/nyWish')]);
+    return json({ active: !!data.active, notices: data.notices || [], nyWish: nyWish === true }, 200, {}, 'settings');
   } catch (err) {
     console.error('Edge Function /api/notice failed:', err);
     return error(err.message || 'Internal Server Error', 500);
